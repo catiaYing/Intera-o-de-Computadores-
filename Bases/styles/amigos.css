@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -28,6 +29,8 @@ body {
     overflow: hidden;
 }
 
+/* Cabeçalho */
+
 .pagina-cabecalho {
     height: 75px;
     padding: 0 20px;
@@ -56,6 +59,8 @@ body {
     font-weight: 750;
     color: #171923;
 }
+
+/* Botões Pessoas Perto e Recomendações */
 
 .botoes2 {
     display: flex;
@@ -89,6 +94,8 @@ body {
     transform: translateY(-1px);
 }
 
+/* Lista de amigos */
+
 .lista-amigos {
     flex: 1;
     overflow-y: auto;
@@ -105,6 +112,8 @@ body {
     display: none;
 }
 
+/* Cartão de amigo */
+
 .cartao-amigo {
     display: flex;
     align-items: center;
@@ -114,12 +123,18 @@ body {
     border-radius: 16px;
     gap: 8px;
     transition: border-color 0.2s, box-shadow 0.2s;
+
+    /* Evitar que os botões ultrapassem o cartão */
+    width: 100%;
+    min-width: 0;
 }
 
 .cartao-amigo:hover {
     border-color: #BFE600;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
+
+/* Perfil do amigo */
 
 .link-perfil-amigo {
     display: flex;
@@ -129,6 +144,9 @@ body {
     text-decoration: none;
     color: inherit;
     cursor: pointer;
+
+    /* Permitir reduzir o espaço do nome */
+    min-width: 0;
 }
 
 .foto-amigo {
@@ -147,7 +165,7 @@ body {
 
 .info-amigo {
     flex: 1;
-    min-width:0;
+    min-width: 0;
 }
 
 .info-amigo h3 {
@@ -156,7 +174,7 @@ body {
     color: #171923;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow:ellipsis;
+    text-overflow: ellipsis;
 }
 
 .distancia {
@@ -164,7 +182,13 @@ body {
     color: #6B7280;
     margin-top: 3px;
     white-space: nowrap;
+
+    /* Evitar que a distância ocupe espaço dos botões */
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
+/* Ações do amigo */
 
 .acoes-amigo {
     display: flex;
@@ -172,6 +196,8 @@ body {
     gap: 6px;
     flex-shrink: 0;
 }
+
+/* Botão Mapa */
 
 .botao-mapa {
     display: inline-flex;
@@ -193,6 +219,8 @@ body {
     transform: scale(1.03);
 }
 
+/* Botão Chat */
+
 .botao-chat {
     width: 36px;
     height: 36px;
@@ -213,6 +241,8 @@ body {
     transform: scale(1.05);
 }
 
+/* Barra de navegação */
+
 .pagina-amigos .bottom-nav {
     position: absolute !important;
     bottom: 0 !important;
@@ -223,7 +253,9 @@ body {
     border-bottom-left-radius: 30px !important;
     border-bottom-right-radius: 30px !important;
 }
-/* ===== Opções do amigo (remover / deixar de seguir) ===== */
+
+/* Opções do amigo (remover / deixar de seguir) */
+
 .botao-opcoes-amigo {
     width: 36px;
     height: 36px;
@@ -253,6 +285,8 @@ body {
     text-align: center;
     color: #6B7280;
 }
+
+/* Modal de opções */
 
 .modal-amigo {
     position: absolute;
