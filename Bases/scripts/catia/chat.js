@@ -1,3 +1,4 @@
+
 /* BANDy - Chat */
 
 /* =====================================================
@@ -440,11 +441,30 @@ function showMessages() {
             content.appendChild(description);
             content.appendChild(status);
 
-            /* Botão Ver Percurso */
+            /* Botão Ver Percurso - abrir Mapa 2D */
             const routeButton = document.createElement("a");
             routeButton.className = "botao-ver-percurso";
-            routeButton.href =
-                "mapa.html?local=" + encodeURIComponent(item.place);
+
+            const destino = new URL(
+                "../luisa-mapa/mapa2d.html",
+                window.location.href
+            );
+
+            destino.searchParams.set(
+                "festival",
+                item.festival || festivalAtualChat
+            );
+
+            const ponto = pontosMapa[item.place];
+
+            if (ponto) {
+                destino.searchParams.set("ponto", ponto);
+            }
+
+            destino.searchParams.set("origem", "chat");
+            destino.searchParams.set("user", user);
+
+            routeButton.href = destino.href;
             routeButton.textContent = "Ver Percurso";
 
             content.appendChild(routeButton);
