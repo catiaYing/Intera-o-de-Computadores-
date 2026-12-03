@@ -468,31 +468,6 @@ body {
     margin-top: 22px;
 }
 
-/* Ecrãs pequenos */
-@media (max-width: 360px) {
-    .page-header {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-
-    .categories {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-
-    .ticket-list {
-        padding: 0 15px;
-    }
-
-    .ticket-image {
-        width: 68px;
-        height: 68px;
-    }
-
-    .ticket-details h3 {
-        font-size: 16px;
-    }
-}
 
 .ticket-link{
     display: flex;
