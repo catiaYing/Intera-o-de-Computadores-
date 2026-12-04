@@ -4,6 +4,12 @@ function showScreen(screenId) {
   screens.forEach(screen => {
     screen.classList.remove('active');
   });
+
+  const erroPassword = document.getElementById('erro-password');
+  if (erroPassword) {
+    erroPassword.hidden = true;
+  }
+
   const targetScreen = document.getElementById(screenId);
   if (targetScreen) {
     targetScreen.classList.add('active');
@@ -14,26 +20,41 @@ function showScreen(screenId) {
 
 // Login
 function handleLogin(event) {
-  event.preventDefault(); 
-  const email = document.getElementById('login-email').value;
+  event.preventDefault();
   document.getElementById('login-formulario').reset();
-  
-  // Mudar para ecra principal
+
+  // Mudar para ecrã principal (abre com o perfil predefinido da Ana Santos)
   window.location.href = '../home.html';
 }
 
 // Criar conta
 function handleRegister(event) {
   event.preventDefault();
-  const nome = document.getElementById('nome-utilizador').value;
-  // texto do ecrã de sucesso com o nome da pessoa
-  document.getElementById('mensagem-sucesso').innerText = `${nome}, a tua conta foi criada com sucesso`;
-  // Muda para o ecrã de sucesso
+
+  const nome = document.getElementById('nome-utilizador').value.trim();
+  const handleBruto = document.getElementById('handle-utilizador').value.trim();
+  const password = document.getElementById('password-utilizador').value;
+  const confirmarPassword = document.getElementById('confirmar-password').value;
+  const erroPassword = document.getElementById('erro-password');
+
+  if (password !== confirmarPassword) {
+    erroPassword.textContent = "As palavras-passe não coincidem.";
+    erroPassword.hidden = false;
+    document.getElementById('confirmar-password').focus();
+    return;
+  }
+
+  erroPassword.hidden = true;
+
+  const handle = handleBruto.replace(/^@/, '');
+  document.getElementById('mensagem-sucesso').innerText =
+    `${nome} (@${handle}), a tua conta foi criada com sucesso`;
+
   showScreen('ecra-sucesso');
   document.getElementById('registo-formulario').reset();
 }
 
-// recuperar password
+// Recuperar password
 function handleRecovery(event) {
   event.preventDefault();
   const email = document.getElementById('email-recuperacao').value;
@@ -41,4 +62,3 @@ function handleRecovery(event) {
   showScreen('ecra-login');
   document.getElementById('recuperacao-formulario').reset();
 }
-

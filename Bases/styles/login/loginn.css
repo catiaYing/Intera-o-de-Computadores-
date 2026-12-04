@@ -2,7 +2,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont,'Segoe UI', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 /* fundo da pagina */
@@ -31,16 +31,17 @@ body {
   flex-direction: column;
 }
 
-/*ocultar a barra de scroll*/
-.app-container::-webkit-scrollbar{
+/* ocultar a barra de scroll */
+.app-container::-webkit-scrollbar {
   display: none;
 }
-.app-container{
-  -ms-overflow-style:none;
-  scrollbar-width:none;
+
+.app-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/*ecra e animação*/
+/* ecra e animação */
 .screen {
   display: none;
   flex-direction: column;
@@ -58,8 +59,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-
-/*titulos e text*/
+/* titulos e texto */
 .marca {
   text-align: center;
   margin-bottom: 48px;
@@ -67,7 +67,7 @@ body {
 
 .marca h1 {
   font-size: 3rem;
-  color: #171923; 
+  color: #171923;
   letter-spacing: 1px;
   font-weight: 800;
 }
@@ -77,7 +77,7 @@ h2 {
   margin-bottom: 24px;
   color: #171923;
   text-align: center;
-  font-weight:700;
+  font-weight: 700;
 }
 
 p {
@@ -85,7 +85,7 @@ p {
   margin-bottom: 24px;
   text-align: center;
   font-size: 1rem;
-  line-height:1.5;
+  line-height: 1.5;
 }
 
 /* texto */
@@ -99,7 +99,7 @@ p {
   font-size: 0.95rem;
   margin-bottom: 6px;
   color: #6B7280;
-  font-weight:500;
+  font-weight: 500;
 }
 
 .form-group input {
@@ -116,7 +116,7 @@ p {
 .form-group input:focus {
   outline: none;
   border-color: #D7FF00;
-  box-shadow: 0 0 0 3px rgba(215,255,0,0.2);
+  box-shadow: 0 0 0 3px rgba(215, 255, 0, 0.2);
 }
 
 /* botoes entrar e criar conta */
@@ -124,11 +124,12 @@ p {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top:8px;
+  margin-top: 8px;
 }
 
-.botao-login, .botao-criarconta {
-  min-height:50px;
+.botao-login,
+.botao-criarconta {
+  min-height: 50px;
   padding: 14px;
   border-radius: 12px;
   border: none;
@@ -140,14 +141,16 @@ p {
   margin-top: 8px;
 }
 
-/* efito de passar o rato e clicar */
-.botao-login:hover, .botao-criarconta:hover {
+/* efeito de passar o rato e clicar */
+.botao-login:hover,
+.botao-criarconta:hover {
   background-color: #BFE600;
   border-color: #171923;
   opacity: 0.9;
 }
 
-.botao-login:active, .botao-criarconta:active {
+.botao-login:active,
+.botao-criarconta:active {
   transform: scale(0.98);
 }
 
@@ -156,6 +159,7 @@ p {
   background-color: #D7FF00;
   color: #171923;
 }
+
 .botao-criarconta {
   background-color: transparent;
   border: 2px solid #E5E7EB;
@@ -183,8 +187,7 @@ p {
   color: #BFE600;
 }
 
-
-/* --- menu--- */
+/* --- menu --- */
 .cabecalho-principal {
   text-align: center;
   margin-bottom: 40px;
@@ -194,7 +197,7 @@ p {
   font-size: 2.5rem;
   color: #171923;
   letter-spacing: 1px;
-  font-weight:800;
+  font-weight: 800;
 }
 
 .acoes-menu {
@@ -204,7 +207,7 @@ p {
 }
 
 .botao-menu {
-  min-height:52px;
+  min-height: 52px;
   padding: 24px;
   border-radius: 16px;
   border: 1px solid #E5E7EB;
@@ -218,7 +221,7 @@ p {
   justify-content: center;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 
 .botao-menu:hover {
@@ -232,4 +235,13 @@ p {
 
 .letra-y {
   color: #D7FF00;
+}
+
+.erro-mensagem {
+  color: #DC2626;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  margin-top: -8px;
+  margin-bottom: 12px;
 }
