@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -14,43 +15,75 @@ body {
     min-height: 100vh;
 }
 
+/* Ecrã principal */
 .friends-page {
     width: 390px;
     height: 844px;
     margin: 0 auto;
     padding: 20px;
-    padding-bottom: 110px;
     background: #FFFFFF;
     border: 8px solid #171923;
     border-radius: 38px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
     position: relative;
-    overflow-x: hidden;
-    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    overflow: hidden;
 }
 
-/* Cabeçalho */
+/* Área de conteúdo */
+.friends-page > .page-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 15px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.friends-page > .page-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Cabeçalho - igual ao Contactos */
 .page-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 80px;
-    padding: 0 24px;
+    height: 70px;
+    min-height: 70px;
+    padding: 0 20px;
     margin: -20px -20px 0;
-    background: #171923;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
     border-radius: 0;
 }
 
 .page-header h1 {
-    font-size: 23px;
+    flex: 1;
+    text-align: left;
+    font-size: 24px;
     font-weight: 750;
-    color: #FFFFFF;
+    color: #171923;
+    margin: 0;
 }
 
 .back-button {
-    color: #FFFFFF;
+    width: 32px;
+    flex-shrink: 0;
+    color: #171923;
     text-decoration: none;
     font-size: 28px;
+    line-height: 1;
+}
+
+.page-header > span {
+    width: 32px;
+    flex-shrink: 0;
 }
 
 /* Barra de pesquisa */
@@ -59,6 +92,7 @@ body {
     align-items: center;
     gap: 10px;
     height: 50px;
+    min-height: 50px;
     margin-top: 20px;
     padding: 0 15px;
     background: #F9FAFB;
@@ -91,19 +125,21 @@ body {
     color: #9CA3AF;
 }
 
-/* Secções de amigos aceites e pendentes */
+/* Secções */
 .accepted-section,
 .pending-section {
     margin-top: 28px;
 }
 
 .accepted-section h2,
-.pending-section h2 {
+.pending-section h2,
+.search-results h2 {
     font-size: 20px;
     font-weight: 750;
     color: #171923;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
+
 
 /* Lista de utilizadores */
 .user-list {
@@ -121,7 +157,7 @@ body {
     background: transparent;
 }
 
-/* Avatar do contacto */
+/* Avatar */
 .user-avatar {
     width: 46px;
     height: 46px;
@@ -144,7 +180,7 @@ body {
     color: #171923;
 }
 
-/* Informações do contacto */
+/* Informações */
 .user-info {
     flex: 1;
     min-width: 0;
@@ -179,7 +215,7 @@ body {
     flex-shrink: 0;
 }
 
-/* Botão de ação */
+/* Botão */
 .action-button {
     min-width: 96px;
     padding: 10px 14px;
@@ -196,10 +232,6 @@ body {
     transition: background 0.2s;
 }
 
-.action-button:hover {
-    background: #BFE600;
-}
-
 .action-button:active {
     background: #A3C700;
 }
@@ -212,38 +244,11 @@ body {
     opacity: 1;
 }
 
-/* Lista vazia */
+/* Mensagem de lista vazia */
 .empty-message {
     display: none;
     text-align: center;
     color: #6B7280;
     font-size: 15px;
     padding: 20px 0;
-}
-
-/* Ecrãs pequenos */
-@media (max-width: 360px) {
-    .friends-page {
-        padding: 15px;
-        padding-bottom: 90px;
-    }
-
-    .page-header {
-        margin: -15px -15px 0;
-        padding: 0 18px;
-    }
-
-    .user-card {
-        gap: 8px;
-    }
-
-    .action-button {
-        min-width: 84px;
-        padding: 9px 10px;
-        font-size: 13px;
-    }
-
-    .added-label {
-        font-size: 13px;
-    }
 }

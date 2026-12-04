@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Bilhete Digital - MEO Alive</title>
+    <title>Bilhete Digital - BANDy</title>
 
     <link rel="stylesheet" href="../../styles/catia/bilhete_digital.css">
 </head>
@@ -15,38 +15,33 @@
 
 <main class="ticket-page">
 
-    <!-- Cabeçalho -->
     <header class="page-header">
         <a href="bilhetes.html" class="back-button">←</a>
         <h1>Bilhete Digital</h1>
     </header>
 
-    <!-- Cartão do bilhete -->
     <section class="digital-ticket">
 
-        <!-- Imagem do festival -->
-        <div class="ticket-banner">
-            <img src="../../media/catia/fundobilhete.png"
-                 alt="MEO Alive Festival">
+        <div class="ticket-banner" id="ticketBanner">
+            <img id="ticketBannerImage"
+                 src="../../media/catia/fundobilhete.png"
+                 alt="Imagem do festival">
 
             <div class="banner-overlay">
                 <span class="festival-label">FESTIVAL DE MÚSICA</span>
-                <h2>MEO Alive</h2>
+                <h2 id="festivalName">O meu festival</h2>
             </div>
         </div>
 
         <div class="ticket-body">
 
             <div class="ticket-heading">
-                <span class="ticket-type">PASSE 3 DIAS</span>
+                <span class="ticket-type" id="ticketType">BILHETE</span>
                 <span class="ticket-status">● Válido</span>
             </div>
 
-            <!-- QR Code -->
-            <div class="qr-container">
-                <img src="../../media/catia/qrbilhete.png"
-                     alt="QR Code do bilhete">
-            </div>
+            <div class="qr-container" id="qrCode"
+                 aria-label="QR Code do bilhete"></div>
 
             <p class="qr-description">
                 Apresenta este código à entrada do festival.
@@ -54,46 +49,35 @@
 
             <div class="ticket-code">
                 CÓDIGO DO BILHETE
-                <strong>MEAL-2027-0001</strong>
+                <strong id="ticketCode">BANDY</strong>
             </div>
 
             <div class="ticket-separator"></div>
 
-            <!-- Informações -->
             <div class="ticket-information">
 
                 <div class="information-row">
-                    <span class="information-icon">▦</span>
                     <div>
                         <p>Data</p>
-                        <h3>8 – 10 Julho 2027</h3>
+                        <h3 id="ticketDate">Data não indicada</h3>
                     </div>
                 </div>
 
                 <div class="information-row">
-                    <span class="information-icon">◷</span>
                     <div>
-                        <p>Horário</p>
-                        <h3>17:00 – 03:00</h3>
+                        <p>Quantidade</p>
+                        <h3 id="ticketQuantity">1</h3>
                     </div>
                 </div>
 
                 <div class="information-row">
-                    <span class="information-icon">⌖</span>
                     <div>
-                        <p>Local</p>
-                        <h3>Passeio Marítimo de Algés</h3>
-                        <small>Oeiras, Lisboa</small>
+                        <p>Total pago</p>
+                        <h3 id="ticketTotal">0,00 €</h3>
                     </div>
                 </div>
 
-                <div class="information-row">
-                    <span class="information-icon">♙</span>
-                    <div>
-                        <p>Titular</p>
-                        <h3 id="ticketHolder">Ana Santos</h3>
-                    </div>
-                </div>
+            </div>
 
             </div>
 
@@ -106,46 +90,38 @@
 
     </section>
 
-    <!-- Botão PDF -->
     <button type="button" class="download-button" id="downloadButton">
         <span>↓</span>
         Descarregar em PDF
     </button>
 
-    <!-- Informações -->
     <button type="button" class="info-button" id="infoButton">
         ⓘ Informações do festival
     </button>
 
 </main>
 
-
-<!-- Modal informações -->
 <div class="modal" id="infoModal">
-
     <div class="modal-content">
 
         <button type="button" class="close-button" id="closeModal">
             ×
         </button>
 
-        <h2>MEO Alive</h2>
+        <h2 id="infoFestivalName">Festival</h2>
 
-        <p>
-            O MEO Alive é um festival de música realizado no
-            Passeio Marítimo de Algés, com vários artistas e palcos.
+        <p id="infoFestivalDescription">
+            Informações do festival.
         </p>
 
         <div class="modal-detail">
-            <strong>Data:</strong> 8 – 10 Julho 2027
+            <strong>Data:</strong>
+            <span id="infoFestivalDate">Não indicada</span>
         </div>
 
         <div class="modal-detail">
-            <strong>Local:</strong> Passeio Marítimo de Algés
-        </div>
-
-        <div class="modal-detail">
-            <strong>Tipo de bilhete:</strong> Passe 3 dias
+            <strong>Tipo de bilhete:</strong>
+            <span id="infoTicketType">Bilhete</span>
         </div>
 
         <button type="button" class="modal-ok" id="modalOk">
@@ -153,10 +129,9 @@
         </button>
 
     </div>
-
 </div>
 
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="../../scripts/catia/bilhete_digital.js"></script>
 
 </body>

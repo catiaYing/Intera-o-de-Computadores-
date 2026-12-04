@@ -16,81 +16,84 @@
 
 <main class="tickets-page">
 
-    <!-- Cabeçalho -->
-    <header class="page-header">
+    <!-- Conteúdo com scroll -->
+    <div class="tickets-content">
 
-        <h1>Os meus bilhetes</h1>
+        <!-- Cabeçalho -->
+        <header class="page-header">
 
-        <div class="search-row">
+            <h1>Os meus bilhetes</h1>
 
-            <div class="search-box">
-                <span>⌕</span>
+            <div class="search-row">
 
-                <input
-                    type="search"
-                    id="ticketSearch"
-                    placeholder="Pesquisar festivais..."
-                >
+                <div class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="ticketSearch"
+                        placeholder="Pesquisar festivais..."
+                    >
+                </div>
+
+                <button type="button" id="selectButton">
+                    Selecionar
+                </button>
+
             </div>
 
-            <button type="button" id="selectButton">
-                Selecionar
+        </header>
+
+        <!-- Categorias por mês -->
+        <section class="categories">
+
+            <button class="category active" data-month="all">
+                Todos
+            </button>
+
+            <button class="category" data-month="6">
+                Junho
+            </button>
+
+            <button class="category" data-month="7">
+                Julho
+            </button>
+
+            <button class="category" data-month="8">
+                Agosto
+            </button>
+
+        </section>
+
+        <!-- Barra de seleção -->
+        <div class="selection-bar" id="selectionBar">
+
+            <button type="button" id="cancelSelection">
+                Cancelar
+            </button>
+
+            <span id="selectedCount">
+                0 selecionados
+            </span>
+
+            <button type="button" id="deleteSelected" disabled>
+                Eliminar
             </button>
 
         </div>
 
-    </header>
+        <!-- Lista de bilhetes -->
+        <section class="ticket-list" id="ticketList">
+        </section>
 
-    <!-- Categorias por mês -->
-    <section class="categories">
-
-        <button class="category active" data-month="all">
-            Todos
-        </button>
-
-        <button class="category" data-month="6">
-            Junho
-        </button>
-
-        <button class="category" data-month="7">
-            Julho
-        </button>
-
-        <button class="category" data-month="8">
-            Agosto
-        </button>
-
-    </section>
-
-    <!-- Barra de seleção -->
-    <div class="selection-bar" id="selectionBar">
-
-        <button type="button" id="cancelSelection">
-            Cancelar
-        </button>
-
-        <span id="selectedCount">
-            0 selecionados
-        </span>
-
-        <button type="button" id="deleteSelected" disabled>
-            Eliminar
-        </button>
+        <!-- Nenhum bilhete encontrado -->
+        <p class="empty-message" id="emptyMessage" hidden>
+            Ainda não tens bilhetes. Os bilhetes que comprares aparecem aqui.
+        </p>
 
     </div>
 
-    <!-- Lista de bilhetes -->
-    <section class="ticket-list" id="ticketList">
-
-    </section>
-
-    <!-- Nenhum bilhete encontrado -->
-    <p class="empty-message" id="emptyMessage" hidden>
-        Ainda não tens bilhetes. Os bilhetes que comprares aparecem aqui.
-    </p>
-
-
-    <!-- Navegação inferior -->
+    <!-- Navegação inferior fixa -->
     <nav class="bottom-nav">
 
         <a href="../home.html" class="nav-item">

@@ -1,29 +1,9 @@
-
 document.addEventListener("DOMContentLoaded", function () {
-
-    // guardar a pagina origem
-
-    const paginaAnterior = document.referrer;
-
-    if (
-        paginaAnterior &&
-        !paginaAnterior.includes("album.html") &&
-        !paginaAnterior.includes("camera.html") &&
-        !paginaAnterior.includes("pedido_amizade.html")
-    ) {
-        sessionStorage.setItem("paginaOrigemPedido", paginaAnterior);
-    }
-
-    // formulario
-
     const requestForm = document.getElementById("requestForm");
     const messageInput = document.getElementById("requestMessage");
 
-    // elementos da foto
-
     const photoInput = document.getElementById("photoInput");
     const photoModal = document.getElementById("photo-modal");
-
     const addPhotoButton = document.getElementById("addPhotoButton");
 
     const selectedPhotoContainer =
@@ -35,8 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const removeAlbumPhoto =
         document.getElementById("removeAlbumPhoto");
 
-    // modais
-
     const successModal = document.getElementById("successModal");
     const successButton = document.getElementById("successButton");
 
@@ -45,42 +23,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let selectedPhoto = null;
 
-    // mostrar foto
-
     function mostrarFotografia(foto) {
-
         selectedPhoto = foto;
 
         selectedAlbumPhoto.src = foto;
-
         addPhotoButton.style.display = "none";
         selectedPhotoContainer.style.display = "flex";
     }
-
-    // receber foto do album
 
     const fotoGuardada =
         sessionStorage.getItem("fotoPedidoAmizade");
 
     if (fotoGuardada) {
-
         mostrarFotografia(fotoGuardada);
-
         sessionStorage.removeItem("fotoPedidoAmizade");
     }
 
-     // selecionar foto
-
     photoInput.addEventListener("change", function () {
-
         const file = this.files[0];
 
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-
             alert("Por favor, seleciona uma imagem válida.");
-
             this.value = "";
             return;
         }
@@ -88,7 +53,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const reader = new FileReader();
 
         reader.onload = function (event) {
-
             mostrarFotografia(event.target.result);
         };
 
@@ -97,14 +61,10 @@ document.addEventListener("DOMContentLoaded", function () {
         photoModal.checked = false;
     });
 
-    // remover foto
-
     removeAlbumPhoto.addEventListener("click", function () {
-
         selectedPhoto = null;
 
         selectedAlbumPhoto.src = "";
-
         selectedPhotoContainer.style.display = "none";
         addPhotoButton.style.display = "flex";
 
@@ -113,29 +73,22 @@ document.addEventListener("DOMContentLoaded", function () {
         sessionStorage.removeItem("fotoPedidoAmizade");
     });
 
-    // pedido de amizade
-
     requestForm.addEventListener("submit", function (event) {
-
         event.preventDefault();
 
         const message = messageInput.value.trim();
 
-        // Verificar se existe mensagem
         if (message === "") {
-
             errorModal.style.display = "flex";
             return;
         }
 
-        // Recuperar o destinatário escolhido
         const destinatarioGuardado =
             sessionStorage.getItem("destinatarioPedido");
 
         let destinatario = null;
 
         if (destinatarioGuardado) {
-
             try {
                 destinatario = JSON.parse(destinatarioGuardado);
             } catch (error) {
@@ -143,86 +96,153 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // Criar pedido
+        if (!destinatario || !destinatario.id) {
+            alert("Não foi possível identificar o destinatário.");
+            return;
+        }
+
+        const userId = String(destinatario.id);
+
+        // Se o amigo foi removido anteriormente, permitir novo pedido.
+        let removidos = [];
+
+        try {
+            removidos = JSON.parse(
+                localStorage.getItem("bandy_amigos_removidos") || "[]"
+            );
+
+            if (!Array.isArray(removidos)) {
+                removidos = [];
+            }
+        } catch (error) {
+            removidos = [];
+        }
+
+        if (removidos.map(String).includes(userId)) {
+            localStorage.setItem(
+                "bandy_amigos_removidos",
+                JSON.stringify(
+                    removidos.map(String).filter(id => id !== userId)
+                )
+            );
+
+            // Apagar conversa antiga.
+            [
+                "bandy_messages_" + userId,
+                "bandy_chat_" + userId,
+                "chat_" + userId,
+                "messages_" + userId
+            ].forEach(key => localStorage.removeItem(key));
+
+            // Impedir que a conversa de demonstração volte a aparecer.
+            localStorage.setItem(
+                "bandy_chat_reset_" + userId,
+                "true"
+            );
+
+            // Apagar o contacto antigo.
+            let contactos = [];
+
+            try {
+                contactos = JSON.parse(
+                    localStorage.getItem("bandy_novos_contactos") || "[]"
+                );
+
+                if (!Array.isArray(contactos)) {
+                    contactos = [];
+                }
+            } catch (error) {
+                contactos = [];
+            }
+
+            localStorage.setItem(
+                "bandy_novos_contactos",
+                JSON.stringify(
+                    contactos.filter(item => String(item.id) !== userId)
+                )
+            );
+        }
+
+        const dataPedido = new Date().toISOString();
+
         const pedido = {
-
             destinatario: destinatario,
-
             mensagem: message,
-
             fotografia: selectedPhoto,
-
-            data: new Date().toISOString()
+            data: dataPedido
         };
 
         console.log("Pedido de amizade enviado:", pedido);
 
-        // Registar como eniado
-        // Só depois de validar e enviar
+        let pedidosEnviados = [];
 
-        if (destinatario && destinatario.id) {
+        try {
+            pedidosEnviados =
+                JSON.parse(localStorage.getItem("pedidosEnviados")) || [];
 
-            let pedidosEnviados = [];
-
-            try {
-                pedidosEnviados = JSON.parse(
-                    localStorage.getItem("pedidosEnviados")
-                ) || [];
-            } catch (error) {
+            if (!Array.isArray(pedidosEnviados)) {
                 pedidosEnviados = [];
             }
-
-            const jaExiste = pedidosEnviados.some(
-                p => String(p.id) === String(destinatario.id)
-            );
-
-            if (!jaExiste) {
-
-                pedidosEnviados.push({
-
-                    id: String(destinatario.id),
-
-                    nome: destinatario.nome,
-
-                    data: pedido.data
-                });
-            }
-
-            try {
-                localStorage.setItem(
-                    "pedidosEnviados",
-                    JSON.stringify(pedidosEnviados)
-                );
-            } catch (error) {}
+        } catch (error) {
+            pedidosEnviados = [];
         }
 
-        // Mostrar sucesso, indicando a quem foi enviado
-        const textoSucesso = successModal.querySelector("p");
+        // Remover qualquer registo antigo deste ID.
+        pedidosEnviados = pedidosEnviados.filter(function (amigo) {
+            return String(amigo.id) !== userId;
+        });
 
-        if (textoSucesso) {
-            textoSucesso.textContent =
-                destinatario && destinatario.nome
-                    ? "O teu pedido de amizade para " + destinatario.nome +
-                      " foi enviado com sucesso."
-                    : "O teu pedido de amizade foi enviado com sucesso.";
+        // Guardar o pedido atual.
+        pedidosEnviados.push({
+            id: userId,
+            nome: destinatario.nome || destinatario.name || "Novo contacto",
+            telefone: destinatario.telefone || "",
+            data: dataPedido
+        });
+
+        try {
+            localStorage.setItem(
+                "pedidosEnviados",
+                JSON.stringify(pedidosEnviados)
+            );
+        } catch (error) {
+            console.error("Erro ao guardar pedido:", error);
+            alert("Não foi possível guardar o contacto.");
+            return;
+        }
+
+        // Guardar contacto pendente para aparecer em Contactos.
+        try {
+            localStorage.setItem(
+                "bandy_contacto_pendente",
+                JSON.stringify({
+                    id: userId,
+                    nome: String(
+                        destinatario.nome ||
+                        destinatario.name ||
+                        "Novo contacto"
+                    ),
+                    telefone: destinatario.telefone || "",
+                    data: dataPedido
+                })
+            );
+        } catch (error) {
+            console.error("Erro ao guardar contacto pendente:", error);
+            alert("Não foi possível guardar o contacto.");
+            return;
         }
 
         successModal.style.display = "flex";
     });
 
-    // SUCESSO
-
     successButton.addEventListener("click", function () {
-
         successModal.style.display = "none";
 
-        // Limpar formulário
         requestForm.reset();
 
         selectedPhoto = null;
 
         selectedAlbumPhoto.src = "";
-
         selectedPhotoContainer.style.display = "none";
         addPhotoButton.style.display = "flex";
 
@@ -231,30 +251,11 @@ document.addEventListener("DOMContentLoaded", function () {
         sessionStorage.removeItem("fotoPedidoAmizade");
         sessionStorage.removeItem("destinatarioPedido");
 
-        // Voltar à página de origem
-        const paginaOrigem =
-            sessionStorage.getItem("paginaOrigemPedido");
-
-        sessionStorage.removeItem("paginaOrigemPedido");
-
-        if (paginaOrigem) {
-
-            window.location.href = paginaOrigem;
-
-        } else {
-
-            window.location.href = "novos_amigos.html";
-        }
+        window.location.href = "contactos.html";
     });
-
-   
-    // ERRO
 
     errorButton.addEventListener("click", function () {
-
         errorModal.style.display = "none";
-
         messageInput.focus();
     });
-
 });

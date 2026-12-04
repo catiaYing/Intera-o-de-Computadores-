@@ -171,17 +171,3 @@ body {
 .capture-button:active {
     transform: scale(0.9);
 }
-
-/* Adaptação para telemóvel */
-
-@media (max-width: 360px) {
-    .camera-controls {
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-
-    .capture-button {
-        width: 60px;
-        height: 60px;
-    }
-}

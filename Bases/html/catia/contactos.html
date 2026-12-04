@@ -10,159 +10,176 @@
 
     <link rel="stylesheet" href="../../styles/catia/contactos.css">
     <link rel="stylesheet" href="../../styles/navbar.css">
+
+    <script src="../../scripts/catia/perfil_users.js" defer></script>
+    <script src="../../scripts/catia/contactos.js" defer></script>
 </head>
 
 <body>
 
     <main class="contacts-page">
 
-        <!-- Cabeçalho -->
-        <header class="contacts-header">
-            <h1>Contactos</h1>
+        <div class="page-content">
 
-            <details class="add-menu">
-                <summary class="add-button">+</summary>
+            <!-- Cabeçalho -->
+            <header class="contacts-header">
+                <h1>Contactos</h1>
 
-                <div class="add-popup">
-                    <a href="camera.html" class="popup-option">
-                        <span>▦</span>
-                        Ler QR Code
+                <details class="add-menu">
+                    <summary class="add-button">+</summary>
+
+                    <div class="add-popup">
+                        <a href="camera.html" class="popup-option">
+                            <span>▦</span>
+                            Ler QR Code
+                        </a>
+
+                        <a href="novos_amigos.html" class="popup-option">
+                            <span>+</span>
+                            Novos Amigos
+                        </a>
+
+                        <a href="../rodrigo/recomendacoes.html" class="popup-option">
+                            <span>♫</span>
+                            Recomendações
+                        </a>
+
+                        <a href="../pessoas_perto.html" class="popup-option">
+                            <span>🌐︎</span>
+                            Pessoas Perto
+                        </a>
+                    </div>
+                </details>
+            </header>
+
+            <!-- Pesquisa -->
+            <section class="search-section">
+                <form class="search-form">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="search"
+                        placeholder="Pesquisar contactos..."
+                        aria-label="Pesquisar contactos"
+                    >
+
+                    <button type="button">Pesquisar</button>
+                </form>
+            </section>
+
+            <!-- Lista de conversas -->
+            <section class="conversation-list">
+
+                <div class="conversation-row" data-user-id="maria">
+                    <a href="perfil_users.html?user=maria" class="conversation">
+                        <div class="avatar">M</div>
+
+                        <div class="conversation-info">
+                            <div class="conversation-top">
+                                <h2>Maria</h2>
+                            </div>
+
+                            <div class="message-line">
+                                <p class="last-message" data-message-preview></p>
+                                <span class="time" data-message-time></span>
+                            </div>
+                        </div>
                     </a>
 
-                    <a href="novos_amigos.html" class="popup-option">
-                        <span>+</span>
-                        Novos Amigos
-                    </a>
-
-                    <a href="../rodrigo/recomendacoes.html" class="popup-option">
-                        <span>♫</span>
-                        Recomendações
-                    </a>
-
-                    <a href="../pessoas_perto.html" class="popup-option">
-                         <span>🌐︎</span>
-                         Pessoas Perto
-                    </a>
+                    <a href="chat.html?user=maria"
+                       class="chat-button"
+                       aria-label="Abrir chat com Maria">💬</a>
                 </div>
-            </details>
-        </header>
 
-        <!-- Pesquisa de conversas e contactos -->
-        <section class="search-section">
-            <form class="search-form">
-                <span class="search-icon">⌕</span>
+                <div class="conversation-row" data-user-id="filipe">
+                    <a href="perfil_users.html?user=filipe" class="conversation">
+                        <div class="avatar">F</div>
 
-                <input
-                    type="search"
-                    placeholder="Pesquisar contactos..."
-                    aria-label="Pesquisar contactos"
-                >
+                        <div class="conversation-info">
+                            <div class="conversation-top">
+                                <h2>Filipe</h2>
+                            </div>
 
-                <button type="button">Pesquisar</button>
-            </form>
-        </section>
-
-        <!-- Lista de contactos -->
-        <section class="conversation-list">
-
-            <!-- Maria -->
-            <div class="conversation-row">
-                <a href="perfil_users.html?user=maria" class="conversation">
-                    <div class="avatar">M</div>
-
-                    <div class="conversation-info">
-                        <div class="conversation-top">
-                            <h2>Maria</h2>
-                            <span class="time">20:55</span>
+                            <div class="message-line">
+                                <p class="last-message" data-message-preview></p>
+                                <span class="time" data-message-time></span>
+                            </div>
                         </div>
-                        <p>Perfeito! Até lá! 💚</p>
-                    </div>
-                </a>
+                    </a>
 
-                <a href="chat.html?user=maria" class="chat-button" aria-label="Abrir chat com Maria">
-                    💬
-                </a>
-            </div>
+                    <a href="chat.html?user=filipe"
+                       class="chat-button"
+                       aria-label="Abrir chat com Filipe">💬</a>
+                </div>
 
-            <!-- Filipe -->
-            <div class="conversation-row">
-                <a href="perfil_users.html?user=filipe" class="conversation">
-                    <div class="avatar">F</div>
+                <div class="conversation-row" data-user-id="ana">
+                    <a href="perfil_users.html?user=ana" class="conversation">
+                        <div class="avatar">A</div>
 
-                    <div class="conversation-info">
-                        <div class="conversation-top">
-                            <h2>Filipe</h2>
-                            <span class="time">Ontem</span>
+                        <div class="conversation-info">
+                            <div class="conversation-top">
+                                <h2>Ana</h2>
+                            </div>
+
+                            <div class="message-line">
+                                <p class="last-message" data-message-preview></p>
+                                <span class="time" data-message-time></span>
+                            </div>
                         </div>
-                        <p>Estás bem?</p>
-                    </div>
-                </a>
+                    </a>
 
-                <a href="chat.html?user=filipe" class="chat-button" aria-label="Abrir chat com Filipe">
-                    💬
-                </a>
-            </div>
+                    <a href="chat.html?user=ana"
+                       class="chat-button"
+                       aria-label="Abrir chat com Ana">💬</a>
+                </div>
 
-            <!-- Ana -->
-            <div class="conversation-row">
-                <a href="perfil_users.html?user=ana" class="conversation">
-                    <div class="avatar">A</div>
+                <div class="conversation-row" data-user-id="santiago">
+                    <a href="perfil_users.html?user=santiago" class="conversation">
+                        <div class="avatar">S</div>
 
-                    <div class="conversation-info">
-                        <div class="conversation-top">
-                            <h2>Ana</h2>
-                            <span class="time">Ter.</span>
+                        <div class="conversation-info">
+                            <div class="conversation-top">
+                                <h2>Santiago</h2>
+                            </div>
+
+                            <div class="message-line">
+                                <p class="last-message" data-message-preview></p>
+                                <span class="time" data-message-time></span>
+                            </div>
                         </div>
-                        <p>Olá!</p>
-                    </div>
-                </a>
+                    </a>
 
-                <a href="chat.html?user=ana" class="chat-button" aria-label="Abrir chat com Ana">
-                    💬
-                </a>
-            </div>
+                    <a href="chat.html?user=santiago"
+                       class="chat-button"
+                       aria-label="Abrir chat com Santiago">💬</a>
+                </div>
 
-            <!-- Santiago -->
-            <div class="conversation-row">
-                <a href="perfil_users.html?user=santiago" class="conversation">
-                    <div class="avatar">S</div>
+                <div class="conversation-row" data-user-id="martim">
+                    <a href="perfil_users.html?user=martim" class="conversation">
+                        <div class="avatar">M</div>
 
-                    <div class="conversation-info">
-                        <div class="conversation-top">
-                            <h2>Santiago</h2>
-                            <span class="time">Seg.</span>
+                        <div class="conversation-info">
+                            <div class="conversation-top">
+                                <h2>Martim</h2>
+                            </div>
+
+                            <div class="message-line">
+                                <p class="last-message" data-message-preview></p>
+                                <span class="time" data-message-time></span>
+                            </div>
                         </div>
-                        <p>Como estás?</p>
-                    </div>
-                </a>
+                    </a>
 
-                <a href="chat.html?user=santiago" class="chat-button" aria-label="Abrir chat com Santiago">
-                    💬
-                </a>
-            </div>
+                    <a href="chat.html?user=martim"
+                       class="chat-button"
+                       aria-label="Abrir chat com Martim">💬</a>
+                </div>
 
-            <!-- Martim -->
-            <div class="conversation-row">
-                <a href="perfil_users.html?user=martim" class="conversation">
-                    <div class="avatar">M</div>
+            </section>
 
-                    <div class="conversation-info">
-                        <div class="conversation-top">
-                            <h2>Martim</h2>
-                            <span class="time">Seg.</span>
-                        </div>
-                        <p>Ok!</p>
-                    </div>
-                </a>
+        </div>
 
-                <a href="chat.html?user=martim" class="chat-button" aria-label="Abrir chat com Martim">
-                    💬
-                </a>
-            </div>
-
-        </section>
-
-        <!-- Navegação inferior -->
+        <!-- Navbar comum -->
         <nav class="bottom-nav">
 
             <a href="../home.html" class="nav-item">
@@ -203,8 +220,6 @@
         </nav>
 
     </main>
-
-    <script src="../../scripts/catia/contactos.js"></script>
 
 </body>
 </html>

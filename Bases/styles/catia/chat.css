@@ -559,53 +559,6 @@ input {
     font-weight: 800;
 }
 
-/* Ecrãs pequenos */
-
-@media (max-width: 360px) {
-    .chat-header {
-        padding: 12px;
-    }
-
-    .messages {
-        padding: 10px 12px 16px;
-        gap: 12px;
-    }
-
-    .message {
-        max-width: 82%;
-    }
-
-    .message-form {
-        padding: 10px 12px 14px;
-        gap: 7px;
-    }
-
-    .point-overlay {
-        padding: 0 8px;
-    }
-
-    .point-modal {
-        padding: 10px;
-    }
-
-    .point-option {
-        padding: 5px;
-        grid-template-columns: 13px 30px minmax(0, 1fr);
-    }
-
-    .point-option img {
-        width: 30px;
-        height: 30px;
-    }
-
-    .point-information strong {
-        font-size: 12px;
-    }
-
-    .point-information span {
-        font-size: 11px;
-    }
-}
 
 /* Cartão de ponto de encontro */
 

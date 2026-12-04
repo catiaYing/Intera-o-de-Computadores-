@@ -1,4 +1,6 @@
 
+"use strict";
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // Elementos principais
@@ -26,84 +28,236 @@ document.addEventListener("DOMContentLoaded", function () {
     let selectionMode = false;
     let currentMonth = "all";
 
-    // Dados dos festivais (data, mês e imagem)
+    // Dados sincronizados com pesquisar.html
     const FESTIVAIS = {
-        "MEO Alive": { data: "10 – 12 Junho 2027", mes: "6", imagem: "image-one" },
-        "Primavera Sound": { data: "12 – 14 Junho 2027", mes: "6", imagem: "image-four" },
-        "Sumol Summer Fest": { data: "3 – 4 Julho 2027", mes: "7", imagem: "image-three" },
-        "Meo Kalorama": { data: "29 Agosto 2027", mes: "8", imagem: "image-two" }
+
+        "nos alive": {
+            nome: "NOS Alive",
+            data: "10 – 12 Junho 2027",
+            mes: "6",
+            zona: "lisboa",
+            local: "Algés, Lisboa",
+            precoDesde: 45,
+            imagem: "image-one"
+        },
+
+        "primavera sound": {
+            nome: "Primavera Sound",
+            data: "12 – 14 Junho 2027",
+            mes: "6",
+            zona: "porto",
+            local: "Porto",
+            precoDesde: 75,
+            imagem: "image-four"
+        },
+
+        "sumol summer fest": {
+            nome: "Sumol Summer Fest",
+            data: "3 – 4 Julho 2027",
+            mes: "7",
+            zona: "oeste",
+            local: "Ericeira",
+            precoDesde: 45,
+            imagem: "image-three"
+        },
+
+        "meo kalorama": {
+            nome: "MEO Kalorama",
+            data: "29 Agosto 2027",
+            mes: "8",
+            zona: "lisboa",
+            local: "Lisboa",
+            precoDesde: 65,
+            imagem: "image-two"
+        }
     };
 
+    // Normalizar nomes para evitar diferenças entre maiúsculas
+    function normalizar(texto) {
+        return String(texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim()
+            .toLowerCase();
+    }
+
+    // Obter informação do festival
+    function obterInfoFestival(nome) {
+
+        const chave = normalizar(nome);
+
+        // Compatibilidade com registos antigos
+        if (chave === "meo alive") {
+            return FESTIVAIS["nos alive"];
+        }
+
+        return FESTIVAIS[chave] || {
+            nome: nome || "Festival",
+            data: "Data não indicada",
+            mes: "",
+            zona: "",
+            local: "Não indicado",
+            precoDesde: null,
+            imagem: "image-one"
+        };
+    }
+
+    // Ler bilhetes comprados
     function lerBilhetes() {
+
         try {
-            return JSON.parse(localStorage.getItem("bilhetesComprados")) || [];
+
+            const dados =
+                JSON.parse(localStorage.getItem("bilhetesComprados")) || [];
+
+            if (!Array.isArray(dados)) {
+                return [];
+            }
+
+            let foiAtualizado = false;
+
+            // Garantir que cada bilhete tem um ID individual
+            dados.forEach(function (bilhete, indice) {
+
+                if (
+                    bilhete.id === undefined ||
+                    bilhete.id === null ||
+                    bilhete.id === ""
+                ) {
+
+                    bilhete.id =
+                        "bilhete-" + Date.now() + "-" + indice;
+
+                    foiAtualizado = true;
+                }
+
+            });
+
+            if (foiAtualizado) {
+
+                localStorage.setItem(
+                    "bilhetesComprados",
+                    JSON.stringify(dados)
+                );
+
+            }
+
+            return dados;
+
         } catch (erro) {
+
+            console.error("Erro ao ler bilhetes:", erro);
+
             return [];
         }
     }
 
-    // Mostrar apenas os bilhetes efetivamente comprados
+    // Carregar bilhetes comprados
     function carregarBilhetes() {
 
         ticketList.innerHTML = "";
 
-        lerBilhetes().forEach(function (b) {
+        const bilhetes = lerBilhetes();
 
-            const info = FESTIVAIS[b.festival] ||
-                { data: "", mes: "", imagem: "image-one" };
+        bilhetes.forEach(function (b) {
+
+            const info = obterInfoFestival(b.festival);
 
             const artigo = document.createElement("article");
-            artigo.className = "ticket-item";
-            artigo.dataset.month = info.mes;
-            artigo.dataset.id = b.id;
 
+            artigo.className = "ticket-item";
+
+            artigo.dataset.month = info.mes;
+
+            artigo.dataset.id = String(b.id);
+
+            // Círculo de seleção
             const circulo = document.createElement("div");
+
             circulo.className = "select-circle";
 
-            const link= document.createElement("a");
-            link.href = "bilhete_digital.html";
+            // Link individual de cada bilhete
+            const link = document.createElement("a");
+
+            link.href =
+                "bilhete_digital.html?id=" +
+                encodeURIComponent(String(b.id));
+
             link.className = "ticket-link";
 
+            // Imagem
             const imagem = document.createElement("div");
-            imagem.className = "ticket-image " + info.imagem;
+
+            imagem.className =
+                "ticket-image " + info.imagem;
+
             imagem.innerHTML = "<span>♫</span>";
 
+            // Detalhes
             const detalhes = document.createElement("div");
+
             detalhes.className = "ticket-details";
 
+            // Tipo de bilhete
             const tipo = document.createElement("span");
+
             tipo.className = "ticket-type";
-            tipo.textContent = String(b.tipo).toUpperCase() +
-                (b.quantidade > 1 ? " · ×" + b.quantidade : "");
 
+            tipo.textContent =
+                String(b.tipo || "Bilhete").toUpperCase() +
+                (Number(b.quantidade) > 1
+                    ? " · ×" + b.quantidade
+                    : "");
+
+            // Nome do festival
             const nome = document.createElement("h3");
-            nome.textContent = b.festival;
 
+            nome.textContent = info.nome;
+
+            // Data sincronizada com pesquisar.html
             const data = document.createElement("p");
+
             data.textContent = info.data;
 
+            // Preço efetivamente pago
             const preco = document.createElement("span");
+
             preco.className = "ticket-price";
-            preco.textContent = Number(b.total).toLocaleString("pt-PT", {
-                style: "currency",
-                currency: "EUR"
-            });
+
+            const total = Number(b.total);
+
+            preco.textContent = Number.isFinite(total)
+                ? total.toLocaleString("pt-PT", {
+                    style: "currency",
+                    currency: "EUR"
+                })
+                : "";
 
             detalhes.append(tipo, nome, data, preco);
 
+            // Seta
             const seta = document.createElement("span");
+
             seta.className = "ticket-arrow";
+
             seta.textContent = "›";
 
+            // Construir cartão
             link.append(imagem, detalhes, seta);
+
             artigo.append(circulo, link);
+
             ticketList.appendChild(artigo);
+
         });
     }
 
     // Obter bilhetes selecionados
     function getSelectedTickets() {
-        return ticketList.querySelectorAll(".ticket-item.selected");
+
+        return ticketList.querySelectorAll(
+            ".ticket-item.selected"
+        );
     }
 
     // Atualizar contador
@@ -112,7 +266,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const quantidade = getSelectedTickets().length;
 
         selectedCount.textContent =
-            quantidade + (quantidade === 1
+            quantidade +
+            (quantidade === 1
                 ? " selecionado"
                 : " selecionados");
 
@@ -137,17 +292,20 @@ document.addEventListener("DOMContentLoaded", function () {
         selectButton.textContent =
             selectionMode ? "Fechar" : "Selecionar";
 
-        // Limpar seleções ao sair do modo
+        // Limpar seleções ao sair
         if (!selectionMode) {
 
-            ticketList.querySelectorAll(".ticket-item.selected")
-                .forEach(ticket => {
-                    ticket.classList.remove("selected");
-                });
+            ticketList.querySelectorAll(
+                ".ticket-item.selected"
+            ).forEach(function (ticket) {
 
+                ticket.classList.remove("selected");
+
+            });
         }
 
         atualizarSelecao();
+
     });
 
     // Selecionar ou desselecionar bilhetes
@@ -155,20 +313,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const ticket = event.target.closest(".ticket-item");
 
-        if (!ticket) return;
+        if (!ticket) {
+            return;
+        }
 
-        // abrir bilhete normalmente
-        if(!selectionMode) return;
+        // Abrir bilhete normalmente
+        if (!selectionMode) {
+            return;
+        }
 
-        //no modo selecionar, marcar o bilhete
+        // No modo selecionar, impedir navegação
         event.preventDefault();
 
-        //ignorar bilhetes escondidos filtro
-        if (ticket.style.display== "none") return;
+        // Ignorar bilhetes escondidos
+        if (ticket.style.display === "none") {
+            return;
+        }
 
         ticket.classList.toggle("selected");
 
         atualizarSelecao();
+
     });
 
     // Cancelar seleção
@@ -182,12 +347,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         selectButton.textContent = "Selecionar";
 
-        ticketList.querySelectorAll(".ticket-item.selected")
-            .forEach(ticket => {
-                ticket.classList.remove("selected");
-            });
+        ticketList.querySelectorAll(
+            ".ticket-item.selected"
+        ).forEach(function (ticket) {
+
+            ticket.classList.remove("selected");
+
+        });
 
         atualizarSelecao();
+
     });
 
     // Abrir modal de eliminação
@@ -195,7 +364,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const quantidade = getSelectedTickets().length;
 
-        if (quantidade === 0) return;
+        if (quantidade === 0) {
+            return;
+        }
 
         document.getElementById("deleteTitle").textContent =
             quantidade === 1
@@ -206,6 +377,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "Tens a certeza de que queres eliminar os bilhetes selecionados?";
 
         deleteModal.classList.add("show");
+
     });
 
     // Cancelar eliminação
@@ -220,27 +392,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const selecionados = getSelectedTickets();
 
-        if (selecionados.length === 0) return;
+        if (selecionados.length === 0) {
+            return;
+        }
 
-        // Remover bilhetes selecionados (também do armazenamento)
-        const idsRemovidos = Array.from(selecionados).map(t => t.dataset.id);
+        // IDs dos bilhetes eliminados
+        const idsRemovidos = Array.from(selecionados).map(
+            function (ticket) {
+                return String(ticket.dataset.id);
+            }
+        );
 
         try {
+
+            // Remover apenas os bilhetes selecionados
+            const restantes = lerBilhetes().filter(
+                function (bilhete) {
+
+                    return !idsRemovidos.includes(
+                        String(bilhete.id)
+                    );
+
+                }
+            );
+
             localStorage.setItem(
                 "bilhetesComprados",
-                JSON.stringify(lerBilhetes().filter(
-                    b => !idsRemovidos.includes(String(b.id))
-                ))
+                JSON.stringify(restantes)
             );
-        } catch (erro) {}
 
-        selecionados.forEach(ticket => {
+        } catch (erro) {
+
+            console.error("Erro ao eliminar bilhetes:", erro);
+
+        }
+
+        // Remover cartões da página
+        selecionados.forEach(function (ticket) {
+
             ticket.remove();
+
         });
 
         deleteModal.classList.remove("show");
 
-        // Sair do modo de seleção
+        // Sair do modo seleção
         selectionMode = false;
 
         document.body.classList.remove("selection-mode");
@@ -253,6 +449,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Mostrar sucesso
         successModal.classList.add("show");
+
     });
 
     // Fechar modal de sucesso
@@ -266,7 +463,9 @@ document.addEventListener("DOMContentLoaded", function () {
     deleteModal.addEventListener("click", function (event) {
 
         if (event.target === deleteModal) {
+
             deleteModal.classList.remove("show");
+
         }
 
     });
@@ -274,29 +473,37 @@ document.addEventListener("DOMContentLoaded", function () {
     successModal.addEventListener("click", function (event) {
 
         if (event.target === successModal) {
+
             successModal.classList.remove("show");
+
         }
 
     });
 
     // Filtro por mês
-    document.querySelectorAll(".category").forEach(button => {
+    document.querySelectorAll(".category").forEach(
+        function (button) {
 
-        button.addEventListener("click", function () {
+            button.addEventListener("click", function () {
 
-            document.querySelectorAll(".category").forEach(item => {
-                item.classList.remove("active");
+                document.querySelectorAll(".category").forEach(
+                    function (item) {
+
+                        item.classList.remove("active");
+
+                    }
+                );
+
+                this.classList.add("active");
+
+                currentMonth = this.dataset.month;
+
+                atualizarLista();
+
             });
 
-            this.classList.add("active");
-
-            currentMonth = this.dataset.month;
-
-            atualizarLista();
-
-        });
-
-    });
+        }
+    );
 
     // Pesquisa por nome do festival
     ticketSearch.addEventListener("input", atualizarLista);
@@ -305,14 +512,15 @@ document.addEventListener("DOMContentLoaded", function () {
     function atualizarLista() {
 
         const pesquisa = ticketSearch.value
-            .toLowerCase()
+            .toLocaleLowerCase("pt-PT")
             .trim();
 
-        const tickets = ticketList.querySelectorAll(".ticket-item");
+        const tickets =
+            ticketList.querySelectorAll(".ticket-item");
 
         let visiveis = 0;
 
-        tickets.forEach(ticket => {
+        tickets.forEach(function (ticket) {
 
             const nome = ticket.textContent.toLowerCase();
 
@@ -336,14 +544,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        // Mostrar mensagem quando não existem resultados
+        // Mensagem quando não existem resultados
         emptyMessage.hidden = visiveis !== 0;
 
         atualizarSelecao();
+
     }
 
     // Inicializar página
     carregarBilhetes();
+
     atualizarLista();
 
 });

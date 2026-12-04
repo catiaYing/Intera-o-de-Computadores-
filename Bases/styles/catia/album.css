@@ -157,16 +157,3 @@ body {
 .album-page footer button:hover {
     background: #BFE600;
 }
-
-/* Responsive */
-
-@media (max-width: 360px) {
-    .album-page {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .photo-grid {
-        gap: 6px;
-    }
-}
