@@ -330,6 +330,58 @@ function iniciarSelecao() {
     };
 
 
+    const botaoRemover = document.getElementById("remover");
+
+    function normalizarNome(texto) {
+        let n = String(texto || "")
+            .normalize("NFD")
+            .replace(/[̀-ͯ]/g, "")
+            .trim()
+            .toLowerCase();
+
+        return n === "meo alive" ? "nos alive" : n;
+    }
+
+    function lerBilhetesComprados() {
+        try {
+            const lista = JSON.parse(
+                localStorage.getItem("bilhetesComprados")
+            );
+            return Array.isArray(lista) ? lista : [];
+        } catch (erro) {
+            return [];
+        }
+    }
+
+    function bilheteDoFestival(bilhete) {
+        return normalizarNome(bilhete.festival) === normalizarNome(nome);
+    }
+
+    botaoRemover.hidden =
+        !lerBilhetesComprados().some(bilheteDoFestival);
+
+    botaoRemover.onclick = function() {
+
+        if (!confirm("Remover " + nome + " dos teus bilhetes?")) {
+            return;
+        }
+
+        localStorage.setItem(
+            "bilhetesComprados",
+            JSON.stringify(
+                lerBilhetesComprados().filter(function(bilhete) {
+                    return !bilheteDoFestival(bilhete);
+                })
+            )
+        );
+
+        botaoRemover.hidden = true;
+
+        mensagem.textContent =
+            "Festival removido dos teus bilhetes.";
+    };
+
+
     /*  13. MOSTRAR TOTAL INICIAL  */
 
     atualizarTotal();

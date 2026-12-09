@@ -269,3 +269,27 @@
 .rodape {
     padding: 8px 20px 20px;
 }
+
+.botao-remover {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+    padding: 12px 18px;
+    border: 2px solid #DC2626;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #DC2626;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.botao-remover[hidden] {
+    display: none;
+}
+
+.botao-remover:hover {
+    background: #FEE2E2;
+}
