@@ -220,6 +220,12 @@ body {
 
 /* Private profile */
 
+/* 默认隐藏私密主页内容，由 JavaScript 控制显示 */
+
+#privateProfile {
+    display: none;
+}
+
 .private-profile {
     padding: 35px 12px;
     text-align: center;
@@ -265,6 +271,8 @@ body {
 }
 
 /* Modals */
+
+/* 所有弹窗默认隐藏，由 JavaScript 控制打开和关闭 */
 
 .modal {
     display: none;
@@ -384,4 +392,3 @@ body {
     font-size: 28px;
     font-weight: 800;
 }
-

@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Perfil</title>
 
     <link rel="stylesheet" href="../../styles/catia/perfil_users.css">
@@ -15,12 +16,15 @@
 
     <main class="profile-page">
 
+        <!-- Header -->
         <header class="profile-header">
+
             <a href="contactos.html" class="back-button">←</a>
 
             <h1>Perfil</h1>
 
             <details class="menu">
+
                 <summary>⋮</summary>
 
                 <div class="menu-options">
@@ -46,8 +50,11 @@
                     </button>
 
                 </div>
+
             </details>
+
         </header>
+
 
         <!-- Informações do perfil -->
         <section class="profile-info">
@@ -76,12 +83,12 @@
                 </div>
 
             </div>
+
         </section>
 
+
         <!-- Perfil privado -->
-        <section class="private-profile"
-            id="privateProfile"
-            style="display: none;">
+        <section class="private-profile" id="privateProfile">
 
             <div class="private-icon">🔒</div>
 
@@ -92,6 +99,7 @@
             </p>
 
         </section>
+
 
         <!-- Fotografias -->
         <section class="photos-section" id="photosSection">
@@ -105,7 +113,9 @@
                 <div class="photo-placeholder">Foto 3</div>
 
             </div>
+
         </section>
+
 
         <!-- Artistas favoritos -->
         <section class="favorite-section" id="artistsSection">
@@ -116,6 +126,7 @@
 
         </section>
 
+
         <!-- Músicas favoritas -->
         <section class="favorite-section" id="songsSection">
 
@@ -125,15 +136,19 @@
 
         </section>
 
+
         <!-- Botão Chat -->
         <a href="chat.html?user=maria"
             id="profileChat"
             data-user-id="maria"
             class="chat-button">
+
             Chat
+
         </a>
 
     </main>
+
 
     <!-- Janela QR Code -->
     <div class="modal" id="qrModal">
@@ -143,7 +158,9 @@
             <button type="button"
                 class="close-button"
                 onclick="fecharQR()">
+
                 ×
+
             </button>
 
             <h2>QR Code</h2>
@@ -158,7 +175,9 @@
             <p id="qrUserId">@maria_123</p>
 
         </div>
+
     </div>
+
 
     <!-- Janela de denúncia -->
     <div class="modal" id="reportModal">
@@ -168,7 +187,9 @@
             <button type="button"
                 class="close-button"
                 onclick="fecharDenuncia()">
+
                 ×
+
             </button>
 
             <h2 id="reportTitle">Denunciar Maria</h2>
@@ -184,6 +205,7 @@
                         name="motivo"
                         value="Conteúdo inadequado"
                         required>
+
                     Conteúdo inadequado
                 </label>
 
@@ -191,6 +213,7 @@
                     <input type="radio"
                         name="motivo"
                         value="Assédio ou bullying">
+
                     Assédio ou bullying
                 </label>
 
@@ -198,6 +221,7 @@
                     <input type="radio"
                         name="motivo"
                         value="Conta falsa">
+
                     Conta falsa
                 </label>
 
@@ -205,6 +229,7 @@
                     <input type="radio"
                         name="motivo"
                         value="Spam">
+
                     Spam
                 </label>
 
@@ -212,6 +237,7 @@
                     <input type="radio"
                         name="motivo"
                         value="Outro">
+
                     Outro
                 </label>
 
@@ -223,23 +249,30 @@
 
                     <button type="button"
                         onclick="fecharDenuncia()">
+
                         Cancelar
+
                     </button>
 
                     <button type="submit"
                         class="confirm-button">
+
                         Enviar denúncia
+
                     </button>
 
                 </div>
+
             </form>
+
         </div>
+
     </div>
+
 
     <!-- Janela de confirmação para remover amigo -->
     <div class="modal"
         id="removeFriendModal"
-        style="display: none;"
         role="dialog"
         aria-modal="true"
         aria-labelledby="removeFriendTitle">
@@ -250,7 +283,9 @@
                 class="close-button"
                 id="cancelRemoveFriend"
                 aria-label="Cancelar">
+
                 ×
+
             </button>
 
             <h2 id="removeFriendTitle">
@@ -265,23 +300,29 @@
 
                 <button type="button"
                     id="cancelRemoveFriendButton">
+
                     Cancelar
+
                 </button>
 
                 <button type="button"
                     class="confirm-button"
                     id="confirmRemoveFriendButton">
+
                     Sim, remover
+
                 </button>
 
             </div>
+
         </div>
+
     </div>
+
 
     <!-- Janela de remoção concluída -->
     <div class="modal"
         id="removeFriendSuccessModal"
-        style="display: none;"
         role="dialog"
         aria-modal="true"
         aria-labelledby="removeFriendSuccessTitle">
@@ -299,7 +340,9 @@
             </p>
 
         </div>
+
     </div>
+
 
     <!-- Janela de sucesso da denúncia -->
     <div class="modal" id="successModal">
@@ -317,10 +360,13 @@
             <button type="button"
                 class="confirm-button"
                 onclick="fecharSucesso()">
+
                 OK
+
             </button>
 
         </div>
+
     </div>
 
 </body>
