@@ -57,33 +57,19 @@
                     <button type="button" id="closeFestival">×</button>
                 </div>
 
-                <div class="festival-list">
-
-                    <label class="festival-option">
-                        <input type="radio" name="festival" value="MEO Alive">
-                        <span>MEO Alive</span>
-                    </label>
-
-                    <label class="festival-option">
-                        <input type="radio" name="festival" value="Meo Kalorama">
-                        <span>Meo Kalorama</span>
-                    </label>
-
-                    <label class="festival-option">
-                        <input type="radio" name="festival" value="Sumol Summer Fest">
-                        <span>Sumol Summer Fest</span>
-                    </label>
-
-                    <label class="festival-option">
-                        <input type="radio" name="festival" value="Primavera Sound">
-                        <span>Primavera Sound</span>
-                    </label>
-
+                <!-- Festivais carregados automaticamente a partir dos bilhetes -->
+                <div class="festival-list" id="festivalList">
+                    <!-- As opções serão geradas pelo JavaScript -->
                 </div>
 
                 <div class="festival-buttons">
-                    <button type="button" id="cancelFestival">Cancelar</button>
-                    <button type="button" id="confirmFestival">Continuar</button>
+                    <button type="button" id="cancelFestival">
+                        Cancelar
+                    </button>
+
+                    <button type="button" id="confirmFestival">
+                        Continuar
+                    </button>
                 </div>
 
             </section>
@@ -146,8 +132,13 @@
 
                 <!-- Botões -->
                 <div class="point-buttons">
-                    <button type="button" id="cancelPoint">Cancelar</button>
-                    <button type="button" id="confirmPoint">Convidar</button>
+                    <button type="button" id="cancelPoint">
+                        Cancelar
+                    </button>
+
+                    <button type="button" id="confirmPoint">
+                        Convidar
+                    </button>
                 </div>
 
             </section>
@@ -187,4 +178,5 @@
     <script src="../../scripts/catia/chat.js"></script>
 
 </body>
+
 </html>

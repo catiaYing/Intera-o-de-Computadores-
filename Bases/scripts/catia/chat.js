@@ -1,4 +1,3 @@
-
 /* BANDy - Chat */
 
 /* =====================================================
@@ -71,7 +70,8 @@ document.title = "Chat - " + userName;
 const festivaisValidos = [
     "alive",
     "kalorama",
-    "primavera"
+    "primavera",
+    "sumol"
 ];
 
 const festivalURL = params.get("festival");
@@ -122,14 +122,6 @@ const storageKey = "bandy_messages_" + user;
 /* =====================================================
    4. Mensagens iniciais
 ===================================================== */
-
-/*
-   Estas mensagens são apenas mensagens de demonstração.
-   São guardadas uma única vez.
-
-   Depois disso, o Chat utiliza as mensagens guardadas
-   no localStorage e não volta a substituir a conversa.
-*/
 
 function createInitialMessages() {
     const now = Date.now();
@@ -273,7 +265,6 @@ function createInitialMessages() {
         ];
     }
 
-    /* Contactos novos começam com conversa vazia */
     return [];
 }
 
@@ -282,7 +273,6 @@ function createInitialMessages() {
    5. Carregar e guardar mensagens
 ===================================================== */
 
-/* Carregar mensagens guardadas */
 function loadMessages() {
     try {
         const saved = localStorage.getItem(storageKey);
@@ -298,7 +288,6 @@ function loadMessages() {
         console.error("Erro ao carregar mensagens:", error);
     }
 
-    /* Se ainda não existir conversa, criar mensagens iniciais */
     const initialMessages = createInitialMessages();
 
     saveMessages(initialMessages);
@@ -307,7 +296,6 @@ function loadMessages() {
 }
 
 
-/* Guardar mensagens no formato partilhado com contactos.js */
 function saveMessages(list) {
     try {
         const formattedMessages = list.map(item => {
@@ -323,8 +311,6 @@ function saveMessages(list) {
 
             return {
                 ...item,
-
-                /* Campos usados por contactos.js */
                 text: text,
                 timestamp: item.timestamp || Date.now(),
                 sender: item.type === "sent" ? "me" : "contact"
@@ -346,7 +332,6 @@ function saveMessages(list) {
 }
 
 
-/* Mensagens da conversa atual */
 let chatMessages = loadMessages();
 
 
@@ -362,7 +347,6 @@ function getCurrentTime() {
 }
 
 
-/* Atualizar o estado de leitura das mensagens enviadas */
 function acompanharLeitura(mensagem) {
     mensagem.readStatus = "Enviada";
 
@@ -389,7 +373,6 @@ function showMessages() {
         const item = chatMessages[i];
         const message = document.createElement("div");
 
-        /* Fotografia */
         if (item.type === "photo") {
             message.className = "message sent photo-message";
 
@@ -407,7 +390,6 @@ function showMessages() {
 
             message.appendChild(photoStatus);
 
-        /* Convite de ponto de encontro */
         } else if (item.type === "invitation") {
             message.className = "message sent point-message";
 
@@ -470,7 +452,6 @@ function showMessages() {
             content.appendChild(routeButton);
             message.appendChild(content);
 
-        /* Mensagem de texto */
         } else {
             message.className = "message " + item.type;
 
@@ -496,7 +477,6 @@ function showMessages() {
 }
 
 
-/* Mostrar mensagens ao abrir o Chat */
 showMessages();
 
 
@@ -523,11 +503,8 @@ messageForm.addEventListener("submit", function(event) {
 
     chatMessages.push(newMessage);
 
-    /* Guardar para sincronizar com Contactos */
     saveMessages(chatMessages);
-
     acompanharLeitura(newMessage);
-
     showMessages();
 
     messageInput.value = "";
@@ -586,7 +563,6 @@ if (
 
     saveMessages(chatMessages);
     acompanharLeitura(photoMessage);
-
     showMessages();
 
     sessionStorage.removeItem("bandySelectedPhoto");
@@ -595,17 +571,120 @@ if (
 
 
 /* =====================================================
-   12. Escolher Festival
+   12. Escolher Festival - sincronizado com os bilhetes
 ===================================================== */
 
+// Normalizar os nomes dos festivais guardados nos bilhetes
+function normalizarFestival(nome) {
+    const nomeNormalizado = String(nome || "")
+        .toLowerCase()
+        .trim()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    const equivalencias = {
+        "nos alive": "NOS Alive",
+        "meo alive": "MEO Alive",
+        "alive": "NOS Alive",
+        "kalorama": "Meo Kalorama",
+        "meo kalorama": "Meo Kalorama",
+        "sumol": "Sumol Summer Fest",
+        "sumol summer fest": "Sumol Summer Fest",
+        "primavera": "Primavera Sound",
+        "primavera sound": "Primavera Sound"
+    };
+
+    return equivalencias[nomeNormalizado] || null;
+}
+
+
+// Ler os festivais que têm bilhetes comprados
+function obterFestivaisComBilhete() {
+    try {
+        const bilhetes = JSON.parse(
+            localStorage.getItem("bilhetesComprados") || "[]"
+        );
+
+        if (!Array.isArray(bilhetes)) {
+            return [];
+        }
+
+        const festivais = bilhetes
+            .filter(bilhete => {
+                return Number(bilhete.quantidade) > 0;
+            })
+            .map(bilhete => normalizarFestival(bilhete.festival))
+            .filter(Boolean);
+
+        // Cada festival aparece apenas uma vez, mesmo com vários bilhetes
+        return [...new Set(festivais)];
+
+    } catch (error) {
+        console.error("Erro ao carregar bilhetes:", error);
+        return [];
+    }
+}
+
+
+// Gerar as opções do modal a partir dos bilhetes
+function carregarFestivaisDisponiveis() {
+    const festivalList = document.getElementById("festivalList");
+    const confirmButton = document.getElementById("confirmFestival");
+
+    if (!festivalList) {
+        console.error(
+            "Elemento festivalList não encontrado. Verifica o chat.html."
+        );
+        return;
+    }
+
+    festivalList.innerHTML = "";
+
+    const festivais = obterFestivaisComBilhete();
+
+    if (confirmButton) {
+        confirmButton.disabled = festivais.length === 0;
+    }
+
+    if (festivais.length === 0) {
+        const mensagem = document.createElement("p");
+        mensagem.className = "no-festivals-message";
+        mensagem.textContent =
+            "Ainda não tens bilhetes. Compra um bilhete para escolher um festival.";
+
+        festivalList.appendChild(mensagem);
+        return;
+    }
+
+    festivais.forEach(festival => {
+        const label = document.createElement("label");
+        label.className = "festival-option";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "festival";
+        input.value = festival;
+
+        const span = document.createElement("span");
+        span.textContent = festival;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        festivalList.appendChild(label);
+    });
+}
+
+
+// Abrir a seleção de festivais
 document.getElementById("markPointOption")
     .addEventListener("click", function() {
         attachmentMenu.classList.remove("show");
+        carregarFestivaisDisponiveis();
         festivalOverlay.classList.add("show");
     });
 
 
-/* Fechar Festival */
+// Fechar Festival
 function closeFestival() {
     festivalOverlay.classList.remove("show");
 }
@@ -617,16 +696,15 @@ document.getElementById("cancelFestival")
     .addEventListener("click", closeFestival);
 
 
-/* Confirmar Festival e abrir escolha do Palco */
+// Confirmar Festival e abrir a escolha do ponto de encontro
 document.getElementById("confirmFestival")
     .addEventListener("click", function() {
-        const selectedFestival =
-            document.querySelector(
-                'input[name="festival"]:checked'
-            );
+        const selectedFestival = document.querySelector(
+            'input[name="festival"]:checked'
+        );
 
-        if (selectedFestival === null) {
-            alert("Escolhe primeiro um festival.");
+        if (!selectedFestival) {
+            alert("Escolhe primeiro um festival onde tens bilhete.");
             return;
         }
 
@@ -636,6 +714,12 @@ document.getElementById("confirmFestival")
         );
 
         closeFestival();
+
+        // Limpar uma seleção de local anterior
+        document.querySelectorAll('input[name="meetingPoint"]')
+            .forEach(input => {
+                input.checked = false;
+            });
 
         pointOverlay.classList.add("show");
     });
@@ -677,6 +761,7 @@ document.getElementById("confirmPoint")
 
             closePoint();
 
+            carregarFestivaisDisponiveis();
             festivalOverlay.classList.add("show");
 
             return;
@@ -695,7 +780,6 @@ document.getElementById("confirmPoint")
         chatMessages.push(invitation);
 
         saveMessages(chatMessages);
-
         showMessages();
 
         closePoint();
@@ -709,7 +793,6 @@ document.getElementById("confirmPoint")
             invitation.accepted = true;
 
             saveMessages(chatMessages);
-
             showMessages();
 
             inviteOverlay.classList.add("show");
@@ -738,7 +821,6 @@ document.getElementById("confirmPoint")
                     invitation.timestamp = Date.now();
 
                     saveMessages(chatMessages);
-
                     showMessages();
                 }
             }, 1000);

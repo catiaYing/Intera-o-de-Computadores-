@@ -800,3 +800,21 @@ input {
     margin-top: 4px;
     text-align: right;
 }
+
+
+/* Mensagem quando não existem bilhetes */
+.no-festivals-message {
+    padding: 18px 12px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Botão continuar desativado */
+#confirmFestival:disabled {
+    background: var(--border);
+    color: var(--gray);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
