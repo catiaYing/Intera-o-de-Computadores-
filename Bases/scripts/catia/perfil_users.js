@@ -2,7 +2,7 @@
 const CHAVE_AMIGOS_REMOVIDOS = "bandy_amigos_removidos";
 
 /* =========================
-   Dados dos perfis
+   Perfis públicos
 ========================= */
 
 const perfis = {
@@ -64,6 +64,44 @@ const perfis = {
         fotografias: ["Foto 1", "Foto 2", "Foto 3"],
         artistas: ["Ed Sheeran", "Justin Bieber", "Bruno Mars"],
         musicas: ["Perfect", "Love Yourself", "Talking to the Moon"]
+    },
+
+    // Utilizadores numéricos com perfil público
+
+    "888": {
+        nome: "888",
+        avatar: "U",
+        id: "@joao_888",
+        fotos: 6,
+        amigos: 18,
+        favoritos: 9,
+        fotografias: ["Foto 1", "Foto 2", "Foto 3", "Foto 4", "Foto 5", "Foto 6"],
+        artistas: ["Post Malone", "Travis Scott", "The Weeknd"],
+        musicas: ["Circles", "Goosebumps", "Die For You"]
+    },
+
+    "123": {
+        nome: "123",
+        avatar: "U",
+        id: "@sofia_123",
+        fotos: 8,
+        amigos: 24,
+        favoritos: 11,
+        fotografias: ["Foto 1", "Foto 2", "Foto 3", "Foto 4", "Foto 5", "Foto 6", "Foto 7", "Foto 8"],
+        artistas: ["Sabrina Carpenter", "Ariana Grande", "Billie Eilish"],
+        musicas: ["Espresso", "we can't be friends", "Birds of a Feather"]
+    },
+
+    "118": {
+        nome: "118",
+        avatar: "U",
+        id: "@miguel_118",
+        fotos: 5,
+        amigos: 15,
+        favoritos: 8,
+        fotografias: ["Foto 1", "Foto 2", "Foto 3", "Foto 4", "Foto 5"],
+        artistas: ["Bruno Mars", "Justin Bieber", "Drake"],
+        musicas: ["APT.", "Sorry", "God's Plan"]
     }
 };
 
@@ -73,15 +111,54 @@ const perfis = {
 ========================= */
 
 const parametros = new URLSearchParams(window.location.search);
-
 const userId = parametros.get("user") || "maria";
 
-const perfil = perfis[userId] || perfis.maria;
+// Procurar o utilizador na lista de perfis públicos
+let perfil = perfis[userId];
+
+// Se não existir na lista, será privado
+const perfilPrivado = !perfil;
+
+// Obter nome do contacto para mostrar no perfil privado
+if (!perfil) {
+    let contactos = [];
+
+    try {
+        contactos = JSON.parse(
+            localStorage.getItem("bandy_novos_contactos") || "[]"
+        );
+
+        if (!Array.isArray(contactos)) {
+            contactos = [];
+        }
+    } catch (error) {
+        contactos = [];
+    }
+
+    const contacto = contactos.find(
+        item => String(item.id) === String(userId)
+    );
+
+    const nome = contacto
+        ? (contacto.nome || contacto.name || "Utilizador")
+        : "Utilizador";
+
+    perfil = {
+        nome: nome,
+        avatar: nome.charAt(0).toUpperCase(),
+        id: contacto?.username || contacto?.userTag || "@" + userId,
+        fotos: 0,
+        amigos: 0,
+        favoritos: 0,
+        fotografias: [],
+        artistas: [],
+        musicas: []
+    };
+}
 
 
 /* =========================
-   Atualizar informações
-   do perfil
+   Atualizar informações do perfil
 ========================= */
 
 function atualizarPerfil() {
@@ -90,36 +167,45 @@ function atualizarPerfil() {
     const nome = document.getElementById("profileName");
     const id = document.getElementById("profileId");
 
-    if (avatar) {
-        avatar.textContent = perfil.avatar;
-    }
-
-    if (nome) {
-        nome.textContent = perfil.nome;
-    }
-
-    if (id) {
-        id.textContent = perfil.id;
-    }
+    if (avatar) avatar.textContent = perfil.avatar;
+    if (nome) nome.textContent = perfil.nome;
+    if (id) id.textContent = perfil.id;
 
     document.title = "Perfil - " + perfil.nome;
+
+    // Elementos do perfil
+    const privateProfile = document.getElementById("privateProfile");
+    const profileStats = document.getElementById("profileStats");
+    const photosSection = document.getElementById("photosSection");
+    const artistsSection = document.getElementById("artistsSection");
+    const songsSection = document.getElementById("songsSection");
+
+    // Perfil privado ou público
+    if (perfilPrivado) {
+
+        if (privateProfile) privateProfile.style.display = "block";
+        if (profileStats) profileStats.style.display = "none";
+        if (photosSection) photosSection.style.display = "none";
+        if (artistsSection) artistsSection.style.display = "none";
+        if (songsSection) songsSection.style.display = "none";
+
+    } else {
+
+        if (privateProfile) privateProfile.style.display = "none";
+        if (profileStats) profileStats.style.display = "";
+        if (photosSection) photosSection.style.display = "";
+        if (artistsSection) artistsSection.style.display = "";
+        if (songsSection) songsSection.style.display = "";
+    }
 
     // Estatísticas
     const photoCount = document.getElementById("photoCount");
     const friendCount = document.getElementById("friendCount");
     const favoriteCount = document.getElementById("favoriteCount");
 
-    if (photoCount) {
-        photoCount.textContent = perfil.fotos;
-    }
-
-    if (friendCount) {
-        friendCount.textContent = perfil.amigos;
-    }
-
-    if (favoriteCount) {
-        favoriteCount.textContent = perfil.favoritos;
-    }
+    if (photoCount) photoCount.textContent = perfil.fotos;
+    if (friendCount) friendCount.textContent = perfil.amigos;
+    if (favoriteCount) favoriteCount.textContent = perfil.favoritos;
 
     // Fotografias
     const photoGrid = document.getElementById("photoGrid");
@@ -127,12 +213,10 @@ function atualizarPerfil() {
     if (photoGrid) {
         photoGrid.innerHTML = "";
 
-        perfil.fotografias.forEach((foto, index) => {
+        perfil.fotografias.forEach(foto => {
             const elemento = document.createElement("div");
-
             elemento.className = "photo-placeholder";
             elemento.textContent = foto;
-
             photoGrid.appendChild(elemento);
         });
     }
@@ -145,10 +229,8 @@ function atualizarPerfil() {
 
         perfil.artistas.forEach(artista => {
             const elemento = document.createElement("div");
-
             elemento.className = "favorite-item";
             elemento.textContent = artista;
-
             artistsList.appendChild(elemento);
         });
     }
@@ -161,19 +243,19 @@ function atualizarPerfil() {
 
         perfil.musicas.forEach(musica => {
             const elemento = document.createElement("div");
-
             elemento.className = "favorite-item";
             elemento.textContent = musica;
-
             songsList.appendChild(elemento);
         });
     }
 
-    // Botão Chat: direcionar para o utilizador correto
+    // Botão Chat
     const profileChat = document.getElementById("profileChat");
 
     if (profileChat) {
-        profileChat.href = "chat.html?user=" + userId;
+        profileChat.href =
+            "chat.html?user=" + encodeURIComponent(userId);
+
         profileChat.dataset.userId = userId;
     }
 
@@ -192,9 +274,7 @@ function atualizarPerfil() {
     }
 
     // Mensagem de remoção
-    const removeMessage = document.getElementById(
-        "removeFriendMessage"
-    );
+    const removeMessage = document.getElementById("removeFriendMessage");
 
     if (removeMessage) {
         removeMessage.textContent =
@@ -219,9 +299,11 @@ function atualizarPerfil() {
 
 function obterAmigosRemovidos() {
     try {
-        return JSON.parse(
+        const lista = JSON.parse(
             localStorage.getItem(CHAVE_AMIGOS_REMOVIDOS) || "[]"
         );
+
+        return Array.isArray(lista) ? lista.map(String) : [];
     } catch (error) {
         return [];
     }
@@ -348,7 +430,6 @@ function copiarLinkFallback(link) {
     campo.style.opacity = "0";
 
     document.body.appendChild(campo);
-
     campo.select();
 
     try {
@@ -438,10 +519,7 @@ function mostrarModalRemoverAmigo() {
     fecharMenuPerfil();
 
     const modal = document.getElementById("removeFriendModal");
-
-    const mensagem = document.getElementById(
-        "removeFriendMessage"
-    );
+    const mensagem = document.getElementById("removeFriendMessage");
 
     if (mensagem) {
         mensagem.textContent =
@@ -509,13 +587,9 @@ function alternarAmizade() {
 
 document.addEventListener("DOMContentLoaded", function() {
 
-    // Carregar o perfil correspondente ao URL
     atualizarPerfil();
-
-    // Atualizar contactos
     atualizarContactos();
 
-    // Botões de cancelar remoção
     const cancelButton = document.getElementById(
         "cancelRemoveFriend"
     );
@@ -570,9 +644,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
             fecharDenuncia();
 
-            const successModal = document.getElementById(
-                "successModal"
-            );
+            const successModal = document.getElementById("successModal");
 
             if (successModal) {
                 successModal.style.display = "flex";
