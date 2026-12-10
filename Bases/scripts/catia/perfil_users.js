@@ -1,9 +1,7 @@
 
 const CHAVE_AMIGOS_REMOVIDOS = "bandy_amigos_removidos";
 
-/* =========================
-   Perfis públicos
-========================= */
+//个人主页
 
 const perfis = {
     maria: {
@@ -66,7 +64,7 @@ const perfis = {
         musicas: ["Perfect", "Love Yourself", "Talking to the Moon"]
     },
 
-    // Utilizadores numéricos com perfil público
+    
 
     "888": {
         nome: "888",
@@ -106,20 +104,18 @@ const perfis = {
 };
 
 
-/* =========================
-   Identificar o perfil atual
-========================= */
+//锁定现有perfil
 
 const parametros = new URLSearchParams(window.location.search);
 const userId = parametros.get("user") || "maria";
 
-// Procurar o utilizador na lista de perfis públicos
+// 搜索perfil
 let perfil = perfis[userId];
 
-// Se não existir na lista, será privado
+// 如果不在lista就是私人
 const perfilPrivado = !perfil;
 
-// Obter nome do contacto para mostrar no perfil privado
+// 获取联系人姓名以在私人资料页显示
 if (!perfil) {
     let contactos = [];
 
@@ -157,9 +153,7 @@ if (!perfil) {
 }
 
 
-/* =========================
-   Atualizar informações do perfil
-========================= */
+//更新 perfil
 
 function atualizarPerfil() {
 
@@ -173,14 +167,14 @@ function atualizarPerfil() {
 
     document.title = "Perfil - " + perfil.nome;
 
-    // Elementos do perfil
+    // 主要元素
     const privateProfile = document.getElementById("privateProfile");
     const profileStats = document.getElementById("profileStats");
     const photosSection = document.getElementById("photosSection");
     const artistsSection = document.getElementById("artistsSection");
     const songsSection = document.getElementById("songsSection");
 
-    // Perfil privado ou público
+    // privado还是publico
     if (perfilPrivado) {
 
         if (privateProfile) privateProfile.style.display = "block";
@@ -207,7 +201,7 @@ function atualizarPerfil() {
     if (friendCount) friendCount.textContent = perfil.amigos;
     if (favoriteCount) favoriteCount.textContent = perfil.favoritos;
 
-    // Fotografias
+    // 照片
     const photoGrid = document.getElementById("photoGrid");
 
     if (photoGrid) {
@@ -221,7 +215,7 @@ function atualizarPerfil() {
         });
     }
 
-    // Artistas favoritos
+    // Artistas 
     const artistsList = document.getElementById("artistsList");
 
     if (artistsList) {
@@ -235,7 +229,7 @@ function atualizarPerfil() {
         });
     }
 
-    // Músicas favoritas
+    // Músicas 
     const songsList = document.getElementById("songsList");
 
     if (songsList) {
@@ -249,7 +243,7 @@ function atualizarPerfil() {
         });
     }
 
-    // Botão Chat
+    // Chat
     const profileChat = document.getElementById("profileChat");
 
     if (profileChat) {
@@ -293,9 +287,7 @@ function atualizarPerfil() {
 }
 
 
-/* =========================
-   Amigos removidos
-========================= */
+//删除好友
 
 function obterAmigosRemovidos() {
     try {
@@ -366,9 +358,7 @@ function alternarAmigo(id) {
 }
 
 
-/* =========================
-   Atualizar contactos
-========================= */
+//更新 contatos
 
 function encontrarCartaoContacto(elemento) {
     return elemento.closest(
@@ -401,51 +391,13 @@ function atualizarContactos() {
 }
 
 
-/* =========================
-   Copiar ligação do perfil
-========================= */
-
+// 显示已经复制
 function copiarLink() {
-    const link = window.location.href;
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link)
-            .then(() => {
-                alert("Ligação copiada!");
-            })
-            .catch(() => {
-                copiarLinkFallback(link);
-            });
-    } else {
-        copiarLinkFallback(link);
-    }
+    alert("Link copiado!");
 }
 
 
-function copiarLinkFallback(link) {
-    const campo = document.createElement("textarea");
-
-    campo.value = link;
-    campo.style.position = "fixed";
-    campo.style.opacity = "0";
-
-    document.body.appendChild(campo);
-    campo.select();
-
-    try {
-        document.execCommand("copy");
-        alert("Ligação copiada!");
-    } catch (error) {
-        alert("Não foi possível copiar a ligação.");
-    }
-
-    campo.remove();
-}
-
-
-/* =========================
-   QR Code
-========================= */
+//qr code
 
 function abrirQR() {
     const modal = document.getElementById("qrModal");
@@ -465,9 +417,7 @@ function fecharQR() {
 }
 
 
-/* =========================
-   Denúncia
-========================= */
+//denuncia
 
 function abrirDenuncia() {
     const modal = document.getElementById("reportModal");
@@ -502,9 +452,7 @@ function fecharSucesso() {
 }
 
 
-/* =========================
-   Remover amigo
-========================= */
+//删好友
 
 function fecharMenuPerfil() {
     const menu = document.querySelector(".menu");
@@ -581,9 +529,7 @@ function alternarAmizade() {
 }
 
 
-/* =========================
-   Inicialização
-========================= */
+// Atualizar perfil e contactos ao carregar a página
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -626,7 +572,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Clicar fora da janela fecha a confirmação
+    // 按钮点击外部关闭 modal
     if (removeModal) {
         removeModal.addEventListener("click", function(event) {
             if (event.target === removeModal) {
@@ -635,7 +581,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Enviar denúncia
+    // 发送denuncia
     const reportForm = document.getElementById("reportForm");
 
     if (reportForm) {
@@ -654,7 +600,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Fechar QR ao clicar fora
+    // 关掉qr点击外面
     const qrModal = document.getElementById("qrModal");
 
     if (qrModal) {
@@ -665,12 +611,12 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Atualizar se outra página modificar amigos
+    // 更新如果其他标签页修改了朋友列表
     window.addEventListener("amizadesAtualizadas", function() {
         atualizarContactos();
     });
 
-    // Atualizar se outra aba modificar amigos
+    // 更新 contatos se localStorage mudar em outra aba
     window.addEventListener("storage", function(event) {
         if (event.key === CHAVE_AMIGOS_REMOVIDOS) {
             atualizarContactos();

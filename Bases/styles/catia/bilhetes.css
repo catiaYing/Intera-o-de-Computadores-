@@ -15,7 +15,7 @@ body {
     min-height: 100vh;
 }
 
-/* Página principal */
+/* 门票列表主页面 */
 .tickets-page {
     width: 390px;
     height: 844px;
@@ -30,7 +30,7 @@ body {
     padding-bottom: 0;
 }
 
-/* Conteúdo com scroll independente */
+/* 可独立滚动的页面内容区域 */
 .tickets-content {
     position: absolute;
     top: 0;
@@ -49,7 +49,7 @@ body {
     display: none;
 }
 
-/* Navbar fixa no fundo da página */
+/* 固定在页面底部的导航栏 */
 .tickets-page .bottom-nav {
     position: absolute !important;
     bottom: 0 !important;
@@ -65,7 +65,7 @@ body {
     z-index: 10;
 }
 
-/* Cabeçalho */
+/* 页面顶部标题区域 */
 .page-header {
     padding: 25px 20px 18px;
     border-bottom: 1px solid #E5E7EB;
@@ -78,7 +78,7 @@ body {
     margin-bottom: 20px;
 }
 
-/* Pesquisa */
+/* 搜索区域 */
 .search-row {
     display: flex;
     gap: 10px;
@@ -121,7 +121,7 @@ body {
     color: #9CA3AF;
 }
 
-/* Botão selecionar */
+/* 选择按钮 */
 #selectButton {
     height: 46px;
     padding: 0 15px;
@@ -142,7 +142,7 @@ body {
     border-color: #BFE600;
 }
 
-/* Categorias */
+/* 门票分类选项 */
 .categories {
     display: flex;
     gap: 9px;
@@ -180,7 +180,7 @@ body {
     font-weight: 750;
 }
 
-/* Barra de seleção */
+/* 批量选择时显示的操作栏 */
 .selection-bar {
     display: none;
     justify-content: space-between;
@@ -222,7 +222,7 @@ body {
     cursor: not-allowed;
 }
 
-/* Lista de bilhetes */
+/* 门票列表 */
 .ticket-list {
     padding: 0 20px;
 }
@@ -248,7 +248,7 @@ body {
     background: #F9FAFB;
 }
 
-/* Imagens dos festivais */
+/* 音乐节图片及不同图片的渐变背景 */
 .ticket-image {
     width: 78px;
     height: 78px;
@@ -277,7 +277,7 @@ body {
     background: linear-gradient(135deg, #258C83, #263C70, #171B38);
 }
 
-/* Informações dos bilhetes */
+/* 门票详细信息 */
 .ticket-details {
     flex: 1;
     min-width: 0;
@@ -314,7 +314,7 @@ body {
     margin-top: 7px;
 }
 
-/* Seta para abrir o bilhete */
+/* 点击箭头打开门票 */
 .ticket-arrow {
     text-decoration: none;
     color: #9CA3AF;
@@ -337,7 +337,7 @@ body {
     transform: translateX(3px);
 }
 
-/* Seleção de bilhetes */
+/* 门票多选模式及选中状态 */
 .select-circle {
     display: none;
     width: 24px;
@@ -373,7 +373,7 @@ body {
     font-weight: 800;
 }
 
-/* Lista vazia */
+/* 没有门票时显示的提示 */
 .empty-message {
     text-align: center;
     color: #6B7280;
@@ -381,7 +381,7 @@ body {
     padding: 35px 15px;
 }
 
-/* Confirmação de eliminação */
+/* 删除门票前的确认弹窗 */
 .modal {
     position: fixed;
     inset: 0;
@@ -408,7 +408,7 @@ body {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Ícones dos modais */
+/* 弹窗中的删除和成功图标 */
 .delete-icon,
 .success-icon {
     width: 48px;
@@ -432,7 +432,7 @@ body {
     background: #D7FF00;
 }
 
-/* Texto dos modais */
+/* 弹窗中的标题和说明文字 */
 .modal-content h2 {
     font-size: 21px;
     font-weight: 750;
@@ -446,7 +446,7 @@ body {
     line-height: 1.5;
 }
 
-/* Botões dos modais */
+/* 弹窗中的操作按钮 */
 .modal-buttons {
     display: flex;
     gap: 10px;
@@ -491,7 +491,7 @@ body {
     margin-top: 22px;
 }
 
-/* Link do bilhete */
+/* 门票链接及其内部内容布局 */
 .ticket-link {
     display: flex;
     align-items: center;

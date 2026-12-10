@@ -1,8 +1,7 @@
-/* BANDy - Chat */
 
-/* =====================================================
-   1. Identificar o contacto
-===================================================== */
+ // BANDy 聊天
+
+// 1. 识别联系人
 
 const params = new URLSearchParams(window.location.search);
 let user = params.get("user");
@@ -11,7 +10,7 @@ if (user == null) {
     user = "maria";
 }
 
-/* Informações dos contactos */
+// 联系人信息
 let userName = "Maria";
 let userAvatar = "M";
 
@@ -32,7 +31,7 @@ if (user === "maria") {
     userAvatar = "M";
 }
 
-/* Identificar contactos adicionados recentemente */
+// 识别新添加的联系人
 try {
     const novosContactos = JSON.parse(
         localStorage.getItem("bandy_novos_contactos") || "[]"
@@ -47,6 +46,7 @@ try {
             userName = String(
                 contactoAtual.nome || contactoAtual.name || "Novo contacto"
             );
+
             userAvatar = userName.trim().charAt(0).toUpperCase() || "?";
         }
     }
@@ -54,18 +54,17 @@ try {
     console.error("Erro ao identificar contacto:", error);
 }
 
-/* Atualizar o cabeçalho */
+// 更新聊天顶部
 document.getElementById("userName").textContent = userName;
 document.getElementById("userAvatar").textContent = userAvatar;
+
 document.getElementById("profileLink").href =
     "perfil_users.html?user=" + encodeURIComponent(user);
 
 document.title = "Chat - " + userName;
 
 
-/* =====================================================
-   2. Festival atual
-===================================================== */
+// 2. 当前音乐节
 
 const festivaisValidos = [
     "alive",
@@ -91,9 +90,7 @@ let festivalAtualChat =
                 : "alive"
         );
 
-
-/* Correspondência entre palcos e mapa */
-
+// 舞台和地图的对应关系
 const pontosMapa = {
     "Palco X": "palco-x",
     "Side Stage": "side-stage",
@@ -102,9 +99,7 @@ const pontosMapa = {
 };
 
 
-/* =====================================================
-   3. Elementos HTML
-===================================================== */
+// 3. 获取页面元素
 
 const messages = document.getElementById("messages");
 const messageForm = document.getElementById("messageForm");
@@ -115,164 +110,13 @@ const festivalOverlay = document.getElementById("festivalOverlay");
 const pointOverlay = document.getElementById("pointOverlay");
 const inviteOverlay = document.getElementById("inviteOverlay");
 
-/* Chave única para cada conversa */
+// 每个联系人使用独立的保存名称
 const storageKey = "bandy_messages_" + user;
 
 
-/* =====================================================
-   4. Mensagens iniciais
-===================================================== */
+// 4. 加载和保存聊天记录
 
-function createInitialMessages() {
-    const now = Date.now();
-
-    if (user === "maria") {
-        return [
-            {
-                type: "received",
-                text: "Olá! Tudo bem?",
-                time: "19:30",
-                timestamp: now - 9 * 60000
-            },
-            {
-                type: "sent",
-                text: "Olá Maria! Sim, e contigo?",
-                time: "19:32",
-                timestamp: now - 8 * 60000
-            },
-            {
-                type: "received",
-                text: "Também estou bem! Já viste o cartaz do festival deste fim de semana?",
-                time: "19:33",
-                timestamp: now - 7 * 60000
-            },
-            {
-                type: "sent",
-                text: "Sim! Há vários artistas que quero ver!",
-                time: "19:35",
-                timestamp: now - 6 * 60000
-            },
-            {
-                type: "received",
-                text: "Podíamos ir juntas. O que achas?",
-                time: "19:36",
-                timestamp: now - 5 * 60000
-            },
-            {
-                type: "sent",
-                text: "Adorava! Já compraste os bilhetes?",
-                time: "19:38",
-                timestamp: now - 4 * 60000
-            },
-            {
-                type: "received",
-                text: "Ainda não, estava à espera de combinar contigo 😊",
-                time: "19:40",
-                timestamp: now - 3 * 60000
-            },
-            {
-                type: "sent",
-                text: "Então vamos comprar hoje!",
-                time: "19:42",
-                timestamp: now - 2 * 60000
-            },
-            {
-                type: "received",
-                text: "Perfeito! Até lá! 💚",
-                time: "19:43",
-                timestamp: now - 1 * 60000
-            }
-        ];
-    }
-
-    if (user === "filipe") {
-        return [
-            {
-                type: "received",
-                text: "Olá! Como estás?",
-                time: "18:15",
-                timestamp: now - 3 * 60000
-            },
-            {
-                type: "sent",
-                text: "Estou bem, e tu?",
-                time: "18:18",
-                timestamp: now - 2 * 60000
-            },
-            {
-                type: "received",
-                text: "Estás bem?",
-                time: "18:20",
-                timestamp: now - 1 * 60000
-            }
-        ];
-    }
-
-    if (user === "ana") {
-        return [
-            {
-                type: "received",
-                text: "Olá!",
-                time: "17:30",
-                timestamp: now - 2 * 60000
-            },
-            {
-                type: "sent",
-                text: "Olá Ana!",
-                time: "17:32",
-                timestamp: now - 1 * 60000
-            }
-        ];
-    }
-
-    if (user === "santiago") {
-        return [
-            {
-                type: "received",
-                text: "Como estás?",
-                time: "16:00",
-                timestamp: now - 2 * 60000
-            },
-            {
-                type: "sent",
-                text: "Tudo bem!",
-                time: "16:05",
-                timestamp: now - 1 * 60000
-            }
-        ];
-    }
-
-    if (user === "martim") {
-        return [
-            {
-                type: "received",
-                text: "Olá, tudo bem?",
-                time: "15:25",
-                timestamp: now - 2 * 60000
-            },
-            {
-                type: "sent",
-                text: "Sim!",
-                time: "15:28",
-                timestamp: now - 1 * 60000
-            },
-            {
-                type: "received",
-                text: "Ok!",
-                time: "15:30",
-                timestamp: now - 1 * 30000
-            }
-        ];
-    }
-
-    return [];
-}
-
-
-/* =====================================================
-   5. Carregar e guardar mensagens
-===================================================== */
-
+// 加载已经保存的消息
 function loadMessages() {
     try {
         const saved = localStorage.getItem(storageKey);
@@ -288,14 +132,11 @@ function loadMessages() {
         console.error("Erro ao carregar mensagens:", error);
     }
 
-    const initialMessages = createInitialMessages();
-
-    saveMessages(initialMessages);
-
-    return initialMessages;
+    // 没有记录时显示空白聊天
+    return [];
 }
 
-
+// 保存消息，方便联系人页面读取
 function saveMessages(list) {
     try {
         const formattedMessages = list.map(item => {
@@ -331,13 +172,11 @@ function saveMessages(list) {
     }
 }
 
-
+// 加载当前联系人的聊天记录
 let chatMessages = loadMessages();
 
 
-/* =====================================================
-   6. Hora atual
-===================================================== */
+// 5. 获取当前时间
 
 function getCurrentTime() {
     return new Date().toLocaleTimeString("pt-PT", {
@@ -346,7 +185,7 @@ function getCurrentTime() {
     });
 }
 
-
+// 更新消息的已读状态
 function acompanharLeitura(mensagem) {
     mensagem.readStatus = "Enviada";
 
@@ -362,9 +201,7 @@ function acompanharLeitura(mensagem) {
 }
 
 
-/* =====================================================
-   7. Mostrar mensagens
-===================================================== */
+// 6. 显示聊天消息
 
 function showMessages() {
     messages.innerHTML = "";
@@ -373,6 +210,7 @@ function showMessages() {
         const item = chatMessages[i];
         const message = document.createElement("div");
 
+        // 照片消息
         if (item.type === "photo") {
             message.className = "message sent photo-message";
 
@@ -384,12 +222,14 @@ function showMessages() {
 
             const photoStatus = document.createElement("span");
             photoStatus.className = "read-status";
+
             photoStatus.textContent =
                 (item.time ? item.time + " · " : "") +
                 (item.readStatus || "");
 
             message.appendChild(photoStatus);
 
+        // 见面邀请
         } else if (item.type === "invitation") {
             message.className = "message sent point-message";
 
@@ -423,7 +263,7 @@ function showMessages() {
             content.appendChild(description);
             content.appendChild(status);
 
-            /* Botão Ver Percurso - abrir Mapa 2D */
+            // 打开地图路线
             const routeButton = document.createElement("a");
             routeButton.className = "botao-ver-percurso";
 
@@ -452,6 +292,7 @@ function showMessages() {
             content.appendChild(routeButton);
             message.appendChild(content);
 
+        // 普通文字消息
         } else {
             message.className = "message " + item.type;
 
@@ -459,9 +300,11 @@ function showMessages() {
             paragraph.textContent = item.text || "";
 
             const time = document.createElement("span");
+
             time.textContent = (item.time || "") +
                 (item.readStatus ? " · " + item.readStatus : "");
 
+            // 已读时保留原来的颜色效果
             if (item.readStatus === "Lida") {
                 time.classList.add("read-status", "read");
             }
@@ -476,13 +319,11 @@ function showMessages() {
     messages.scrollTop = messages.scrollHeight;
 }
 
-
+// 打开聊天时显示已有消息
 showMessages();
 
 
-/* =====================================================
-   8. Enviar mensagem
-===================================================== */
+// 7. 发送文字消息
 
 messageForm.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -503,17 +344,19 @@ messageForm.addEventListener("submit", function(event) {
 
     chatMessages.push(newMessage);
 
+    // 保存消息
     saveMessages(chatMessages);
+
+    // 更新已读状态
     acompanharLeitura(newMessage);
+
     showMessages();
 
     messageInput.value = "";
 });
 
 
-/* =====================================================
-   9. Menu de anexos
-===================================================== */
+// 8. 附件菜单
 
 document.getElementById("attachButton")
     .addEventListener("click", function() {
@@ -521,9 +364,7 @@ document.getElementById("attachButton")
     });
 
 
-/* =====================================================
-   10. Abrir álbum
-===================================================== */
+// 9. 打开相册
 
 document.getElementById("sendPhotoOption")
     .addEventListener("click", function() {
@@ -537,9 +378,7 @@ document.getElementById("sendPhotoOption")
     });
 
 
-/* =====================================================
-   11. Receber fotografia do álbum
-===================================================== */
+// 10. 接收相册照片
 
 const selectedPhoto =
     sessionStorage.getItem("bandySelectedPhoto");
@@ -563,6 +402,7 @@ if (
 
     saveMessages(chatMessages);
     acompanharLeitura(photoMessage);
+
     showMessages();
 
     sessionStorage.removeItem("bandySelectedPhoto");
@@ -570,11 +410,9 @@ if (
 }
 
 
-/* =====================================================
-   12. Escolher Festival - sincronizado com os bilhetes
-===================================================== */
+// 11. 根据购买的票券选择音乐节
 
-// Normalizar os nomes dos festivais guardados nos bilhetes
+// 统一音乐节名称
 function normalizarFestival(nome) {
     const nomeNormalizado = String(nome || "")
         .toLowerCase()
@@ -583,9 +421,9 @@ function normalizarFestival(nome) {
         .replace(/[\u0300-\u036f]/g, "");
 
     const equivalencias = {
-        "nos alive": "NOS Alive",
+        "nos alive": "MEO Alive",
         "meo alive": "MEO Alive",
-        "alive": "NOS Alive",
+        "alive": "MEO Alive",
         "kalorama": "Meo Kalorama",
         "meo kalorama": "Meo Kalorama",
         "sumol": "Sumol Summer Fest",
@@ -597,8 +435,7 @@ function normalizarFestival(nome) {
     return equivalencias[nomeNormalizado] || null;
 }
 
-
-// Ler os festivais que têm bilhetes comprados
+// 获取已经购买票券的音乐节
 function obterFestivaisComBilhete() {
     try {
         const bilhetes = JSON.parse(
@@ -616,7 +453,7 @@ function obterFestivaisComBilhete() {
             .map(bilhete => normalizarFestival(bilhete.festival))
             .filter(Boolean);
 
-        // Cada festival aparece apenas uma vez, mesmo com vários bilhetes
+        // 相同音乐节只显示一次
         return [...new Set(festivais)];
 
     } catch (error) {
@@ -625,8 +462,7 @@ function obterFestivaisComBilhete() {
     }
 }
 
-
-// Gerar as opções do modal a partir dos bilhetes
+// 根据票券生成音乐节选项
 function carregarFestivaisDisponiveis() {
     const festivalList = document.getElementById("festivalList");
     const confirmButton = document.getElementById("confirmFestival");
@@ -649,6 +485,7 @@ function carregarFestivaisDisponiveis() {
     if (festivais.length === 0) {
         const mensagem = document.createElement("p");
         mensagem.className = "no-festivals-message";
+
         mensagem.textContent =
             "Ainda não tens bilhetes. Compra um bilhete para escolher um festival.";
 
@@ -670,21 +507,26 @@ function carregarFestivaisDisponiveis() {
 
         label.appendChild(input);
         label.appendChild(span);
+
         festivalList.appendChild(label);
     });
 }
 
 
-// Abrir a seleção de festivais
+// 打开音乐节选择窗口
+
 document.getElementById("markPointOption")
     .addEventListener("click", function() {
         attachmentMenu.classList.remove("show");
+
         carregarFestivaisDisponiveis();
+
         festivalOverlay.classList.add("show");
     });
 
 
-// Fechar Festival
+// 关闭音乐节窗口
+
 function closeFestival() {
     festivalOverlay.classList.remove("show");
 }
@@ -696,7 +538,8 @@ document.getElementById("cancelFestival")
     .addEventListener("click", closeFestival);
 
 
-// Confirmar Festival e abrir a escolha do ponto de encontro
+// 确认音乐节并选择见面地点
+
 document.getElementById("confirmFestival")
     .addEventListener("click", function() {
         const selectedFestival = document.querySelector(
@@ -715,7 +558,7 @@ document.getElementById("confirmFestival")
 
         closeFestival();
 
-        // Limpar uma seleção de local anterior
+        // 清除之前选择的地点
         document.querySelectorAll('input[name="meetingPoint"]')
             .forEach(input => {
                 input.checked = false;
@@ -725,11 +568,9 @@ document.getElementById("confirmFestival")
     });
 
 
-/* =====================================================
-   13. Escolher ponto de encontro
-===================================================== */
+// 12. 选择见面地点
 
-/* Fechar painel de Palco */
+// 关闭地点窗口
 function closePoint() {
     pointOverlay.classList.remove("show");
 }
@@ -741,7 +582,8 @@ document.getElementById("cancelPoint")
     .addEventListener("click", closePoint);
 
 
-/* Enviar convite */
+// 发送见面邀请
+
 document.getElementById("confirmPoint")
     .addEventListener("click", function() {
         const selected = document.querySelector(
@@ -786,8 +628,7 @@ document.getElementById("confirmPoint")
 
         sessionStorage.removeItem("festivalSelecionado");
 
-
-        /* Simular aceitação do convite */
+        // 模拟对方接受邀请
         setTimeout(function() {
             invitation.status = "✓ Convite aceite!";
             invitation.accepted = true;

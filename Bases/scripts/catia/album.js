@@ -50,14 +50,11 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("Seleciona uma fotografia primeiro.");
             return;
         }
-
-        // Guardar a fotografia selecionada
         sessionStorage.setItem(
             "fotoPedidoAmizade",
             selectedPhoto
         );
 
-        // Voltar à página de pedido
         window.location.href = "pedido_amizade.html";
 
     });

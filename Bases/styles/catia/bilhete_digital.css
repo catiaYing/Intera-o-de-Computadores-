@@ -1,15 +1,19 @@
+
+/* 全局设置：统一页面元素的间距和盒子尺寸 */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* 页面基础样式 */
 body {
     background: #FFFFFF;
     color: #171717;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+/* 门票页面的整体容器，模拟手机屏幕 */
 .ticket-page {
     width: 390px;
     height: 844px;
@@ -24,7 +28,7 @@ body {
     overflow-y: auto;
 }
 
-/* Cabeçalho */
+/* 页面顶部标题和返回按钮 */
 .page-header {
     display: flex;
     align-items: center;
@@ -45,7 +49,7 @@ body {
     text-decoration: none;
 }
 
-/* Cartão */
+/* 电子门票卡片的整体样式 */
 .digital-ticket {
     overflow: hidden;
     border: 1px solid #E5E7EB;
@@ -54,7 +58,7 @@ body {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
 }
 
-/* Imagem */
+/* 门票顶部图片及图片上的文字 */
 .ticket-banner {
     height: 165px;
     position: relative;
@@ -94,11 +98,12 @@ body {
     font-weight: 850;
 }
 
-/* Conteúdo */
+/* 门票主要内容区域 */
 .ticket-body {
     padding: 19px;
 }
 
+/* 门票类型和状态信息 */
 .ticket-heading {
     display: flex;
     justify-content: space-between;
@@ -121,7 +126,7 @@ body {
     font-weight: 650;
 }
 
-/* QR Code */
+/* QR Code 二维码的显示区域 */
 .qr-container {
     width: 165px;
     height: 165px;
@@ -139,6 +144,7 @@ body {
     display: block;
 }
 
+/* 二维码说明和门票编号 */
 .qr-description {
     text-align: center;
     font-size: 14px;
@@ -162,13 +168,13 @@ body {
     margin-top: 5px;
 }
 
-/* Separador */
+/* 门票内容之间的虚线分隔 */
 .ticket-separator {
     border-top: 1px dashed #E5E7EB;
     margin: 19px 0 8px;
 }
 
-/* Informações */
+/* 门票详细信息区域 */
 .ticket-information {
     display: flex;
     flex-direction: column;
@@ -186,6 +192,7 @@ body {
     border-bottom: none;
 }
 
+/* 详细信息前面的图标 */
 .information-icon {
     width: 35px;
     text-align: center;
@@ -213,7 +220,7 @@ body {
     font-size: 14px;
 }
 
-/* Rodapé do bilhete */
+/* 门票底部信息 */
 .ticket-footer {
     display: flex;
     justify-content: space-between;
@@ -230,7 +237,7 @@ body {
     letter-spacing: 2px;
 }
 
-/* Botões */
+/* 下载门票和查看信息按钮的共同样式 */
 .download-button,
 .info-button {
     width: 100%;
@@ -244,6 +251,7 @@ body {
     transition: background-color 0.2s;
 }
 
+/* 下载门票按钮 */
 .download-button {
     background: #D7FF00;
     color: #171923;
@@ -259,6 +267,7 @@ body {
     margin-right: 8px;
 }
 
+/* 查看信息按钮 */
 .info-button {
     background: white;
     border: 1px solid #E5E7EB;
@@ -270,7 +279,7 @@ body {
     border-color: #D1D5DB;
 }
 
-/* Modal */
+/* 弹出窗口的背景和整体布局 */
 .modal {
     position: fixed;
     inset: 0;
@@ -282,10 +291,12 @@ body {
     padding: 20px;
 }
 
+/* 弹出窗口显示时的样式 */
 .modal.show {
     display: flex;
 }
 
+/* 弹出窗口的内容区域 */
 .modal-content {
     width: 100%;
     max-width: 340px;
@@ -309,6 +320,7 @@ body {
     margin-bottom: 18px;
 }
 
+/* 关闭弹出窗口的按钮 */
 .close-button {
     position: absolute;
     right: 16px;
@@ -321,6 +333,7 @@ body {
     cursor: pointer;
 }
 
+/* 弹出窗口中的详细信息 */
 .modal-detail {
     padding: 12px 0;
     border-top: 1px solid #F3F4F6;
@@ -332,6 +345,7 @@ body {
     color: #171923;
 }
 
+/* 弹出窗口底部确认按钮 */
 .modal-ok {
     width: 100%;
     padding: 14px;

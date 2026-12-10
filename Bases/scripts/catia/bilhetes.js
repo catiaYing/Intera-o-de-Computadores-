@@ -3,7 +3,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Elementos principais
     const ticketList = document.getElementById("ticketList");
     const selectButton = document.getElementById("selectButton");
 
@@ -14,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const ticketSearch = document.getElementById("ticketSearch");
 
-    // Modais
+
     const deleteModal = document.getElementById("deleteModal");
     const cancelDelete = document.getElementById("cancelDelete");
     const confirmDelete = document.getElementById("confirmDelete");
@@ -24,11 +23,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const emptyMessage = document.getElementById("emptyMessage");
 
-    // Estado
+    // 状态
     let selectionMode = false;
     let currentMonth = "all";
 
-    // Dados sincronizados com pesquisar.html
+ 
     const FESTIVAIS = {
 
         "nos alive": {
@@ -72,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     };
 
-    // Normalizar nomes para evitar diferenças entre maiúsculas
+    // 统一音乐名称，避免大小写或者重音符号什么的
     function normalizar(texto) {
         return String(texto || "")
             .normalize("NFD")
@@ -81,12 +80,12 @@ document.addEventListener("DOMContentLoaded", function () {
             .toLowerCase();
     }
 
-    // Obter informação do festival
+    // 得到音乐节信息
     function obterInfoFestival(nome) {
 
         const chave = normalizar(nome);
 
-        // Compatibilidade com registos antigos
+        // 跟之前的代码保持一致，如果是 meo alive，就返回 nos alive 的信息
         if (chave === "meo alive") {
             return FESTIVAIS["nos alive"];
         }
@@ -102,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 
-    // Ler bilhetes comprados
+    // 阅读已经购买的票
     function lerBilhetes() {
 
         try {
@@ -116,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             let foiAtualizado = false;
 
-            // Garantir que cada bilhete tem um ID individual
+            // 确保每一个id都不一样
             dados.forEach(function (bilhete, indice) {
 
                 if (
@@ -152,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Carregar bilhetes comprados
+    // 下载已经购买的票
     function carregarBilhetes() {
 
         ticketList.innerHTML = "";
@@ -176,7 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             circulo.className = "select-circle";
 
-            // Link individual de cada bilhete
+            // link
             const link = document.createElement("a");
 
             link.href =
@@ -185,7 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             link.className = "ticket-link";
 
-            // Imagem
+            
             const imagem = document.createElement("div");
 
             imagem.className =
@@ -193,12 +192,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             imagem.innerHTML = "<span>♫</span>";
 
-            // Detalhes
+            // 细节
             const detalhes = document.createElement("div");
 
             detalhes.className = "ticket-details";
 
-            // Tipo de bilhete
+            // 票种
             const tipo = document.createElement("span");
 
             tipo.className = "ticket-type";
@@ -209,17 +208,17 @@ document.addEventListener("DOMContentLoaded", function () {
                     ? " · ×" + b.quantidade
                     : "");
 
-            // Nome do festival
+            
             const nome = document.createElement("h3");
 
             nome.textContent = info.nome;
 
-            // Data sincronizada com pesquisar.html
+            // 跟html保持一致，显示日期和价格
             const data = document.createElement("p");
 
             data.textContent = info.data;
 
-            // Preço efetivamente pago
+            // 已经购买的票没有价格信息，所以这里显示总价
             const preco = document.createElement("span");
 
             preco.className = "ticket-price";
@@ -235,14 +234,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
             detalhes.append(tipo, nome, data, preco);
 
-            // Seta
+            // 箭头
             const seta = document.createElement("span");
 
             seta.className = "ticket-arrow";
 
             seta.textContent = "›";
 
-            // Construir cartão
+            // 创造结构
             link.append(imagem, detalhes, seta);
 
             artigo.append(circulo, link);
@@ -252,7 +251,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Obter bilhetes selecionados
+    // 获得选中的票
     function getSelectedTickets() {
 
         return ticketList.querySelectorAll(
@@ -260,7 +259,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    // Atualizar contador
+    // 更新选中票的数量和删除按钮状态
     function atualizarSelecao() {
 
         const quantidade = getSelectedTickets().length;
@@ -274,7 +273,7 @@ document.addEventListener("DOMContentLoaded", function () {
         deleteSelected.disabled = quantidade === 0;
     }
 
-    // Ativar ou desativar modo de seleção
+    // 开启/关闭选择模式
     selectButton.addEventListener("click", function () {
 
         selectionMode = !selectionMode;
@@ -292,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
         selectButton.textContent =
             selectionMode ? "Fechar" : "Selecionar";
 
-        // Limpar seleções ao sair
+        // 清理选中的票
         if (!selectionMode) {
 
             ticketList.querySelectorAll(
@@ -308,7 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Selecionar ou desselecionar bilhetes
+    // 选择票
     ticketList.addEventListener("click", function (event) {
 
         const ticket = event.target.closest(".ticket-item");
@@ -317,15 +316,15 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Abrir bilhete normalmente
+        // 正常打开票的链接
         if (!selectionMode) {
             return;
         }
 
-        // No modo selecionar, impedir navegação
+        // 阻止默认行为，避免打开链接
         event.preventDefault();
 
-        // Ignorar bilhetes escondidos
+        // 无视隐藏的票
         if (ticket.style.display === "none") {
             return;
         }
@@ -336,7 +335,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Cancelar seleção
+    // 取消 seleção
     cancelSelection.addEventListener("click", function () {
 
         selectionMode = false;
@@ -380,14 +379,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Cancelar eliminação
+    // 取消删除
     cancelDelete.addEventListener("click", function () {
 
         deleteModal.classList.remove("show");
 
     });
 
-    // Confirmar eliminação
+    // 确认删除
     confirmDelete.addEventListener("click", function () {
 
         const selecionados = getSelectedTickets();
@@ -396,7 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // IDs dos bilhetes eliminados
+        // 删除的id
         const idsRemovidos = Array.from(selecionados).map(
             function (ticket) {
                 return String(ticket.dataset.id);
@@ -405,7 +404,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
-            // Remover apenas os bilhetes selecionados
+            // 只删选中的
             const restantes = lerBilhetes().filter(
                 function (bilhete) {
 
@@ -427,7 +426,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        // Remover cartões da página
+        // 删除选中的票
         selecionados.forEach(function (ticket) {
 
             ticket.remove();
@@ -436,7 +435,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         deleteModal.classList.remove("show");
 
-        // Sair do modo seleção
+        // 退出选择模式
         selectionMode = false;
 
         document.body.classList.remove("selection-mode");
@@ -447,19 +446,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         atualizarLista();
 
-        // Mostrar sucesso
+        // 展示sucesso
         successModal.classList.add("show");
 
     });
 
-    // Fechar modal de sucesso
+    // 关闭 modal de sucesso
     successButton.addEventListener("click", function () {
 
         successModal.classList.remove("show");
 
     });
 
-    // Fechar modal ao clicar no fundo
+    // 在点击背景的时候关闭 modal
     deleteModal.addEventListener("click", function (event) {
 
         if (event.target === deleteModal) {
@@ -480,7 +479,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Filtro por mês
+    // 月赛选
     document.querySelectorAll(".category").forEach(
         function (button) {
 
@@ -505,10 +504,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     );
 
-    // Pesquisa por nome do festival
+    // 按照名字搜索
     ticketSearch.addEventListener("input", atualizarLista);
 
-    // Atualizar lista de bilhetes
+    // 更新列表
     function atualizarLista() {
 
         const pesquisa = ticketSearch.value
@@ -544,7 +543,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        // Mensagem quando não existem resultados
+        // 不存在的时候的信息
         emptyMessage.hidden = visiveis !== 0;
 
         atualizarSelecao();

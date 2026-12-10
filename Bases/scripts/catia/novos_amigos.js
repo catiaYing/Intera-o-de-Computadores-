@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .trim();
     }
 
-    // Obter o ID dos cartões existentes.
+    // 获取现有卡片的 ID
     function getCardUserId(card) {
         if (!card) return "";
 
@@ -123,8 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return "";
     }
-
-    // Sincronizar os amigos já adicionados.
+// Sincronizar os amigos já adicionados.
     function renderAcceptedContacts() {
         const acceptedList = document.getElementById("acceptedList");
         if (!acceptedList) return;
@@ -132,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const removedIds = getRemoved();
         const contacts = getContacts();
 
-        // Remover cartões de amigos eliminados.
+        // 删除已经移除的好友卡片 
         Array.from(
             acceptedList.querySelectorAll(".user-card")
         ).forEach(card => {
@@ -143,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // Adicionar apenas amigos ativos.
+        // 只显示还存在的好友 
         contacts.forEach(contact => {
             const userId = String(contact.id || "");
 
@@ -189,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Sincronizar pedidos recebidos.
+    // 同步收到的好友请求 
     function syncPendingRequests() {
         const pendingList = document.getElementById("pendingList");
         const emptyPending = document.getElementById("emptyPending");
@@ -231,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
         syncPendingRequests();
     }
 
-    // Limpar conversas de um amigo removido.
+    // 清除已删除好友的聊天记录 
     function clearConversation(id) {
         const userId = String(id);
 
@@ -302,7 +301,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    // Pesquisa apenas pelo nome e pelo ID.
+    // 只通过名字和 ID 搜索用户 
     function renderResults(query) {
         if (!resultsList || !resultsSection) return;
 
@@ -397,7 +396,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Aceitar um pedido de amizade.
+    // 接受好友请求并保存联系人 
     window.aceitarPedido = function (button) {
         const card = button && button.closest(".user-card");
 
@@ -425,7 +424,7 @@ document.addEventListener("DOMContentLoaded", function () {
             origem: "pedido_recebido"
         };
 
-        // Permitir voltar a adicionar um amigo removido.
+        // 允许重新添加之前删除的好友 
         writeArray(
             STORAGE_REMOVED,
             getRemoved().filter(id => id !== String(userId))
@@ -471,7 +470,7 @@ document.addEventListener("DOMContentLoaded", function () {
         window.dispatchEvent(new Event("amizadesAtualizadas"));
     };
 
-    // Sincronizar alterações feitas noutras páginas ou separadores.
+    // 同步其他页面或标签页的更改 
     window.addEventListener("storage", function (event) {
         if (
             [
@@ -488,7 +487,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Atualizar quando a página volta a receber foco.
+    // 页面重新获得焦点时更新好友列表 
     window.addEventListener("focus", function () {
         syncFriendLists();
 
@@ -497,7 +496,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Atualizar quando os amigos são alterados na mesma página.
+    // 同一页面的好友发生变化时更新列表 
     window.addEventListener("amizadesAtualizadas", function () {
         syncFriendLists();
 
@@ -506,6 +505,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Inicialização.
+    // 初始化好友列表 
     syncFriendLists();
 });

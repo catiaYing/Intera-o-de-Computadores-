@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const userId = String(destinatario.id);
 
-        // Se o amigo foi removido anteriormente, permitir novo pedido.
+        // 如果已经删除需要重新发送申请
         let removidos = [];
 
         try {
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 )
             );
 
-            // Apagar conversa antiga.
+            // 删除之前的记录
             [
                 "bandy_messages_" + userId,
                 "bandy_chat_" + userId,
@@ -134,13 +134,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 "messages_" + userId
             ].forEach(key => localStorage.removeItem(key));
 
-            // Impedir que a conversa de demonstração volte a aparecer.
-            localStorage.setItem(
-                "bandy_chat_reset_" + userId,
-                "true"
-            );
+           
 
-            // Apagar o contacto antigo.
+            // 删除之前的联系人记录
             let contactos = [];
 
             try {
@@ -187,12 +183,12 @@ document.addEventListener("DOMContentLoaded", function () {
             pedidosEnviados = [];
         }
 
-        // Remover qualquer registo antigo deste ID.
+        // 删除之前的记录，如果已经存在相同的 ID
         pedidosEnviados = pedidosEnviados.filter(function (amigo) {
             return String(amigo.id) !== userId;
         });
 
-        // Guardar o pedido atual.
+        // 保存新的记录
         pedidosEnviados.push({
             id: userId,
             nome: destinatario.nome || destinatario.name || "Novo contacto",
@@ -211,7 +207,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Guardar contacto pendente para aparecer em Contactos.
+        // 保存联系人待定记录以在联系人中显示。
         try {
             localStorage.setItem(
                 "bandy_contacto_pendente",

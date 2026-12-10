@@ -1,5 +1,3 @@
-/* Estilos gerais */
-
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +14,7 @@ body {
     min-height: 100vh;
 }
 
-/* Ecrã principal da câmara */
+/* 主屏幕 */
 
 .camera-page {
     width: 390px;
@@ -41,7 +39,7 @@ body {
     scrollbar-width: none;
 }
 
-/* Área câmara */
+/* câmara */
 
 .camera-preview {
     flex: 1;
@@ -64,7 +62,7 @@ body {
     inset: 0;
 }
 
-/* Controlos de zoom */
+/* zoom */
 
 .zoom-controls {
     position: absolute;
@@ -104,7 +102,7 @@ body {
     color: white;
 }
 
-/* Barra de controlos da câmara */
+/* 摄像头控制barra */
 
 .camera-controls {
     min-height: 115px;
@@ -115,7 +113,7 @@ body {
     background: #101114;
 }
 
-/* Botões de controlo gerais */
+/* 控制按钮 */
 
 .camera-icon {
     width: 42px;
@@ -150,7 +148,7 @@ body {
     font-size: 26px;
 }
 
-/* Botão de captura de fotografia */
+/* 拍照按钮 */
 
 .capture-button {
     width: 68px;

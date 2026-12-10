@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     return parsed.messages;
                 }
             } catch {
-                // Ignorar dados inválidos.
+                // 忽略无效的数据 
             }
         }
 
@@ -374,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const userId = String(pending.id);
 
-        // Não restaurar um amigo que ainda está marcado como removido.
+        // 不恢复仍然标记为已删除的好友 
         if (getRemovedFriends().includes(userId)) {
             localStorage.removeItem("bandy_contacto_pendente");
             updateRemovedFriends();
@@ -478,7 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updateLastMessages();
     });
 
-    // Inicialização
+    // 初始化联系人列表和聊天信息 
     let savedContacts = getNewContacts();
     let changed = false;
 

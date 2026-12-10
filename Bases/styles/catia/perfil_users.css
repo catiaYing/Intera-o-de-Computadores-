@@ -1,6 +1,4 @@
 
-/* Perfil de utilizador - BANDy */
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -31,7 +29,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Header */
+/* 页面顶部标题区域 */
 
 .profile-header {
     display: flex;
@@ -62,7 +60,7 @@ body {
     font-size: 25px;
 }
 
-/* Menu */
+/* 右上角菜单 */
 
 .menu {
     position: relative;
@@ -118,7 +116,7 @@ body {
     color: #DC2626;
 }
 
-/* Profile information */
+/* 个人资料信息 */
 
 .profile-info {
     display: flex;
@@ -174,7 +172,7 @@ body {
     color: #6B7280;
 }
 
-/* Photos and favourites */
+/* 照片和收藏内容 */
 
 .photos-section,
 .favorite-section {
@@ -218,7 +216,7 @@ body {
     font-size: 14px;
 }
 
-/* Private profile */
+/* 私密主页 */
 
 /* 默认隐藏私密主页内容，由 JavaScript 控制显示 */
 
@@ -247,7 +245,7 @@ body {
     line-height: 1.5;
 }
 
-/* Chat button */
+/* 聊天按钮 */
 
 .chat-button {
     position: sticky;
@@ -270,7 +268,7 @@ body {
     background: #BFE600;
 }
 
-/* Modals */
+/* 弹出窗口 */
 
 /* 所有弹窗默认隐藏，由 JavaScript 控制打开和关闭 */
 
@@ -329,7 +327,7 @@ body {
     object-fit: contain;
 }
 
-/* Report form */
+/* 举报表单 */
 
 .report-content form {
     text-align: left;
@@ -378,7 +376,7 @@ body {
     background: #D7FF00;
 }
 
-/* Success modal */
+/* 操作成功弹窗 */
 
 .success-icon {
     width: 52px;
