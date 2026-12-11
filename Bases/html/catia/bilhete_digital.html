@@ -99,6 +99,10 @@
         ⓘ Informações do festival
     </button>
 
+    <button type="button" class="delete-button" id="deleteButton">
+        Eliminar bilhete
+    </button>
+
 </main>
 
 <div class="modal" id="infoModal">
@@ -127,6 +131,30 @@
         <button type="button" class="modal-ok" id="modalOk">
             Fechar
         </button>
+
+    </div>
+</div>
+
+<div class="modal" id="deleteModal">
+    <div class="modal-content">
+
+        <div class="delete-icon">🗑️</div>
+
+        <h2>Remover bilhete?</h2>
+
+        <p>
+            Tens a certeza de que queres eliminar este bilhete da tua conta?
+        </p>
+
+        <div class="modal-buttons">
+            <button type="button" id="cancelDelete">
+                Cancelar
+            </button>
+
+            <button type="button" id="confirmDelete">
+                Confirmar
+            </button>
+        </div>
 
     </div>
 </div>
