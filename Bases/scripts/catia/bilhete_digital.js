@@ -24,6 +24,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const closeModal = document.getElementById("closeModal");
     const modalOk = document.getElementById("modalOk");
 
+    const deleteButton = document.getElementById("deleteButton");
+    const deleteModal = document.getElementById("deleteModal");
+    const cancelDelete = document.getElementById("cancelDelete");
+    const confirmDelete = document.getElementById("confirmDelete");
+
     // Datas dos festivais
     const FESTIVAIS = {
         "nos alive": {
@@ -241,5 +246,45 @@ document.addEventListener("DOMContentLoaded", function () {
             infoModal.classList.remove("show");
         }
     });
+
+// Abrir modal de eliminação
+    if (deleteButton && deleteModal) {
+        deleteButton.addEventListener("click", function () {
+            deleteModal.classList.add("show");
+        });
+    }
+
+    // Cancelar eliminação
+    if (cancelDelete && deleteModal) {
+        cancelDelete.addEventListener("click", function () {
+            deleteModal.classList.remove("show");
+        });
+    }
+
+    deleteModal.addEventListener("click", function (event) {
+        if (event.target === deleteModal) {
+            deleteModal.classList.remove("show");
+        }
+    });
+
+    // Confirmar eliminação e voltar para "Os meus bilhetes"
+    if (confirmDelete) {
+        confirmDelete.addEventListener("click", function () {
+            try {
+                const restantes = lerBilhetes().filter(function (item) {
+                    return String(item.id) !== String(idBilhete);
+                });
+
+                localStorage.setItem(
+                    "bilhetesComprados",
+                    JSON.stringify(restantes)
+                );
+            } catch (erro) {
+                console.error("Erro ao eliminar bilhete:", erro);
+            }
+
+            window.location.href = "bilhetes.html";
+        });
+    }
 
 });
