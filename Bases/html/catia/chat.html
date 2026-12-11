@@ -13,26 +13,26 @@
 
     <main class="chat-page">
 
-        <!-- Cabeçalho -->
+        <!-- 顶部标题区域 -->
         <header class="chat-header">
             <a href="contactos.html" class="back-button">←</a>
 
             <a href="perfil_users.html" class="user-info" id="profileLink">
-                <div class="avatar" id="userAvatar">M</div>
+                <div class="avatar" id="userAvatar"></div>
                 <div>
-                    <h2 id="userName">Maria</h2>
+                    <h2 id="userName"></h2>
                     <span>Online</span>
                 </div>
             </a>
         </header>
 
-        <!-- Data -->
+        <!-- 日期 -->
         <div class="chat-date">Hoje</div>
 
-        <!-- Mensagens -->
+        <!-- 聊天消息区域 -->
         <section class="messages" id="messages"></section>
 
-        <!-- Menu de anexos -->
+        <!-- 附件菜单 -->
         <div class="attachment-menu" id="attachmentMenu">
             <button type="button" id="sendPhotoOption">
                 Enviar fotografia
@@ -43,7 +43,7 @@
             </button>
         </div>
 
-        <!-- Escolher Festival -->
+        <!-- 选择音乐节 -->
         <div class="festival-overlay" id="festivalOverlay">
 
             <section class="festival-modal">
@@ -57,7 +57,7 @@
                     <button type="button" id="closeFestival">×</button>
                 </div>
 
-                <!-- Festivais carregados automaticamente a partir dos bilhetes -->
+                <!-- 音乐节选项由 JavaScript 自动生成 -->
                 <div class="festival-list" id="festivalList">
                     <!-- As opções serão geradas pelo JavaScript -->
                 </div>
@@ -75,7 +75,7 @@
             </section>
         </div>
 
-        <!-- Painel de ponto de encontro -->
+        <!-- 集合地点选择面板 -->
         <div class="point-overlay" id="pointOverlay">
 
             <section class="point-modal">
@@ -89,7 +89,7 @@
                     <button type="button" id="closePoint">×</button>
                 </div>
 
-                <!-- Locais -->
+                <!-- 集合地点列表 -->
                 <div class="point-list">
 
                     <label class="point-option">
@@ -130,7 +130,7 @@
 
                 </div>
 
-                <!-- Botões -->
+                <!-- 操作按钮 -->
                 <div class="point-buttons">
                     <button type="button" id="cancelPoint">
                         Cancelar
@@ -144,7 +144,7 @@
             </section>
         </div>
 
-        <!-- Confirmação -->
+        <!-- 邀请确认倒计时 -->
         <div class="invite-overlay" id="inviteOverlay">
             <div class="invite-modal">
                 <h2>Convite aceite!</h2>
@@ -153,7 +153,7 @@
             </div>
         </div>
 
-        <!-- Caixa de mensagem -->
+        <!-- 消息输入区域 -->
         <form class="message-form" id="messageForm">
 
             <button type="button" class="attach-button" id="attachButton">
