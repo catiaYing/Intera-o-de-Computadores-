@@ -1,4 +1,3 @@
-
 /* =====================================
    BANDy - MB WAY
    第二个页面：手机号和授权弹窗
@@ -8,7 +7,7 @@
 const form = document.getElementById("form-mbway");
 const numero = document.getElementById("numero");
 
-// 三个弹窗
+// 三个弹窗：错误、等待授权、支付成功
 const erro = document.getElementById("erro-dialog");
 const aguardar = document.getElementById("aguardar-dialog");
 const sucesso = document.getElementById("sucesso-dialog");
@@ -43,6 +42,8 @@ form.addEventListener("submit", function(event) {
 document.getElementById("fechar-erro").onclick = function() {
 
     erro.close();
+
+    // 将光标返回到手机号码输入框
     numero.focus();
 
 };
@@ -51,7 +52,10 @@ document.getElementById("fechar-erro").onclick = function() {
 // 4. 模拟 MB WAY 授权成功
 document.getElementById("autorizar").onclick = function() {
 
+    // 关闭等待授权弹窗
     aguardar.close();
+
+    // 显示支付成功弹窗
     sucesso.showModal();
 
 };
@@ -71,6 +75,12 @@ document.getElementById("terminar").onclick = function() {
     // 只保存支付方式，不保存手机号码
     sessionStorage.setItem("bandyMetodo", "mbway");
 
+    // 清除上一笔订单的登记标记和门票ID
+    // 允许用户再次购买相同的门票
+    sessionStorage.removeItem("bandyCompraRegistada");
+    sessionStorage.removeItem("bandyBilheteId");
+
+    // 跳转到最终付款确认页面
     window.location.href = "confirmacao.html";
 
 };

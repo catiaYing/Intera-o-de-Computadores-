@@ -1,4 +1,3 @@
-
 /* =====================================
    BANDy - Escolher Pagamento
    选择支付方式并跳转
@@ -55,4 +54,3 @@ continuar.addEventListener("click", function() {
     }
 
 });
-

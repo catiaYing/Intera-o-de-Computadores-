@@ -1,10 +1,9 @@
-
 /* =====================================
    BANDy - Pagamento PayPal
    模拟 PayPal 支付确认
 ===================================== */
 
-// 1. 获取弹窗
+// 1. 获取确认支付弹窗
 const dialogo = document.getElementById("confirmar-paypal");
 
 
@@ -17,7 +16,7 @@ document.getElementById("continuar-paypal").addEventListener("click", function()
         return;
     }
 
-    // 显示确认弹窗
+    // 显示确认支付弹窗
     dialogo.showModal();
 
 });
@@ -26,7 +25,7 @@ document.getElementById("continuar-paypal").addEventListener("click", function()
 // 3. 点击 Cancelar
 document.getElementById("cancelar-paypal").addEventListener("click", function() {
 
-    // 关闭弹窗
+    // 关闭弹窗，不完成支付
     dialogo.close();
 
 });
@@ -37,6 +36,11 @@ document.getElementById("confirmar-pagamento").addEventListener("click", functio
 
     // 保存模拟支付方式
     sessionStorage.setItem("bandyMetodo", "paypal");
+
+    // 清除上一笔订单的登记标记和门票ID
+    // 允许用户再次购买相同的门票
+    sessionStorage.removeItem("bandyCompraRegistada");
+    sessionStorage.removeItem("bandyBilheteId");
 
     // 进入最终购买确认页面
     window.location.href = "confirmacao.html";
