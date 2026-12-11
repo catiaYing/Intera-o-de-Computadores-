@@ -1,13 +1,22 @@
-/* Navegação AR */
+/* BANDy - AR导航 */
+
+
+/* AR页面的内部边距 */
 
 .pagina-ar {
     padding: 18px 18px 24px;
 }
 
+
+/* AR页面顶部的间距 */
+
 .pagina-ar .topo {
     margin-bottom: 16px;
 }
 
+
+/* 路线信息区域 */
+/* 使用Grid并排显示音乐节和目的地 */
 
 .dados-percurso {
     display: grid;
@@ -17,6 +26,9 @@
     margin-bottom: 14px;
 }
 
+
+/* 音乐节和目的地的信息卡片 */
+
 .dados-percurso > div {
     min-width: 0;
     padding: 12px;
@@ -25,6 +37,9 @@
     border: 1px solid #E5E7EB;
     border-radius: 12px;
 }
+
+
+/* 信息卡片中的小标题 */
 
 .dados-percurso span {
     display: block;
@@ -36,6 +51,10 @@
     letter-spacing: 0.4px;
 }
 
+
+/* 信息卡片中的具体内容 */
+/* 允许长文字换行，避免超出卡片范围 */
+
 .dados-percurso strong {
     display: block;
 
@@ -45,7 +64,9 @@
 }
 
 
-/* Cenário AR */
+/* AR模拟场景 */
+/* 使用CSS变量保存天空、地面和树木的颜色 */
+/* 不同音乐节可以修改这些变量来改变场景 */
 
 .vista-ar {
     --ceu: #BBDDF5;
@@ -59,6 +80,7 @@
 
     overflow: hidden;
 
+    /* 使用线性渐变将场景分为天空和地面 */
     background: linear-gradient(
         to bottom,
         var(--ceu) 0%,
@@ -72,7 +94,7 @@
 }
 
 
-/* NOS Alive */
+/* NOS Alive场景颜色 */
 
 .vista-ar.alive {
     --ceu: #BBDDF5;
@@ -81,7 +103,7 @@
 }
 
 
-/* MEO Kalorama */
+/* MEO Kalorama场景颜色 */
 
 .vista-ar.kalorama {
     --ceu: #C5C7E7;
@@ -90,7 +112,7 @@
 }
 
 
-/* Primavera Sound */
+/* Primavera Sound场景颜色 */
 
 .vista-ar.primavera {
     --ceu: #A7DEEF;
@@ -99,6 +121,8 @@
 }
 
 
+
+/* 使用圆形元素绘制太阳 */
 
 .sol-ar {
     position: absolute;
@@ -115,10 +139,16 @@
     opacity: 0.9;
 }
 
+
+/* Kalorama使用不同的太阳颜色和透明度 */
+
 .vista-ar.kalorama .sol-ar {
     background: #FFE5B0;
     opacity: 0.7;
 }
+
+
+/* 云朵的主体 */
 
 .nuvem-ar {
     position: absolute;
@@ -133,6 +163,10 @@
     border-radius: 30px;
 }
 
+
+/* 使用伪元素增加两个圆形部分 */
+/* 组合成完整的云朵 */
+
 .nuvem-ar::before,
 .nuvem-ar::after {
     content: "";
@@ -142,6 +176,9 @@
     border-radius: 50%;
 }
 
+
+/* 云朵左侧的圆形部分 */
+
 .nuvem-ar::before {
     width: 31px;
     height: 31px;
@@ -149,12 +186,19 @@
     top: -15px;
 }
 
+
+/* 云朵右侧的圆形部分 */
+
 .nuvem-ar::after {
     width: 25px;
     height: 25px;
     right: 9px;
     top: -10px;
 }
+
+
+/* 远处的山丘 */
+/* 使用半透明背景和圆角模拟地形 */
 
 .colinas-ar {
     position: absolute;
@@ -170,7 +214,9 @@
 }
 
 
-/* caminho */
+/* 道路 */
+/* 使用clip-path裁剪出上窄下宽的梯形 */
+/* 模拟道路从近处延伸到远处的透视效果 */
 
 .estrada-ar {
     position: absolute;
@@ -191,6 +237,9 @@
     );
 }
 
+
+/* 不同音乐节使用不同的道路颜色 */
+
 .vista-ar.kalorama .estrada-ar {
     background: #717A73;
 }
@@ -198,6 +247,10 @@
 .vista-ar.primavera .estrada-ar {
     background: #858680;
 }
+
+
+/* 道路中央的虚线 */
+/* 使用重复线性渐变生成白色与透明区域交替的效果 */
 
 .linha-estrada-ar {
     position: absolute;
@@ -227,7 +280,9 @@
 }
 
 
-/* Arvores*/
+/* 树木 */
+
+/* 树干的基础样式 */
 
 .arvore-ar {
     position: absolute;
@@ -241,6 +296,10 @@
 
     z-index: 2;
 }
+
+
+/* 使用before伪元素绘制树冠 */
+/* 树冠颜色根据音乐节对应的CSS变量决定 */
 
 .arvore-ar::before {
     content: "";
@@ -258,10 +317,16 @@
     border-radius: 50%;
 }
 
+
+/* 左侧树木的位置 */
+
 .arvore-esquerda {
     left: 14%;
     top: 51%;
 }
+
+
+/* 右侧树木的位置和缩放比例 */
 
 .arvore-direita {
     right: 11%;
@@ -269,6 +334,9 @@
 
     transform: scale(0.78);
 }
+
+
+/* 根据不同音乐节调整树木的透明度和大小 */
 
 .vista-ar.alive .arvore-esquerda {
     opacity: 0.8;
@@ -283,7 +351,9 @@
 }
 
 
-/* Palco */
+/* 舞台场景 */
+
+/* 舞台整体位置和大小 */
 
 .palco-cenario {
     position: absolute;
@@ -300,6 +370,9 @@
     transform-origin: bottom right;
 }
 
+
+/* 使用clip-path绘制舞台顶部 */
+
 .teto-palco {
     width: 100%;
     height: 15px;
@@ -313,6 +386,9 @@
         91% 100%
     );
 }
+
+
+/* 舞台的主体结构 */
 
 .estrutura-palco {
     display: flex;
@@ -330,6 +406,9 @@
     border-bottom: 7px solid #20242C;
 }
 
+
+/* 舞台内部的绿色名称标签 */
+
 .estrutura-palco span {
     padding: 3px 5px;
 
@@ -341,7 +420,9 @@
 }
 
 
-/* Bar */
+/* 酒吧场景 */
+
+/* 酒吧的整体位置和缩放比例 */
 
 .bar-cenario {
     position: absolute;
@@ -357,6 +438,9 @@
     transform-origin: bottom left;
 }
 
+
+/* 使用clip-path绘制酒吧屋顶 */
+
 .teto-bar {
     height: 17px;
 
@@ -369,6 +453,9 @@
         93% 100%
     );
 }
+
+
+/* 酒吧的主体及居中的文字 */
 
 .corpo-bar {
     height: 34px;
@@ -387,7 +474,7 @@
 }
 
 
-/* placa WC */
+/* WC卫生间指示牌 */
 
 .wc-cenario {
     position: absolute;
@@ -410,6 +497,9 @@
 
 
 
+/* AR场景顶部的信息区域 */
+/* 显示AR标签和当前导航状态 */
+
 .topo-ar {
     position: absolute;
 
@@ -425,6 +515,9 @@
     gap: 10px;
 }
 
+
+/* AR标签和导航状态的公共样式 */
+
 .selo-ar,
 .estado-ar {
     padding: 7px 10px;
@@ -435,10 +528,16 @@
     font-weight: 700;
 }
 
+
+/* AR标签 */
+
 .selo-ar {
     color: #171923;
     background: rgba(255, 255, 255, 0.9);
 }
+
+
+/* 当前导航状态标签 */
 
 .estado-ar {
     color: #FFFFFF;
@@ -446,7 +545,9 @@
 }
 
 
-/* seta AR*/
+/* AR导航箭头 */
+/* 使用绝对定位让箭头叠加在模拟场景上 */
+/* 使用文字阴影增强箭头的立体感和可见性 */
 
 .seta-ar {
     position: absolute;
@@ -472,7 +573,9 @@
 }
 
 
-/* instrucoes */
+/* 导航指示面板 */
+/* 固定在AR模拟场景的底部 */
+/* 使用深色半透明背景增强文字可读性 */
 
 .painel-instrucao {
     position: absolute;
@@ -493,6 +596,9 @@
     text-align: center;
 }
 
+
+/* 当前导航步骤 */
+
 .painel-instrucao span {
     display: block;
 
@@ -502,6 +608,9 @@
     font-weight: 700;
 }
 
+
+/* 导航方向标题 */
+
 .painel-instrucao h2 {
     margin: 6px 0;
 
@@ -510,6 +619,9 @@
     font-size: 20px;
     line-height: 1.25;
 }
+
+
+/* 当前导航步骤的详细说明 */
 
 .painel-instrucao p {
     margin: 0;
@@ -521,11 +633,14 @@
 }
 
 
-/* progesso */
+/* 导航进度区域 */
 
 .progresso-ar {
     margin: 16px 0 12px;
 }
+
+
+/* 进度说明文字和百分比并排显示 */
 
 .progresso-texto {
     display: flex;
@@ -545,6 +660,9 @@
     color: #171923;
 }
 
+
+/* 进度条的灰色背景 */
+
 .barra-progresso {
     width: 100%;
     height: 8px;
@@ -554,6 +672,11 @@
 
     overflow: hidden;
 }
+
+
+/* 进度条的绿色填充部分 */
+/* JavaScript动态修改width来表示导航进度 */
+/* transition使进度变化更加平滑 */
 
 #preenchimento-ar {
     width: 0%;
@@ -566,7 +689,7 @@
 }
 
 
-/* botoes */
+/* 导航操作按钮 */
 
 .acoes-ar {
     margin-top: 12px;
@@ -575,6 +698,9 @@
 .acoes-ar .botao {
     margin: 9px 0;
 }
+
+
+/* 上一步和下一步按钮并排显示 */
 
 .botoes-passos {
     display: flex;
@@ -586,13 +712,22 @@
     min-width: 0;
 }
 
+
+/* 上一步按钮占用较少的空间 */
+
 #passo-anterior {
     flex: 0.85;
 }
 
+
+/* 下一步按钮占用较多的空间 */
+
 #proximo-passo {
     flex: 1.15;
 }
+
+
+/* AR导航底部的说明文字 */
 
 .nota-ar {
     margin: 12px 0 0;
@@ -605,19 +740,24 @@
 }
 
 
-/* estado de chegada */
+/* 到达目的地后的状态样式 */
+/* JavaScript添加chegada类后使用以下样式 */
 
 .vista-ar.chegada .seta-ar {
     color: #D7FF00;
     font-size: 105px;
 }
 
+
+/* 到达目的地后将导航面板改为深绿色 */
+
 .vista-ar.chegada .painel-instrucao {
     background: #24492B;
 }
 
 
-/* ecras pequenos */
+/* 小屏幕适配 */
+/* 在较窄的屏幕上减少场景高度、箭头和标题大小 */
 
 @media (max-width: 360px) {
 

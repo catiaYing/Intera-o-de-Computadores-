@@ -1,7 +1,14 @@
-/* Mapas e Navegação*/
+/* BANDy - 地图与导航 */
+
+
+/* 全局盒模型：宽度和高度包含边框及内边距 */
+
 * {
     box-sizing: border-box;
 }
+
+
+/* 页面基础样式 */
 
 body {
     margin: 0;
@@ -9,6 +16,9 @@ body {
     color: #171923;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+
+
+/* 页面主容器 */
 
 .pagina {
     width: 100%;
@@ -20,15 +30,24 @@ body {
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
 }
 
+
+/* 确保带有hidden属性的元素被隐藏 */
+
 [hidden] {
     display: none !important;
 }
+
+
+/* 普通段落文字 */
 
 p {
     color: #515761;
     font-size: 15px;
     line-height: 1.5;
 }
+
+
+/* 按钮、选择器和链接继承页面字体 */
 
 button,
 select,
@@ -38,12 +57,17 @@ a {
 
 
 
+/* 页面顶部布局 */
+
 .topo {
     display: flex;
     align-items: center;
     gap: 14px;
     margin-bottom: 16px;
 }
+
+
+/* 返回上一页的按钮 */
 
 .topo > a {
     display: flex;
@@ -62,11 +86,17 @@ a {
     border-radius: 11px;
 }
 
+
+/* 页面主标题 */
+
 .topo h1 {
     margin: 2px 0 0;
     font-size: 23px;
     font-weight: 750;
 }
+
+
+/* 页面副标题 */
 
 .subtitulo {
     color: #6B7280;
@@ -74,12 +104,17 @@ a {
 }
 
 
+/* 选择器的文字标签 */
+
 label {
     display: block;
     margin: 0 0 7px;
     font-size: 14px;
     font-weight: 600;
 }
+
+
+/* 下拉选择器 */
 
 select {
     width: 100%;
@@ -95,15 +130,24 @@ select {
     font-size: 15px;
 }
 
+
+/* 选择器获得焦点时显示绿色边框 */
+
 select:focus {
     outline: 2px solid #BFE600;
     outline-offset: 1px;
 }
 
+
+/* 禁用选择器时显示灰色背景 */
+
 select:disabled {
     background: #F3F4F6;
     color: #6B7280;
 }
+
+
+/* 使用Grid将音乐节和目的地选择器并排显示 */
 
 .seletores-mapa {
     display: grid;
@@ -114,6 +158,8 @@ select:disabled {
 }
 
 
+
+/* 主要操作按钮 */
 
 .botao {
     display: flex;
@@ -139,9 +185,15 @@ select:disabled {
     cursor: pointer;
 }
 
+
+/* 鼠标悬停时改变按钮背景颜色 */
+
 .botao:hover {
     background: #BFE600;
 }
+
+
+/* 次要操作按钮 */
 
 .botao.secundario {
     background: #F3F4F6;
@@ -152,11 +204,17 @@ select:disabled {
     background: #E5E7EB;
 }
 
+
+/* 键盘操作时显示焦点边框，提高可访问性 */
+
 .botao:focus-visible,
 .palco:focus-visible {
     outline: 3px solid #171923;
     outline-offset: 2px;
 }
+
+
+/* 禁用按钮时降低透明度并显示禁止操作的鼠标样式 */
 
 .botao:disabled {
     opacity: 0.5;
@@ -164,7 +222,7 @@ select:disabled {
 }
 
 
-/* informação do festival */
+/* 音乐节信息 */
 
 .cabecalho-mapa {
     display: flex;
@@ -179,6 +237,9 @@ select:disabled {
     font-size: 17px;
 }
 
+
+/* 地图顶部的信息标签 */
+
 .etiqueta {
     flex-shrink: 0;
 
@@ -192,6 +253,8 @@ select:disabled {
 }
 
 
+/* 地图外部卡片 */
+
 .cartao-mapa {
     padding: 8px;
 
@@ -201,6 +264,11 @@ select:disabled {
 
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
+
+
+/* 音乐节地图容器 */
+/* relative作为内部绝对定位元素的参考 */
+/* aspect-ratio保持地图为正方形 */
 
 .mapa-recinto {
     position: relative;
@@ -217,7 +285,8 @@ select:disabled {
     cursor: crosshair;
 }
 
-/* Cenários dos festivais */
+
+/* 三个音乐节分别使用不同的地图背景颜色 */
 
 .mapa-recinto.alive {
     background: #E9F2E8;
@@ -232,7 +301,8 @@ select:disabled {
 }
 
 
-/* SVG DO MAPA */
+/* 地图的SVG图层 */
+/* 覆盖整个地图，但不拦截鼠标点击事件 */
 
 .caminhos {
     position: absolute;
@@ -244,12 +314,16 @@ select:disabled {
     pointer-events: none;
 }
 
-/* Esconder os recintos que não estão ativos */
+
+/* 默认隐藏所有音乐节的场景和通道 */
 
 .cenario,
 .trilhos {
     display: none;
 }
+
+
+/* 根据当前音乐节显示对应的场景和通道 */
 
 .mapa-recinto.alive .cenario-alive,
 .mapa-recinto.alive .trilhos-alive {
@@ -266,7 +340,8 @@ select:disabled {
     display: inline;
 }
 
-/* Caminhos do recinto */
+
+/* 音乐节内部的灰色通道 */
 
 .trilhos path {
     fill: none;
@@ -277,7 +352,9 @@ select:disabled {
     stroke-linejoin: round;
 }
 
-/* Percurso escolhido */
+
+/* 用户当前选择的导航路线 */
+/* 使用绿色虚线表示路线 */
 
 .rota {
     fill: none;
@@ -294,7 +371,10 @@ select:disabled {
 }
 
 
-/* referenicas do recinto */
+/* 音乐节地图中的参考地标 */
+
+
+/* 树木 */
 
 .arvore {
     fill: #9CC99A;
@@ -302,11 +382,17 @@ select:disabled {
     stroke-width: 0.8;
 }
 
+
+/* 区域 */
+
 .zona {
     fill: #D1E4C8;
     stroke: #A1C497;
     stroke-width: 0.6;
 }
+
+
+/* 区域名称 */
 
 .texto-zona {
     fill: #47633E;
@@ -314,11 +400,17 @@ select:disabled {
     font-weight: bold;
 }
 
+
+/* 建筑物 */
+
 .edificio {
     fill: #FFFFFF;
     stroke: #A4B1A4;
     stroke-width: 0.6;
 }
+
+
+/* 建筑物名称 */
 
 .texto-edificio {
     fill: #374151;
@@ -327,7 +419,9 @@ select:disabled {
 }
 
 
-/* marcadores do mapa */
+/* 地图标记的公共样式 */
+/* 绝对定位用于根据JavaScript提供的坐标设置位置 */
+/* translate使标记中心与实际坐标对齐 */
 
 .marcador {
     position: absolute;
@@ -335,7 +429,8 @@ select:disabled {
     transform: translate(-50%, -50%);
 }
 
-/* Os palcos são botões */
+
+/* 舞台使用可点击的按钮表示 */
 
 .palco {
     min-width: 60px;
@@ -360,7 +455,8 @@ select:disabled {
     cursor: pointer;
 }
 
-/* Palco selecionado */
+
+/* 当前选中的舞台使用绿色高亮 */
 
 .palco.ativo {
     background: #D7FF00;
@@ -368,7 +464,9 @@ select:disabled {
     font-weight: 700;
 }
 
-/* Localização simulada */
+
+/* 模拟用户当前位置 */
+/* 使用蓝色圆点表示，不是真实GPS定位 */
 
 .origem {
     z-index: 5;
@@ -386,7 +484,8 @@ select:disabled {
     pointer-events: none;
 }
 
-/* Entrada, por baixo do ponto azul */
+
+/* 音乐节入口标签，显示在蓝色圆点下方 */
 
 .entrada {
     z-index: 4;
@@ -407,6 +506,8 @@ select:disabled {
 
 
 
+/* 用户选择的自定义会合点 */
+
 .personalizado {
     z-index: 6;
 
@@ -422,6 +523,8 @@ select:disabled {
 }
 
 
+
+/* 地图下方的图例 */
 
 .legenda-mapa {
     display: flex;
@@ -441,6 +544,9 @@ select:disabled {
     font-size: 14px;
 }
 
+
+/* 图例中的圆形颜色标记 */
+
 .legenda-cor {
     display: inline-block;
 
@@ -450,13 +556,22 @@ select:disabled {
     border-radius: 50%;
 }
 
+
+/* 蓝色代表用户当前位置 */
+
 .cor-tu {
     background: #2563EB;
 }
 
+
+/* 深绿色代表导航路线 */
+
 .cor-rota {
     background: #6FA500;
 }
+
+
+/* 亮绿色代表选中的舞台 */
 
 .cor-palco {
     background: #D7FF00;
@@ -464,7 +579,8 @@ select:disabled {
 }
 
 
-/* destino selecionado */
+/* 当前选择的目的地信息 */
+
 .destino-info {
     display: flex;
     align-items: center;
@@ -478,6 +594,9 @@ select:disabled {
     border-radius: 12px;
 }
 
+
+/* 目的地名称 */
+
 .destino-info strong {
     display: block;
     margin-top: 5px;
@@ -486,6 +605,9 @@ select:disabled {
     font-size: 18px;
 }
 
+
+/* 小标题样式 */
+
 .titulo-pequeno {
     color: #6B7280;
     font-size: 13px;
@@ -493,15 +615,24 @@ select:disabled {
     letter-spacing: 0.5px;
 }
 
+
+/* 目的地图标 */
+
 .destino-icone {
     font-size: 24px;
 }
+
+
+/* 地图操作帮助文字 */
 
 .ajuda-mapa {
     margin: 12px 2px;
     color: #6B7280;
     font-size: 14px;
 }
+
+
+/* 确认会合点后的绿色反馈文字 */
 
 #mensagem-confirmacao {
     margin: 8px 0;
@@ -510,15 +641,24 @@ select:disabled {
     font-weight: 600;
 }
 
+
+/* 没有确认信息时隐藏该元素 */
+
 #mensagem-confirmacao:empty {
     display: none;
 }
+
+
+/* 普通说明文字 */
 
 .legenda {
     margin: 12px 0;
     color: #6B7280;
     font-size: 14px;
 }
+
+
+/* 信息卡片 */
 
 .info {
     margin: 12px 0;
@@ -541,7 +681,7 @@ select:disabled {
 }
 
 
-/* ecras pequenos */
+/* 小屏幕适配 */
 
 @media (max-width: 420px) {
 
@@ -555,6 +695,9 @@ select:disabled {
     }
 
 }
+
+
+/* 更窄的屏幕减少页面内边距和舞台按钮尺寸 */
 
 @media (max-width: 350px) {
 
@@ -570,8 +713,12 @@ select:disabled {
 
 }
 
-/* Estrutura de telemóvel aplicada a todos os mapas */
-/* Fundo exterior */
+
+/* 应用于所有地图页面的统一手机外框 */
+
+
+/* 手机外部的灰色背景及居中布局 */
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -585,6 +732,11 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: #171923;
 }
+
+
+/* 统一2D地图和AR页面的手机尺寸 */
+/* 390×844像素、8像素边框、38像素圆角 */
+/* 内容过多时允许垂直滚动 */
 
 .pagina,
 .pagina-ar {
@@ -612,14 +764,16 @@ body {
     scrollbar-width: none;
 }
 
-/* Esconder a barra de scroll */
+
+/* 隐藏滚动条，但仍然允许页面滚动 */
 
 .pagina::-webkit-scrollbar,
 .pagina-ar::-webkit-scrollbar {
     display: none;
 }
 
-/* Ecrãs pequenos */
+
+/* 小屏幕下调整手机外框 */
 
 @media (max-width: 420px) {
 
