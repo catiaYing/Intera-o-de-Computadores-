@@ -74,26 +74,6 @@ body {
 }
 
 
-/* Cartaz */
-
-.destaque {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0 18px;
-    text-align: center;
-    overflow: hidden;
-}
-
-.destaque img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    border-radius: 13px;
-    display: block;
-}
-
 /* Pontos do cartaz */
 
 .pontos {
@@ -103,7 +83,6 @@ body {
     gap: 10px;
     margin: 18px 0 28px;
 }
-
 
 .pontos span {
     width: 11px;
@@ -202,4 +181,88 @@ body {
         padding-left: 15px;
         padding-right: 15px;
     }
+}
+
+.titulo-novidades {
+    font-size: 16px;
+    font-weight: 700;
+    color: #171923;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+/* Cartaz */
+
+.destaque {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 18px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.destaque-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.badge-novidades {
+    background: #171923;
+    color: #D7FF00;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.setas-topo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cartaz-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.destaque img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 13px;
+    display: block;
+}
+
+/* Setas < e > do cartaz */
+
+.seta-cartaz {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #E5E7EB;
+    background: #FFFFFF;
+    color: #171923;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.seta-cartaz:hover {
+    background: #D7FF00;
+    border-color: #D7FF00;
+}
+
+.seta-cartaz:active {
+    transform: scale(0.95);
 }
