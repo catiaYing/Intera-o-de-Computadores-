@@ -1,4 +1,8 @@
-/* PayPal */
+/* BANDy - PayPal支付 */
+
+/* PayPal支付说明卡片 */
+/* 使用浅绿色背景及绿色边框突出显示 */
+
 .paypal-informacao {
     padding: 20px;
     margin-bottom: 24px;
@@ -8,7 +12,8 @@
     border-radius: 16px;
 }
 
-/* Título do cartão */
+/* PayPal信息卡片的标题 */
+
 .paypal-informacao h3 {
     margin: 0 0 10px;
     font-size: 18px;
@@ -16,7 +21,8 @@
     color: #171923;
 }
 
-/* Texto */
+/* PayPal支付的说明文字 */
+
 .paypal-informacao p {
     margin: 0;
     color: #6B7280;
@@ -24,7 +30,9 @@
     line-height: 1.6;
 }
 
-/* Botão continuar */
+/* 继续支付按钮 */
+/* 其他按钮样式由公共CSS提供 */
+
 #continuar-paypal {
     margin-top: 10px;
     font-family: inherit;

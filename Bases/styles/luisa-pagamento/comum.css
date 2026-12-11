@@ -1,11 +1,14 @@
-/* Estilos comuns */
+/* BANDy - 支付页面公共样式 */
 
-/* Configurações base */
+/* 全局基础设置 */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
+/* 页面字体、背景颜色和居中布局 */
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -17,9 +20,14 @@ body {
     min-height: 100vh;
 }
 
+/* 按钮和输入框继承页面字体 */
+
 button, input {
     font-family: inherit;
 }
+
+/* 统一的手机外框 */
+/* 使用Flexbox让页面内容按照纵向排列 */
 
 .pagina {
     width: 390px;
@@ -37,6 +45,8 @@ button, input {
     flex-direction: column;
 }
 
+/* 页面顶部标题栏 */
+
 .cabecalho {
     position: relative;
     display: flex;
@@ -47,12 +57,18 @@ button, input {
     border-bottom: 1px solid #E5E7EB;
 }
 
+/* 页面标题 */
+
 .cabecalho h1 {
     margin: 0;
     font-size: 23px;
     font-weight: 750;
     color: #171923;
 }
+
+/* 返回按钮 */
+/* 使用绝对定位让返回按钮位于左侧 */
+/* 避免影响标题的居中位置 */
 
 .voltar {
     position: absolute;
@@ -62,9 +78,13 @@ button, input {
     text-decoration: none;
 }
 
+/* 页面介绍区域 */
+
 .introducao {
     margin-bottom: 18px;
 }
+
+/* 介绍区域的小标题 */
 
 .etiqueta {
     margin: 0 0 8px;
@@ -74,12 +94,16 @@ button, input {
     letter-spacing: 1px;
 }
 
+/* 介绍区域的主标题 */
+
 .introducao h2 {
     margin: 0 0 8px;
     font-size: 28px;
     color: #171923;
     font-weight: 750;
 }
+
+/* 页面说明文字 */
 
 .descricao {
     margin: 0;
@@ -88,7 +112,8 @@ button, input {
     line-height: 1.5;
 }
 
-/* Resumo da compra */
+/* 购买摘要卡片 */
+
 .resumo {
     padding: 16px;
     margin-bottom: 18px;
@@ -97,6 +122,8 @@ button, input {
     border-radius: 16px;
 }
 
+/* 购买摘要标题 */
+
 .resumo-titulo {
     margin: 0 0 12px;
     color: #6B7280;
@@ -104,11 +131,16 @@ button, input {
     font-weight: 700;
 }
 
+/* 音乐节图标和文字信息并排显示 */
+
 .festival {
     display: flex;
     align-items: center;
     gap: 12px;
 }
+
+/* 音乐节图标 */
+/* flex-shrink为0，避免图标被旁边的文字压缩 */
 
 .icone-festival {
     width: 46px;
@@ -125,6 +157,8 @@ button, input {
     color: #171923;
 }
 
+/* 音乐节名称 */
+
 .festival h3 {
     margin: 0 0 5px;
     font-size: 17px;
@@ -132,17 +166,23 @@ button, input {
     color: #171923;
 }
 
+/* 门票类型和数量 */
+
 .festival p {
     margin: 0;
     color: #6B7280;
     font-size: 14px;
 }
 
+/* 购买摘要中的分隔线 */
+
 .resumo hr {
     border: none;
     border-top: 1px solid #E5E7EB;
     margin: 14px 0;
 }
+
+/* 总价区域：左侧标签，右侧金额 */
 
 .total {
     display: flex;
@@ -151,15 +191,22 @@ button, input {
     gap: 8px;
 }
 
+/* 总价标签 */
+
 .total span {
     color: #4B5563;
     font-size: 15px;
 }
 
+/* 总价金额，使用较大的文字突出显示 */
+
 .total strong {
     font-size: 21px;
     color: #171923;
 }
+
+/* 主要操作按钮 */
+/* 使用BANDy统一的绿色 */
 
 .botao-principal {
     width: 100%;
@@ -177,9 +224,14 @@ button, input {
     transition: background 0.2s;
 }
 
+/* 主要按钮的悬停状态 */
+
 .botao-principal:hover {
     background-color: #BFE600;
 }
+
+/* 次要操作按钮 */
+/* 使用白色背景，区分主要与次要操作 */
 
 .botao-secundario {
     width: 100%;
@@ -198,11 +250,15 @@ button, input {
     transition: background 0.2s, border-color 0.2s;
 }
 
+/* 次要按钮的悬停状态 */
+
 .botao-secundario:hover {
     background-color: #F9FAFB;
     border-color: #BFE600;
 }
 
+
+/* 模拟支付的说明文字 */
 
 .nota-simulacao {
     margin: 14px 0;
@@ -211,6 +267,8 @@ button, input {
     text-align: center;
     line-height: 1.5;
 }
+
+/* 支付弹窗的公共样式 */
 
 .dialogo {
     width: 85%;
@@ -224,9 +282,13 @@ button, input {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
 }
 
+/* 弹窗打开时使后方页面变暗 */
+
 .dialogo::backdrop {
     background-color: rgba(23, 25, 35, 0.55);
 }
+
+/* 弹窗标题 */
 
 .dialogo h2 {
     margin: 0 0 12px;
@@ -234,12 +296,16 @@ button, input {
     color: #171923;
 }
 
+/* 弹窗说明文字 */
+
 .dialogo p {
     margin: 0 0 20px;
     color: #6B7280;
     font-size: 15px;
     line-height: 1.5;
 }
+
+/* 弹窗顶部的圆形图标 */
 
 .icone-dialogo {
     width: 58px;
@@ -256,19 +322,24 @@ button, input {
     color: #171923;
 }
 
+/* 支付成功时使用绿色图标 */
+
 .icone-dialogo.sucesso {
     background-color: #D7FF00;
     color: #171923;
 }
 
-/* Acessibilidade */
+/* 可访问性 */
+/* 使用键盘操作时显示清晰的焦点边框 */
+
 button:focus-visible,
 a:focus-visible {
     outline: 2px solid #BFE600;
     outline-offset: 3px;
 }
 
-/* ecrãs pequenos */
+/* 小屏幕适配 */
+
 @media (max-width: 360px) {
     .pagina {
         padding: 14px 16px;
@@ -281,11 +352,13 @@ a:focus-visible {
 
 
 /* ==========================================
-   Diálogos de pagamento
-   MB WAY, Cartão e PayPal
+   支付弹窗
+   MB WAY、银行卡和PayPal共用
    ========================================== */
 
-/* Centrar as janelas de diálogo */
+/* 将弹窗定位在浏览器视口的中央 */
+/* top和left设置为50%，再通过translate调整自身位置 */
+
 dialog.dialogo {
     position: fixed;
 
@@ -315,7 +388,8 @@ dialog.dialogo {
     text-align: center;
 }
 
-/* Fundo escurecido quando o diálogo está aberto */
+/* 弹窗打开时显示半透明的深色背景 */
+
 dialog.dialogo::backdrop {
     background-color: rgba(23, 25, 35, 0.55);
 }

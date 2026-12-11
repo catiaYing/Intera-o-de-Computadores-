@@ -1,8 +1,12 @@
-/* escolher pagamento*/
+/* BANDy - 选择支付方式 */
+
+/* 支付方式列表区域 */
 
 .pagamentos {
     margin-bottom: 16px;
 }
+
+/* 支付方式区域的标题 */
 
 .pagamentos h2 {
     margin: 0 0 16px;
@@ -10,6 +14,9 @@
     font-weight: 750;
     color: #171923;
 }
+
+/* 每种支付方式的选择按钮 */
+/* 使用Flexbox横向排列图标、文字和选择圆圈 */
 
 .metodo {
     width: 100%;
@@ -37,14 +44,21 @@
         border-color 0.2s ease;
 }
 
+/* 最后一个支付方式不需要额外的底部间距 */
+
 .metodo:last-child {
     margin-bottom: 0;
 }
+
+/* 只有未被选中的支付方式才使用以下悬停样式 */
 
 .metodo:hover:not(.ativo):not(.selecionado) {
     border-color: #BFE600;
     background-color: #F9FAFB;
 }
+
+/* 支付方式的图标 */
+/* 固定图标尺寸，防止被其他内容压缩 */
 
 .metodo .icone,
 .icone {
@@ -66,6 +80,10 @@
     transition: background-color 0.2s, color 0.2s;
 }
 
+/* 支付方式的文字信息 */
+/* flex: 1使文字区域占用剩余空间 */
+/* 名称和说明文字纵向排列 */
+
 .informacao {
     display: flex;
     flex-direction: column;
@@ -74,17 +92,24 @@
     min-width: 0;
 }
 
+/* 支付方式的名称 */
+
 .informacao strong {
     font-size: 16px;
     font-weight: 700;
     color: #171923;
 }
 
+/* 支付方式的简短说明 */
+
 .informacao small {
     font-size: 14px;
     color: #6B7280;
     line-height: 1.4;
 }
+
+/* 支付方式右侧的选择圆圈 */
+/* 默认状态下使用灰色边框和白色背景 */
 
 .metodo .circulo,
 .circulo {
@@ -101,12 +126,18 @@
         background-color 0.2s ease;
 }
 
+/* 支付方式被选中时的样式 */
+/* 支持ativo类、selecionado类和aria-pressed属性 */
+/* JavaScript通过selecionado和aria-pressed更新选中状态 */
+
 .metodo.ativo,
 .metodo.selecionado,
 .metodo[aria-pressed="true"] {
     background-color: #F8FFE0;
     border: 2px solid #BFE600;
 }
+
+/* 支付方式被选中时，将图标背景改为绿色 */
 
 .metodo.ativo .icone,
 .metodo.selecionado .icone,
@@ -115,12 +146,19 @@
     color: #171923;
 }
 
+/* 支付方式被选中时，加粗圆圈的绿色边框 */
+/* 让用户明确看到当前选择 */
+
 .metodo.ativo .circulo,
 .metodo.selecionado .circulo,
 .metodo[aria-pressed="true"] .circulo {
     border: 6px solid #BFE600;
     background-color: #FFFFFF;
 }
+
+/* 继续支付按钮 */
+/* margin-top: auto利用纵向Flexbox的剩余空间 */
+/* 使按钮尽量靠近页面底部 */
 
 #continuar {
     display: block;
@@ -144,15 +182,22 @@
     transition: background-color 0.2s ease;
 }
 
+/* 只有按钮可以点击时才显示悬停效果 */
+
 #continuar:hover:not(:disabled) {
     background-color: #BFE600;
 }
+
+/* 未选择支付方式时禁用继续按钮 */
+/* 使用灰色显示不可用状态 */
 
 #continuar:disabled {
     background-color: #E5E7EB;
     color: #9CA3AF;
     cursor: not-allowed;
 }
+
+/* 用于显示错误或提示信息的文字区域 */
 
 #mensagem {
     min-height: 20px;
@@ -167,7 +212,8 @@
 }
 
 
-/* acessibilidade */
+/* 可访问性 */
+/* 使用键盘选择支付方式或按钮时显示焦点边框 */
 
 .metodo:focus-visible,
 #continuar:focus-visible {
@@ -175,7 +221,8 @@
     outline-offset: 3px;
 }
 
-/* ecras pequenos*/
+/* 小屏幕适配 */
+/* 减少支付方式按钮的间距及部分文字大小 */
 
 @media (max-width: 400px) {
     .metodo {

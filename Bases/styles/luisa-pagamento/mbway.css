@@ -1,4 +1,6 @@
-/* Pagamento MB WAY */
+/* BANDy - MB WAY支付 */
+
+/* 手机号码输入框上方的文字标签 */
 
 .label-numero {
     display: block;
@@ -7,6 +9,8 @@
     font-weight: 700;
     color: #171923;
 }
+
+/* 手机号码输入框的默认样式 */
 
 #numero {
     width: 100%;
@@ -24,25 +28,31 @@
     transition: border-color 0.2s, background-color 0.2s;
 }
 
+/* 输入框中的占位提示文字 */
+
 #numero::placeholder {
     color: #9CA3AF;
 }
 
-/* Validar número */
+/* 手机号码验证状态 */
 
-/* Campo selecionado */
+/* 输入框获得焦点时显示绿色边框 */
+
 #numero:focus {
     border: 2px solid #BFE600;
     background-color: #FFFFFF;
 }
 
-/* Número inválido */
+/* 手机号码格式错误时显示红色边框 */
+/* 由JavaScript设置aria-invalid属性 */
+
 #numero[aria-invalid="true"] {
     border: 2px solid #DC2626;
     background-color: #FEF2F2;
 }
 
-/* Texto de ajuda */
+/* 手机号码输入框下方的帮助文字 */
+
 .ajuda {
     margin: 10px 0 24px;
     color: #6B7280;

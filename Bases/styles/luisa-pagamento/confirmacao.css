@@ -1,11 +1,14 @@
-/* Confirmação */
+/* BANDy - 付款确认页面 */
 
-/* configurações base */
+/* 全局基础设置 */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+
+/* 页面背景、字体及手机界面的居中布局 */
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -16,6 +19,9 @@ body {
     align-items: center;
     min-height: 100vh;
 }
+
+/* 统一的手机外框 */
+/* 使用纵向Flexbox排列页面中的内容 */
 
 .pagina {
     width: 390px;
@@ -33,12 +39,16 @@ body {
     flex-direction: column;
 }
 
+/* 页面顶部标题栏 */
+
 .cabecalho {
     display: flex;
     align-items: center;
     gap: 20px;
     min-height: 40px;
 }
+
+/* 付款确认页面的标题 */
 
 .cabecalho h2 {
     margin: 0;
@@ -47,6 +57,8 @@ body {
     color: #171923;
 }
 
+/* 返回上一页的箭头 */
+
 .voltar {
     color: #171923;
     font-size: 30px;
@@ -54,7 +66,10 @@ body {
     text-decoration: none;
 }
 
-/* Mensagem de sucesso */
+/* 支付成功的信息区域 */
+/* flex: 1使该区域占用剩余空间 */
+/* 将成功图标和文字放在区域中央 */
+
 .resultado {
     flex: 1;
 
@@ -66,6 +81,9 @@ body {
     text-align: center;
     padding: 20px 0;
 }
+
+/* 绿色圆形成功图标 */
+/* 使用Flexbox将对勾放在圆形中央 */
 
 .icone-sucesso {
     width: 80px;
@@ -86,7 +104,8 @@ body {
     font-weight: bold;
 }
 
-/* Pagamento concluído */
+/* 付款完成的主标题 */
+
 .resultado h1 {
     margin: 0 0 18px;
     font-size: 28px;
@@ -95,7 +114,8 @@ body {
     font-weight: 750;
 }
 
-/* Texto  */
+/* 付款成功的说明文字 */
+
 .resultado p {
     max-width: 330px;
     margin: 0;
@@ -105,7 +125,9 @@ body {
     line-height: 1.65;
 }
 
-/* botões inferiores */
+/* 页面底部的操作按钮区域 */
+/* 将两个按钮和首页链接纵向排列 */
+
 .acoes {
     width: 100%;
 
@@ -115,7 +137,9 @@ body {
     align-items: stretch;
 }
 
-/* Ver o meu bilhete */
+/* 查看刚刚购买的电子票 */
+/* 主要操作使用绿色背景突出显示 */
+
 .btn-principal {
     width: 100%;
     min-height: 52px;
@@ -133,12 +157,16 @@ body {
     transition: background 0.2s, border-color 0.2s;
 }
 
+/* 主要按钮的悬停状态 */
+
 .btn-principal:hover {
     background-color: #BFE600;
     border-color: #BFE600;
 }
 
-/* Ver os meus festivais */
+/* 查看我的音乐节及已购买的门票 */
+/* 次要操作使用白色背景 */
+
 .btn-secundario {
     width: 100%;
     min-height: 50px;
@@ -156,12 +184,15 @@ body {
     transition: background 0.2s, border-color 0.2s;
 }
 
+/* 次要按钮的悬停状态 */
+
 .btn-secundario:hover {
     background-color: #F9FAFB;
     border-color: #BFE600;
 }
 
-/* Ligação de regresso ao início */
+/* 返回首页的文字链接 */
+
 .link-inicio {
     display: block;
     margin-top: 6px;
@@ -174,18 +205,24 @@ body {
     transition: color 0.2s;
 }
 
+/* 鼠标悬停时加深链接文字颜色 */
+
 .link-inicio:hover {
     color: #171923;
 }
 
-/* Acessibilidade */
+/* 可访问性 */
+/* 使用键盘操作时显示焦点边框 */
+
 button:focus-visible,
 a:focus-visible {
     outline: 2px solid #52621e;
     outline-offset: 3px;
 }
 
-/* ecrãs pequenos */
+/* 小屏幕适配 */
+/* 减少页面内边距及成功标题的字号 */
+
 @media (max-width: 360px) {
     .pagina {
         padding: 18px 18px 14px;
