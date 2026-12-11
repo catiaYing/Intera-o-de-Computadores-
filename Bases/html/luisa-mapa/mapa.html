@@ -9,7 +9,7 @@
 
     <title>BANDy - Mapas e Navegação</title>
 
-    <!-- CSS dos mapas -->
+    <!-- 地图页面CSS -->
     <link rel="stylesheet"
           href="../../styles/luisa-mapa/mapa.css">
 </head>
@@ -19,12 +19,12 @@
     <main class="pagina">
 
         <!-- ==================================
-             1. CABEÇALHO
+             1. 页面顶部
              ================================== -->
 
         <header class="topo">
 
-            <!-- Voltar à página inicial -->
+            <!-- 返回首页 -->
             <a href="../home.html"
                aria-label="Voltar ao início">
                 ←
@@ -42,13 +42,56 @@
 
 
         <!-- ==================================
-             2. INTRODUÇÃO
+             1.1. 与朋友约定会合点（新增）
+             ================================== -->
+
+        <section class="encontro-amigos">
+
+            <div class="encontro-cabecalho">
+
+                <!-- 会合点图标 -->
+                <span class="encontro-icone"
+                      aria-hidden="true">
+                    📍
+                </span>
+
+                <div>
+
+                    <h2>Encontrar amigos</h2>
+
+                    <p>
+                        Combina um ponto de encontro
+                        com os teus amigos.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- 跳转到联系人页面 -->
+            <!-- 复用Chat中已有的会合点邀请功能 -->
+            <a href="../catia/contactos.html"
+               class="botao">
+
+                Marcar ponto de encontro
+
+            </a>
+
+        </section>
+
+
+        <!-- ==================================
+             2. 个人导航介绍
              ================================== -->
 
         <section class="introducao">
 
+            <h2 class="titulo-navegacao">
+                Explorar o festival
+            </h2>
+
             <p>
-                Escolhe o festival e o ponto de encontro
+                Escolhe o festival e o destino
                 para consultar o percurso.
             </p>
 
@@ -56,7 +99,7 @@
 
 
         <!-- ==================================
-             3. ESCOLHER FESTIVAL
+             3. 选择音乐节
              ================================== -->
 
         <section class="escolha-festival">
@@ -85,13 +128,13 @@
 
 
         <!-- ==================================
-             4. ESCOLHER PONTO DE ENCONTRO
+             4. 选择导航目的地
              ================================== -->
 
         <section class="escolha-ponto">
 
             <label for="ponto">
-                Ponto de encontro
+                Destino
             </label>
 
             <select id="ponto">
@@ -122,7 +165,7 @@
 
 
         <!-- ==================================
-             5. ABRIR MAPA 2D
+             5. 打开2D地图
              ================================== -->
 
         <a href="mapa2d.html"
@@ -136,7 +179,7 @@
 
 
         <!-- ==================================
-             6. ABRIR NAVEGAÇÃO AR
+             6. 打开AR导航
              ================================== -->
 
         <a href="mapaAR.html"
@@ -150,7 +193,7 @@
 
 
         <!-- ==================================
-             7. INFORMAÇÃO
+             7. 模拟导航说明
              ================================== -->
 
         <p class="legenda">
@@ -168,10 +211,10 @@
          8. JAVASCRIPT
          ================================== -->
 
-    <!-- Dados dos festivais e pontos -->
+    <!-- 音乐节数据和地图共享函数 -->
     <script src="../../scripts/luisa-mapa/mapa.js"></script>
 
-    <!-- Seleção de festival e destino -->
+    <!-- 处理音乐节和目的地的选择 -->
     <script src="../../scripts/luisa-mapa/mapa-menu.js"></script>
 
 </body>

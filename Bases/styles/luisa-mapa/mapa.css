@@ -787,3 +787,104 @@ body {
         max-width: 100% !important;
     }
 }
+
+
+/* ==========================================
+   与朋友约定会合点
+   Protótipo 3新增的快捷入口
+   ========================================== */
+
+/* 会合点功能卡片 */
+
+.encontro-amigos {
+    margin-bottom: 24px;
+    padding: 16px;
+
+    background: #F8FFE0;
+    border: 1px solid #BFE600;
+    border-radius: 16px;
+}
+
+
+/* 图标和介绍文字并排显示 */
+
+.encontro-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 14px;
+}
+
+
+/* 会合点图标 */
+
+.encontro-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    background: #D7FF00;
+    border-radius: 12px;
+
+    font-size: 24px;
+}
+
+
+/* 会合点功能标题 */
+
+.encontro-amigos h2 {
+    margin: 0 0 5px;
+
+    color: #171923;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* 会合点功能说明 */
+
+.encontro-amigos p {
+    margin: 0;
+
+    color: #515761;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+
+/* 复用原有按钮样式，只调整间距 */
+
+.encontro-amigos .botao {
+    margin: 0;
+}
+
+
+/* 个人导航区域标题 */
+
+.titulo-navegacao {
+    margin: 0 0 8px;
+
+    color: #171923;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* 个人导航区域的说明文字 */
+
+.introducao p {
+    margin: 0 0 16px;
+}
+
+
+/* 音乐节和目的地选择器之间的间距 */
+
+.escolha-festival,
+.escolha-ponto {
+    margin-bottom: 16px;
+}
