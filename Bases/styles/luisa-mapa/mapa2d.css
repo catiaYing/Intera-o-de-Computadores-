@@ -1,0 +1,400 @@
+/* BANDy - 2D地图 */
+
+
+/* 地图外部卡片 */
+
+.cartao-mapa {
+    padding: 8px;
+
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 17px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+
+/* 音乐节地图容器 */
+/* relative作为内部绝对定位元素的参考 */
+/* aspect-ratio保持地图为正方形 */
+
+.mapa-recinto {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    background: #EAF2E7;
+
+    border: 1px solid #D5E0D1;
+    border-radius: 12px;
+
+    overflow: hidden;
+    cursor: crosshair;
+}
+
+
+/* 三个音乐节分别使用不同的地图背景颜色 */
+
+.mapa-recinto.alive {
+    background: #E9F2E8;
+}
+
+.mapa-recinto.kalorama {
+    background: #DDEBDD;
+}
+
+.mapa-recinto.primavera {
+    background: #E4F1EF;
+}
+
+
+/* 地图的SVG图层 */
+/* 覆盖整个地图，但不拦截鼠标点击事件 */
+
+.caminhos {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+
+/* 默认隐藏所有音乐节的场景和通道 */
+
+.cenario,
+.trilhos {
+    display: none;
+}
+
+
+/* 根据当前音乐节显示对应的场景和通道 */
+
+.mapa-recinto.alive .cenario-alive,
+.mapa-recinto.alive .trilhos-alive {
+    display: inline;
+}
+
+.mapa-recinto.kalorama .cenario-kalorama,
+.mapa-recinto.kalorama .trilhos-kalorama {
+    display: inline;
+}
+
+.mapa-recinto.primavera .cenario-primavera,
+.mapa-recinto.primavera .trilhos-primavera {
+    display: inline;
+}
+
+
+/* 音乐节内部的灰色通道 */
+
+.trilhos path {
+    fill: none;
+    stroke: #C9D1C8;
+    stroke-width: 7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* 用户当前选择的导航路线 */
+/* 使用绿色虚线表示路线 */
+
+.rota {
+    fill: none;
+
+    stroke: #6FA500;
+    stroke-width: 2.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 3 1.4;
+
+    filter: drop-shadow(0 0 0.5px #FFFFFF);
+}
+
+
+/* 音乐节地图中的参考地标 */
+
+
+/* 树木 */
+
+.arvore {
+    fill: #9CC99A;
+    stroke: #81B680;
+    stroke-width: 0.8;
+}
+
+
+/* 区域 */
+
+.zona {
+    fill: #D1E4C8;
+    stroke: #A1C497;
+    stroke-width: 0.6;
+}
+
+
+/* 区域名称 */
+
+.texto-zona {
+    fill: #47633E;
+    font-size: 3.3px;
+    font-weight: bold;
+}
+
+
+/* 建筑物 */
+
+.edificio {
+    fill: #FFFFFF;
+    stroke: #A4B1A4;
+    stroke-width: 0.6;
+}
+
+
+/* 建筑物名称 */
+
+.texto-edificio {
+    fill: #374151;
+    font-size: 3.5px;
+    font-weight: bold;
+}
+
+
+/* 地图标记的公共样式 */
+/* 绝对定位用于根据JavaScript提供的坐标设置位置 */
+/* translate使标记中心与实际坐标对齐 */
+
+.marcador {
+    position: absolute;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+}
+
+
+/* 舞台使用可点击的按钮表示 */
+
+.palco {
+    min-width: 60px;
+    max-width: 84px;
+    min-height: 28px;
+
+    padding: 5px 7px;
+
+    background: #FFFFFF;
+    color: #171923;
+
+    border: 1px solid #A6B3A5;
+    border-radius: 8px;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+
+    cursor: pointer;
+}
+
+
+/* 当前选中的舞台使用绿色高亮 */
+
+.palco.ativo {
+    background: #D7FF00;
+    border: 2px solid #789900;
+    font-weight: 700;
+}
+
+
+/* 模拟用户当前位置 */
+/* 使用蓝色圆点表示，不是真实GPS定位 */
+
+.origem {
+    z-index: 5;
+
+    width: 17px;
+    height: 17px;
+
+    background: #2563EB;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 2px #2563EB;
+
+    pointer-events: none;
+}
+
+
+/* 音乐节入口标签，显示在蓝色圆点下方 */
+
+.entrada {
+    z-index: 4;
+
+    padding: 5px 8px;
+
+    background: #171923;
+    color: #FFFFFF;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+
+
+/* 用户选择的自定义会合点 */
+
+.personalizado {
+    z-index: 6;
+
+    padding: 4px;
+
+    background: #D7FF00;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+
+    font-size: 16px;
+
+    pointer-events: none;
+}
+
+
+
+/* 地图下方的图例 */
+
+.legenda-mapa {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 2px 5px;
+}
+
+.legenda-mapa span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #6B7280;
+    font-size: 14px;
+}
+
+
+/* 图例中的圆形颜色标记 */
+
+.legenda-cor {
+    display: inline-block;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+}
+
+
+/* 蓝色代表用户当前位置 */
+
+.cor-tu {
+    background: #2563EB;
+}
+
+
+/* 深绿色代表导航路线 */
+
+.cor-rota {
+    background: #6FA500;
+}
+
+
+/* 亮绿色代表选中的舞台 */
+
+.cor-palco {
+    background: #D7FF00;
+    border: 1px solid #789900;
+}
+
+
+/* 当前选择的目的地信息 */
+
+.destino-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 14px;
+    padding: 14px 16px;
+
+    background: #F8FAF6;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+}
+
+
+/* 目的地名称 */
+
+.destino-info strong {
+    display: block;
+    margin-top: 5px;
+
+    color: #171923;
+    font-size: 18px;
+}
+
+
+/* 目的地图标 */
+
+.destino-icone {
+    font-size: 24px;
+}
+
+
+/* 地图操作帮助文字 */
+
+.ajuda-mapa {
+    margin: 12px 2px;
+    color: #6B7280;
+    font-size: 14px;
+}
+
+
+/* 确认会合点后的绿色反馈文字 */
+
+#mensagem-confirmacao {
+    margin: 8px 0;
+    color: #426800;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* 没有确认信息时隐藏该元素 */
+
+#mensagem-confirmacao:empty {
+    display: none;
+}
+
+
+/* 更窄的屏幕减少舞台按钮尺寸 */
+
+@media (max-width: 350px) {
+
+    .palco {
+        min-width: 50px;
+        padding: 4px;
+        font-size: 10px;
+    }
+
+}
