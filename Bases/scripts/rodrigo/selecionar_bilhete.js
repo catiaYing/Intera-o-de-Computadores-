@@ -1,6 +1,4 @@
-
-/* Selecionar Bilhete com ligação com a página de Pagamento */
-
+/* Selecionar Bilhete com ligação à página de Pagamento */
 
 /* 1. IDENTIFICAR FESTIVAL */
 
@@ -63,7 +61,7 @@ if (!festival) {
 
 function iniciarSelecao() {
 
-    /* Mostrar nome do festival */
+    /* Mostrar nome e informações do festival */
 
     document.getElementById("nome-festival").textContent = nome;
 
@@ -86,6 +84,8 @@ function iniciarSelecao() {
 
     const quantidadeTexto = document.getElementById("quantidade");
 
+    const diminuir = document.getElementById("diminuir");
+
     const totalTexto = document.getElementById("total");
 
     const continuar = document.getElementById("continuar");
@@ -93,7 +93,7 @@ function iniciarSelecao() {
     const mensagem = document.getElementById("mensagem");
 
 
-    /* 6. DADOS DA SELEÇÃO */
+    /* 5. DADOS DA SELEÇÃO */
 
     let quantidade = 1;
 
@@ -104,7 +104,7 @@ function iniciarSelecao() {
     let diaSelecionado = null;
 
 
-    /* 7. PREÇO */
+    /* 6. FORMATAR PREÇO */
 
     function formatar(valor) {
 
@@ -113,7 +113,7 @@ function iniciarSelecao() {
     }
 
 
-    /* 8. TOTAL */
+    /* 7. ATUALIZAR TOTAL */
 
     function atualizarTotal() {
 
@@ -121,46 +121,59 @@ function iniciarSelecao() {
 
         totalTexto.textContent = formatar(preco * quantidade);
 
+        /* Ocultar o botão de diminuir quando a quantidade é 1 */
 
-        /* ALTERAÇÃO: esconder o botão de diminuir
-           quando a quantidade é igual a 1 */
+        diminuir.style.display =
+            quantidade === 1 ? "none" : "";
 
-        document.getElementById("diminuir").style.visibility =
-            quantidade <= 1 ? "hidden" : "visible";
+        diminuir.disabled = quantidade === 1;
 
     }
 
 
-    /* DIAS DO FESTIVAL */
+    /* 8. DIAS DO FESTIVAL */
 
     function mostrarDias() {
 
         opcoesDia.innerHTML = "";
+
         diaSelecionado = null;
 
         festival.dias.forEach(function (dia) {
 
             const botaoDia = document.createElement("button");
+
             botaoDia.type = "button";
+
             botaoDia.className = "opcao-dia";
+
             botaoDia.dataset.dia = dia;
+
             botaoDia.textContent = dia;
+
             botaoDia.setAttribute("aria-pressed", "false");
+
 
             botaoDia.addEventListener("click", function () {
 
-                opcoesDia.querySelectorAll(".opcao-dia").forEach(function (item) {
+                opcoesDia.querySelectorAll(".opcao-dia")
+                    .forEach(function (item) {
 
-                    item.classList.remove("ativo");
-                    item.setAttribute("aria-pressed", "false");
+                        item.classList.remove("ativo");
 
-                });
+                        item.setAttribute("aria-pressed", "false");
+
+                    });
+
 
                 botaoDia.classList.add("ativo");
+
                 botaoDia.setAttribute("aria-pressed", "true");
 
                 diaSelecionado = dia;
+
                 continuar.disabled = false;
+
                 mensagem.textContent = "";
 
             });
@@ -172,7 +185,7 @@ function iniciarSelecao() {
         secaoDia.hidden = false;
 
 
-        /* Se o festival só tiver 1 dia (ex: Meo Kalorama), seleciona logo */
+        /* Se o festival só tiver um dia, selecionar automaticamente */
 
         if (festival.dias.length === 1) {
 
@@ -189,7 +202,7 @@ function iniciarSelecao() {
 
     /* 9. ESCOLHER TIPO DE BILHETE */
 
-    opcoes.forEach(function(opcao, index) {
+    opcoes.forEach(function (opcao, index) {
 
         const valor = festival.precos[index];
 
@@ -199,11 +212,11 @@ function iniciarSelecao() {
             formatar(valor);
 
 
-        opcao.addEventListener("click", function() {
+        opcao.addEventListener("click", function () {
 
             /* Remover seleção anterior */
 
-            opcoes.forEach(function(item) {
+            opcoes.forEach(function (item) {
 
                 item.classList.remove("ativo");
 
@@ -225,7 +238,7 @@ function iniciarSelecao() {
             mensagem.textContent = "";
 
 
-            /* Mostrar escolha de dia se for Passe 1 dia */
+            /* Mostrar escolha de dia no Passe 1 dia */
 
             if (tipo === "Passe 1 dia") {
 
@@ -234,7 +247,9 @@ function iniciarSelecao() {
             } else {
 
                 secaoDia.hidden = true;
+
                 diaSelecionado = null;
+
                 continuar.disabled = false;
 
             }
@@ -248,7 +263,7 @@ function iniciarSelecao() {
 
     /* 10. AUMENTAR QUANTIDADE */
 
-    document.getElementById("aumentar").onclick = function() {
+    document.getElementById("aumentar").onclick = function () {
 
         if (quantidade < 10) {
 
@@ -263,7 +278,7 @@ function iniciarSelecao() {
 
     /* 11. DIMINUIR QUANTIDADE */
 
-    document.getElementById("diminuir").onclick = function() {
+    diminuir.onclick = function () {
 
         if (quantidade > 1) {
 
@@ -278,7 +293,7 @@ function iniciarSelecao() {
 
     /* 12. CONTINUAR PARA PAGAMENTO */
 
-    continuar.onclick = function() {
+    continuar.onclick = function () {
 
         /* Verificar se existe um bilhete selecionado */
 
@@ -292,7 +307,7 @@ function iniciarSelecao() {
         }
 
 
-        /* Verificar se escolheu o dia no Passe 1 dia */
+        /* Verificar se escolheu o dia */
 
         if (tipo === "Passe 1 dia" && !diaSelecionado) {
 
@@ -320,6 +335,7 @@ function iniciarSelecao() {
 
         };
 
+
         if (diaSelecionado) {
 
             compra.dia = diaSelecionado;
@@ -335,7 +351,7 @@ function iniciarSelecao() {
         );
 
 
-        /* Abrir página da Luisa */
+        /* Abrir página de pagamento */
 
         const destino = new URL(
             "../luisa-pagamento/pagamento.html",
@@ -345,7 +361,7 @@ function iniciarSelecao() {
 
         /* Enviar dados pelo URL */
 
-        Object.entries(compra).forEach(function([chave, valor]) {
+        Object.entries(compra).forEach(function ([chave, valor]) {
 
             destino.searchParams.set(chave, valor);
 
@@ -356,8 +372,12 @@ function iniciarSelecao() {
     };
 
 
+    /* 13. REMOVER BILHETES */
+
     const botaoRemover = document.getElementById("remover");
 
+
+    /* Normalizar o nome do festival */
 
     function normalizarNome(texto) {
 
@@ -371,6 +391,8 @@ function iniciarSelecao() {
 
     }
 
+
+    /* Ler bilhetes guardados */
 
     function lerBilhetesComprados() {
 
@@ -391,35 +413,202 @@ function iniciarSelecao() {
     }
 
 
+    /* Verificar se o bilhete pertence ao festival */
+
     function bilheteDoFestival(bilhete) {
 
-        return normalizarNome(bilhete.festival) === normalizarNome(nome);
+        return normalizarNome(bilhete.festival) ===
+            normalizarNome(nome);
 
     }
 
+
+    /* Mostrar botão apenas se existirem bilhetes */
 
     botaoRemover.hidden =
         !lerBilhetesComprados().some(bilheteDoFestival);
 
 
-    botaoRemover.onclick = function() {
+    /* 14. JANELA DE CONFIRMAÇÃO */
 
-        if (!confirm("Remover " + nome + " dos teus bilhetes?")) {
+    const janela = document.createElement("dialog");
 
-            return;
+    janela.id = "confirmar-remocao";
+
+    janela.setAttribute("aria-labelledby", "titulo-remocao");
+
+    janela.setAttribute("aria-describedby", "texto-remocao");
+
+
+    janela.innerHTML = `
+
+        <h2 id="titulo-remocao">
+            Remover festival?
+        </h2>
+
+        <p id="texto-remocao"></p>
+
+        <div class="acoes-remocao">
+
+            <button type="button"
+                    id="cancelar-remocao"
+                    autofocus>
+                Cancelar
+            </button>
+
+            <button type="button"
+                    id="confirmar-remover">
+                Remover
+            </button>
+
+        </div>
+
+    `;
+
+
+    /* Estilo da janela de confirmação */
+
+    const estilo = document.createElement("style");
+
+    estilo.textContent = `
+
+        #confirmar-remocao {
+
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            width: min(320px, calc(100% - 48px));
+            padding: 24px;
+            border: none;
+            border-radius: 20px;
+            background: #FFFFFF;
+            color: #171923;
+            box-shadow: 0 12px 35px rgba(0,0,0,.2);
 
         }
 
+        #confirmar-remocao::backdrop {
+
+            background: rgba(23,25,35,.45);
+
+        }
+
+        #titulo-remocao {
+
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 12px;
+
+        }
+
+        #texto-remocao {
+
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 20px;
+
+        }
+
+        .acoes-remocao {
+
+            display: flex;
+            gap: 10px;
+
+        }
+
+        .acoes-remocao button {
+
+            flex: 1;
+            min-height: 48px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+
+        }
+
+        #cancelar-remocao {
+
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            color: #171923;
+
+        }
+
+        #confirmar-remover {
+
+            background: #D7FF00;
+            border: none;
+            color: #171923;
+
+        }
+
+        #confirmar-remover:hover {
+
+            background: #BFE600;
+
+        }
+
+    `;
+
+
+    document.head.appendChild(estilo);
+
+    document.body.appendChild(janela);
+
+
+    const cancelarRemocao =
+        janela.querySelector("#cancelar-remocao");
+
+    const confirmarRemocao =
+        janela.querySelector("#confirmar-remover");
+
+
+    /* Abrir janela de confirmação */
+
+    botaoRemover.onclick = function () {
+
+        janela.querySelector("#texto-remocao").textContent =
+            "Tens a certeza de que pretendes remover " +
+            nome + " dos teus bilhetes?";
+
+        janela.showModal();
+
+    };
+
+
+    /* Cancelar remoção */
+
+    cancelarRemocao.onclick = function () {
+
+        janela.close();
+
+    };
+
+
+    /* Confirmar remoção */
+
+    confirmarRemocao.onclick = function () {
+
         localStorage.setItem(
+
             "bilhetesComprados",
+
             JSON.stringify(
-                lerBilhetesComprados().filter(function(bilhete) {
+
+                lerBilhetesComprados().filter(function (bilhete) {
 
                     return !bilheteDoFestival(bilhete);
 
                 })
+
             )
+
         );
+
+        janela.close();
 
         botaoRemover.hidden = true;
 
@@ -429,7 +618,7 @@ function iniciarSelecao() {
     };
 
 
-    /* 13. MOSTRAR TOTAL INICIAL */
+    /* 15. MOSTRAR TOTAL INICIAL */
 
     atualizarTotal();
 
