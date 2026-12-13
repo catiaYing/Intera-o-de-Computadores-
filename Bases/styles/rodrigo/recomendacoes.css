@@ -88,10 +88,10 @@
 
 /* Interesses em comum: cinzento claro */
 .etiqueta.comum {
-    background: #F3F4F6;
-    border-color: #E5E7EB;
+    background: #F4FFB3;
+    border-color: #BFE600;
     color: #171923;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 /* Botão "+X ver mais" / "Ver menos" */
@@ -184,22 +184,23 @@
     margin-left: 6px;
     padding: 1px 6px;
     border-radius: 10px;
-    background: #F3F4F6;
-    color: #171923;
+    background: #171923;
+    color: #D7FF00;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     text-align: center;
 }
 
 .filtro.ativo .filtro-contagem {
-    background: rgba(255, 255, 255, 0.2);
-    color: #FFFFFF;
+    background: #D7FF00;
+    color: #171923;
 }
 
 .contador {
     padding: 0 20px 10px;
     color: #171923;
     font-size: 14px;
+    font-weight: 700;
 }
 
 .lista-pessoas {
@@ -212,7 +213,7 @@
 .pessoa {
     padding: 15px;
     background: #FFFFFF;
-    border: 1px solid #E5E7EB;
+    border: 1px solid #D1D5DB;
     border-radius: 16px;
     transition: border-color 0.2s;
 }
@@ -236,9 +237,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #F3F4F6;
-    border: 2px solid #E5E7EB;
-    color: #171923;
+    background: #171923;
+    border: 2px solid #D7FF00;
+    color: #D7FF00;
     font-size: 18px;
     font-weight: 750;
 }
@@ -256,8 +257,9 @@
 
 .pessoa-info p {
     margin-top: 4px;
-    color: #171923;
+    color: #374151;
     font-size: 14px;
+    font-weight: 600;
     line-height: 1.4;
 }
 
@@ -287,9 +289,9 @@
 
 /* Pedido enviado: botão cinzento */
 .pessoa-acoes .botao-principal:disabled {
-    background: #F3F4F6;
-    color: #171923;
-    border: 1px solid #E5E7EB;
+    background: #171923;
+    color: #D7FF00;
+    border: none;
     cursor: default;
     opacity: 1;
 }
