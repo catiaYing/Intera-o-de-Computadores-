@@ -188,9 +188,7 @@ select:disabled {
 
 /* 鼠标悬停时改变按钮背景颜色 */
 
-.botao:hover {
-    background: #BFE600;
-}
+
 
 
 /* 次要操作按钮 */
@@ -200,9 +198,6 @@ select:disabled {
     border: 1px solid #E5E7EB;
 }
 
-.botao.secundario:hover {
-    background: #E5E7EB;
-}
 
 
 /* 键盘操作时显示焦点边框，提高可访问性 */

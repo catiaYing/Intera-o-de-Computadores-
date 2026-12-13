@@ -142,12 +142,6 @@ p {
 }
 
 /* efeito de passar o rato e clicar */
-.botao-login:hover,
-.botao-criarconta:hover {
-  background-color: #BFE600;
-  border-color: #171923;
-  opacity: 0.9;
-}
 
 .botao-login:active,
 .botao-criarconta:active {
@@ -182,10 +176,7 @@ p {
   font-weight: 600;
 }
 
-.ligacoes a:hover {
-  text-decoration: underline;
-  color: #BFE600;
-}
+
 
 /* --- menu --- */
 .cabecalho-principal {
@@ -224,10 +215,6 @@ p {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 
-.botao-menu:hover {
-  background-color: #D7FF00;
-  border-color: #D7FF00;
-}
 
 .botao-menu:active {
   transform: scale(0.98);

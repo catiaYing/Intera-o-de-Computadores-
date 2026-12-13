@@ -133,9 +133,6 @@ body {
 
 /* 鼠标悬停时改变按钮颜色 */
 
-.pagina-cartao .botao-principal:hover {
-    background: #BFE600;
-}
 
 /* 按下按钮时轻微缩小，提供操作反馈 */
 

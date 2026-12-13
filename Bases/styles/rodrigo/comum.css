@@ -84,10 +84,6 @@ textarea {
     transition: background 0.2s;
 }
 
-.botao-principal:hover {
-    background: #BFE600;
-}
-
 .botao-principal:disabled {
     background: #E5E7EB;
     color: #6B7280;
@@ -107,10 +103,6 @@ textarea {
     transition: background 0.2s, border-color 0.2s;
 }
 
-.botao-secundario:hover {
-    border-color: #BFE600;
-    background: #F9FFD6;
-}
 
 .mensagem {
     min-height: 20px;

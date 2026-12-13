@@ -50,9 +50,7 @@ body {
     transition: transform 0.2s;
 }
 
-.botao-voltar:hover {
-    transform: translateX(-3px);
-}
+
 
 .pagina-cabecalho h1 {
     font-size: 24px;
@@ -87,12 +85,7 @@ body {
     transition: all 0.2s ease;
 }
 
-.botao2_1:hover,
-.botao2_2:hover {
-    background: #D7FF00;
-    border-color: #BFE600;
-    transform: translateY(-1px);
-}
+
 
 /* Lista de amigos */
 
@@ -129,10 +122,6 @@ body {
     min-width: 0;
 }
 
-.cartao-amigo:hover {
-    border-color: #BFE600;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-}
 
 /* Perfil do amigo */
 
@@ -214,10 +203,7 @@ body {
     transition: background 0.2s, transform 0.1s;
 }
 
-.botao-mapa:hover {
-    background: #BFE600;
-    transform: scale(1.03);
-}
+
 
 /* Botão Chat */
 
@@ -236,10 +222,7 @@ body {
     transition: background 0.2s, transform 0.1s;
 }
 
-.botao-chat:hover {
-    background: #E5E7EB;
-    transform: scale(1.05);
-}
+
 
 /* Barra de navegação */
 
@@ -269,9 +252,7 @@ body {
     flex-shrink: 0;
 }
 
-.botao-opcoes-amigo:hover {
-    background: #E5E7EB;
-}
+
 
 .estado-seguir {
     margin-top: 2px;

@@ -137,11 +137,6 @@ body {
     top: 5px;
 }
 
-.camera-icon:hover {
-    background: #414650;
-    border-color: #D7FF00;
-}
-
 /* Álbum */
 
 .camera-icon span {
@@ -162,9 +157,6 @@ body {
     transition: 0.2s;
 }
 
-.capture-button:hover {
-    border-color: #D7FF00;
-}
 
 .capture-button:active {
     transform: scale(0.9);

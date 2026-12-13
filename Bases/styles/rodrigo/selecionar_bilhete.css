@@ -80,9 +80,6 @@
     transition: border-color 0.2s, background 0.2s;
 }
 
-.opcao:hover {
-    border-color: #BFE600;
-}
 
 .opcao-texto {
     flex: 1;
@@ -158,9 +155,6 @@
     transition: border-color 0.2s, background 0.2s;
 }
 
-.opcao-dia:hover {
-    border-color: #BFE600;
-}
 
 .opcao-dia.ativo {
     background: #D7FF00;
@@ -219,10 +213,6 @@
     transition: background 0.2s, border-color 0.2s;
 }
 
-.contador-quantidade button:hover:not(:disabled) {
-    border-color: #BFE600;
-    background: #F9FFD6;
-}
 
 .contador-quantidade button:disabled {
     color: #6B7280;
@@ -290,6 +280,3 @@
     display: none;
 }
 
-.botao-remover:hover {
-    background: #FEE2E2;
-}

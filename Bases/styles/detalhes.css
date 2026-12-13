@@ -265,9 +265,7 @@ body {
     transition: background-color 0.2s ease;
 }
 
-.botao-comprar:hover {
-    background-color: #BFE600;
-}
+
 
 .botao-comprar:active {
     background-color: #BFE600;

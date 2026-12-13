@@ -51,14 +51,6 @@
     transition: all 0.2s;
 }
 
-/* Hover */
-.nav-item:hover {
-    color: #171923;
-}
-
-.nav-item:hover img {
-    opacity: 1;
-}
 
 /* Active */
 .nav-item:active {

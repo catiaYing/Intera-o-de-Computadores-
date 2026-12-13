@@ -198,11 +198,6 @@ body {
     transition: all 0.2s;
 }
 
-.pag-metodo:hover {
-    border-color: #BFE600;
-    background-color: #F9FAFB;
-}
-
 .pag-simbolo {
     display: flex;
     align-items: center;
@@ -275,9 +270,7 @@ body {
     transition: background 0.2s;
 }
 
-#pag-continuar:hover:not(:disabled) {
-    background-color: #BFE600;
-}
+
 
 #pag-continuar:disabled {
     background-color: #F3F4F6;

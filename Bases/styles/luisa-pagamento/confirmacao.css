@@ -159,10 +159,7 @@ body {
 
 /* 主要按钮的悬停状态 */
 
-.btn-principal:hover {
-    background-color: #BFE600;
-    border-color: #BFE600;
-}
+
 
 /* 查看我的音乐节及已购买的门票 */
 /* 次要操作使用白色背景 */
@@ -186,10 +183,7 @@ body {
 
 /* 次要按钮的悬停状态 */
 
-.btn-secundario:hover {
-    background-color: #F9FAFB;
-    border-color: #BFE600;
-}
+
 
 /* 返回首页的文字链接 */
 
@@ -207,9 +201,7 @@ body {
 
 /* 鼠标悬停时加深链接文字颜色 */
 
-.link-inicio:hover {
-    color: #171923;
-}
+
 
 /* 可访问性 */
 /* 使用键盘操作时显示焦点边框 */
