@@ -9,9 +9,11 @@
 
     <title>BANDy - Navegação AR</title>
 
+    <!-- 地图公共CSS样式 -->
     <link rel="stylesheet"
           href="../../styles/luisa-mapa/mapa.css">
 
+    <!-- AR导航专用CSS样式 -->
     <link rel="stylesheet"
           href="../../styles/luisa-mapa/mapaAR.css?v=7">
 </head>
@@ -20,9 +22,10 @@
 
 <main class="pagina pagina-ar">
 
-    <!-- CABEÇALHO -->
+    <!-- 页面顶部 -->
     <header class="topo">
 
+        <!-- 返回2D地图，保留当前音乐节和目的地 -->
         <a href="mapa2d.html"
            data-link="mapa2d.html"
            aria-label="Voltar ao mapa 2D">
@@ -40,7 +43,8 @@
     </header>
 
 
-    <!-- INFORMAÇÕES DO PERCURSO -->
+    <!-- 当前导航路线的信息 -->
+    <!-- 音乐节和目的地名称由JavaScript动态更新 -->
     <section class="dados-percurso">
 
         <div>
@@ -60,24 +64,26 @@
     </section>
 
 
-    <!-- CENÁRIO AR SIMULADO -->
+    <!-- AR模拟场景，不使用真实摄像头 -->
     <section class="vista-ar alive"
              id="vista-ar"
              aria-label="Navegação AR simulada">
 
-        <!-- Elementos ilustrativos do cenário -->
+        <!-- 场景中的装饰元素：太阳、云朵和山丘 -->
+        <!-- aria-hidden表示这些装饰元素不需要被屏幕阅读器读取 -->
         <div class="sol-ar" aria-hidden="true"></div>
         <div class="nuvem-ar" aria-hidden="true"></div>
         <div class="colinas-ar" aria-hidden="true"></div>
 
-        <!-- Caminho em perspetiva -->
+        <!-- 使用CSS绘制具有透视效果的道路 -->
         <div class="estrada-ar" aria-hidden="true"></div>
 
+        <!-- 道路中央的虚线 -->
         <div class="linha-estrada-ar"
              aria-hidden="true"></div>
 
 
-        <!-- Árvores -->
+        <!-- 道路两侧的树木 -->
         <div class="arvore-ar arvore-esquerda"
              aria-hidden="true"></div>
 
@@ -85,12 +91,14 @@
              aria-hidden="true"></div>
 
 
-        <!-- Palco -->
+        <!-- 舞台场景 -->
         <div class="palco-cenario"
              aria-hidden="true">
 
+            <!-- 舞台顶部 -->
             <div class="teto-palco"></div>
 
+            <!-- 舞台主体和名称 -->
             <div class="estrutura-palco">
                 <span>PALCO</span>
             </div>
@@ -98,12 +106,14 @@
         </div>
 
 
-        <!-- Bar -->
+        <!-- 酒吧场景 -->
         <div class="bar-cenario"
              aria-hidden="true">
 
+            <!-- 酒吧屋顶 -->
             <div class="teto-bar"></div>
 
+            <!-- 酒吧主体 -->
             <div class="corpo-bar">
                 Bar
             </div>
@@ -111,20 +121,22 @@
         </div>
 
 
-        <!-- WC -->
+        <!-- 卫生间指示牌 -->
         <div class="wc-cenario"
              aria-hidden="true">
             WC
         </div>
 
 
-        <!-- Informação superior -->
+        <!-- AR场景顶部的信息 -->
         <div class="topo-ar">
 
+            <!-- 说明当前使用的是模拟AR -->
             <span class="selo-ar">
                 AR SIMULADO
             </span>
 
+            <!-- 当前导航状态，由JavaScript更新 -->
             <span class="estado-ar"
                   id="estado-ar">
                 Preparado
@@ -133,7 +145,8 @@
         </div>
 
 
-        <!-- Seta de navegação -->
+        <!-- 导航方向箭头 -->
+        <!-- JavaScript根据当前路线步骤改变箭头方向 -->
         <div class="seta-ar"
              id="seta-ar"
              aria-hidden="true">
@@ -141,18 +154,22 @@
         </div>
 
 
-        <!-- Instrução atual -->
+        <!-- 当前导航指示面板 -->
+        <!-- aria-live允许屏幕阅读器提示动态更新的内容 -->
         <div class="painel-instrucao"
              aria-live="polite">
 
+            <!-- 当前导航步骤 -->
             <span id="passo-ar">
                 Pronto para começar
             </span>
 
+            <!-- 当前移动方向 -->
             <h2 id="direcao-ar">
                 Percurso preparado
             </h2>
 
+            <!-- 当前步骤的详细说明 -->
             <p id="detalhe-ar">
                 Inicia a navegação para seguir
                 até ao ponto de encontro.
@@ -163,9 +180,10 @@
     </section>
 
 
-    <!-- PROGRESSO -->
+    <!-- 导航进度区域 -->
     <section class="progresso-ar">
 
+        <!-- 显示进度说明和百分比 -->
         <div class="progresso-texto">
 
             <span>Progresso do percurso</span>
@@ -176,8 +194,10 @@
 
         </div>
 
+        <!-- 进度条背景 -->
         <div class="barra-progresso">
 
+            <!-- JavaScript通过修改宽度更新进度条 -->
             <div id="preenchimento-ar"></div>
 
         </div>
@@ -185,9 +205,10 @@
     </section>
 
 
-    <!-- BOTÕES DE NAVEGAÇÃO -->
+    <!-- 导航操作按钮 -->
     <section class="acoes-ar">
 
+        <!-- 开始AR导航 -->
         <button type="button"
                 class="botao"
                 id="iniciar-ar">
@@ -195,16 +216,20 @@
         </button>
 
 
+        <!-- 上一步和下一步按钮 -->
+        <!-- 默认隐藏，开始导航后根据状态显示 -->
         <div class="botoes-passos"
              id="botoes-passos"
              hidden>
 
+            <!-- 返回上一个导航步骤 -->
             <button type="button"
                     class="botao secundario"
                     id="passo-anterior">
                 ← Anterior
             </button>
 
+            <!-- 进入下一个导航步骤 -->
             <button type="button"
                     class="botao"
                     id="proximo-passo">
@@ -214,6 +239,8 @@
         </div>
 
 
+        <!-- 确认到达目的地 -->
+        <!-- 在最后一个导航步骤时显示 -->
         <button type="button"
                 class="botao"
                 id="cheguei"
@@ -222,6 +249,7 @@
         </button>
 
 
+        <!-- 重新开始导航 -->
         <button type="button"
                 class="botao secundario"
                 id="reiniciar-ar"
@@ -230,6 +258,8 @@
         </button>
 
 
+        <!-- 返回2D地图 -->
+        <!-- data-link用于动态传递当前地图参数 -->
         <a href="mapa2d.html"
            data-link="mapa2d.html"
            class="botao secundario">
@@ -239,6 +269,7 @@
     </section>
 
 
+    <!-- 说明当前导航是基于2D地图的模拟功能 -->
     <p class="nota-ar">
         Percurso ilustrativo baseado no Mapa 2D.
         Não utiliza câmara nem GPS real.
@@ -247,10 +278,10 @@
 </main>
 
 
-<!-- Dados partilhados -->
+<!-- 共享地图数据、坐标和路线计算函数 -->
 <script src="../../scripts/luisa-mapa/mapa.js"></script>
 
-<!-- Navegação AR -->
+<!-- AR导航逻辑、方向判断和页面更新 -->
 <script src="../../scripts/luisa-mapa/mapaAR.js?v=7"></script>
 
 </body>
