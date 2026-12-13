@@ -134,6 +134,8 @@
 
             <div class="contador-quantidade">
 
+                <!-- ALTERAÇÃO: esconder inicialmente o botão de diminuir -->
+
                 <button type="button"
                         id="diminuir"
                         aria-label="Diminuir quantidade"
@@ -229,35 +231,6 @@
 <!-- ===== 8. JAVASCRIPT ===== -->
 
 <script src="../../scripts/rodrigo/selecionar_bilhete.js"></script>
-
-<script>
-
-    // Esconder o botão de diminuir quando a quantidade é 1
-    function atualizarBotaoDiminuir() {
-
-        const numero = Number(
-            document.getElementById("quantidade").textContent
-        );
-
-        document.getElementById("diminuir").style.visibility =
-            numero <= 1 ? "hidden" : "visible";
-
-    }
-
-    // Atualizar após aumentar a quantidade
-    document.getElementById("aumentar").addEventListener(
-        "click", atualizarBotaoDiminuir
-    );
-
-    // Atualizar após diminuir a quantidade
-    document.getElementById("diminuir").addEventListener(
-        "click", atualizarBotaoDiminuir
-    );
-
-    // Atualizar ao abrir a página
-    atualizarBotaoDiminuir();
-
-</script>
 
 </body>
 </html>
