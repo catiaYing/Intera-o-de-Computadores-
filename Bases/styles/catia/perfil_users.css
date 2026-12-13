@@ -108,9 +108,7 @@ body {
     cursor: pointer;
 }
 
-.menu-options button:hover {
-    background: #F3F4F6;
-}
+
 
 .menu-options .report-option {
     color: #DC2626;
@@ -264,9 +262,7 @@ body {
     font-weight: 750;
 }
 
-.chat-button:hover {
-    background: #BFE600;
-}
+
 
 /* 弹出窗口 */
 

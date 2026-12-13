@@ -71,9 +71,6 @@ input {
     border-radius: 50%;
 }
 
-.back-button:hover {
-    background: var(--light);
-}
 
 .user-info {
     display: flex;
@@ -246,13 +243,7 @@ input {
     color: var(--black);
 }
 
-.attach-button:hover {
-    background: var(--border);
-}
 
-.send-button:hover {
-    background: var(--green-dark);
-}
 
 /* Menu de anexos */
 
@@ -290,9 +281,6 @@ input {
     cursor: pointer;
 }
 
-.attachment-menu button:hover {
-    background: var(--light);
-}
 
 /* Fotografias */
 
@@ -467,9 +455,7 @@ input {
     color: var(--black);
 }
 
-#confirmPoint:hover {
-    background: var(--green-dark);
-}
+
 
 /* Convite enviado */
 
@@ -643,9 +629,6 @@ input {
     cursor: pointer;
 }
 
-.point-invitation .botao-ver-percurso:hover {
-    background-color: #BFE600;
-}
 
 
 /* ESCOLHER FESTIVAL  */
@@ -786,9 +769,7 @@ input {
     color: var(--black);
 }
 
-#confirmFestival:hover {
-    background: var(--green-dark);
-}
+
 /* Estado de leitura das mensagens enviadas */
 .message span.read-status.read {
     color: #2563EB;

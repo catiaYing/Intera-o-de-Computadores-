@@ -54,9 +54,6 @@
     transition: border-color 0.2s;
 }
 
-.cartao-saude:hover {
-    border-color: #BFE600;
-}
 
 .cartao-icone {
     width: 40px;

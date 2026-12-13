@@ -52,10 +52,7 @@
 
 /* 只有未被选中的支付方式才使用以下悬停样式 */
 
-.metodo:hover:not(.ativo):not(.selecionado) {
-    border-color: #BFE600;
-    background-color: #F9FAFB;
-}
+
 
 /* 支付方式的图标 */
 /* 固定图标尺寸，防止被其他内容压缩 */
@@ -184,9 +181,6 @@
 
 /* 只有按钮可以点击时才显示悬停效果 */
 
-#continuar:hover:not(:disabled) {
-    background-color: #BFE600;
-}
 
 /* 未选择支付方式时禁用继续按钮 */
 /* 使用灰色显示不可用状态 */

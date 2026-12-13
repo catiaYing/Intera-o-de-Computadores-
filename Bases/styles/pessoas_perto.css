@@ -47,9 +47,6 @@ body {
     transition: transform 0.2s;
 }
 
-.botao-voltar:hover {
-    transform: translateX(-3px);
-}
 
 .pagina-cabecalho h1 {
     font-size: 24px;
@@ -84,10 +81,6 @@ body {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.cartao-pessoa:hover {
-    border-color: #BFE600;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-}
 
 .link-perfil-pessoa {
     display: flex;
@@ -143,11 +136,6 @@ body {
     justify-content: center;
     align-items: center;
     transition: background 0.2s, transform 0.1s;
-}
-
-.botao-adicionar:hover {
-    background: #BFE600;
-    transform: scale(1.05);
 }
 
 .botao-adicionar.enviado {

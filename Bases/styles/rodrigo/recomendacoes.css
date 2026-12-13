@@ -31,9 +31,7 @@
     transition: background 0.2s;
 }
 
-.botao-adicionar-gosto:hover {
-    background: #BFE600;
-}
+
 
 /* Etiquetas */
 .etiquetas {
@@ -62,11 +60,6 @@
     transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.etiqueta-clicavel:hover {
-    border-color: #BFE600;
-    background: #F9FFD6;
-    color: #171923;
-}
 
 .etiqueta-clicavel.selecionada {
     background: #D7FF00;
@@ -108,10 +101,7 @@
     transition: background 0.2s, border-color 0.2s;
 }
 
-.botao-ver-mais:hover {
-    background: #F3F4F6;
-    border-color: #171923;
-}
+
 
 .pesquisa-recomendacoes {
     padding: 14px 20px 0;
@@ -166,9 +156,6 @@
     transition: all 0.2s;
 }
 
-.filtro:hover {
-    border-color: #171923;
-}
 
 /* Filtro selecionado: fundo escuro */
 .filtro.ativo {
@@ -218,9 +205,7 @@
     transition: border-color 0.2s;
 }
 
-.pessoa:hover {
-    border-color: #BFE600;
-}
+
 
 .pessoa-topo {
     display: flex;
@@ -281,10 +266,6 @@
     color: #171923;
     border: none;
     cursor: pointer;
-}
-
-.pessoa-acoes .botao-principal:hover {
-    background: #BFE600;
 }
 
 /* Pedido enviado: botão cinzento */
@@ -397,6 +378,3 @@
     color: #171923;
 }
 
-#guardar-gosto:hover {
-    background: #BFE600;
-}

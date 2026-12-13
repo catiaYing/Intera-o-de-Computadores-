@@ -67,9 +67,7 @@
     transition: all 0.2s;
 }
 
-.btn-principal-filtro:hover {
-    border-color: #BFE600;
-}
+
 
 .btn-principal-filtro.ativo {
     background: #D7FF00;
@@ -146,10 +144,7 @@
     transition: border-color 0.2s, background 0.2s;
 }
 
-.festival:hover {
-    border-color: #BFE600;
-    background: #F9FFD6;
-}
+
 
 .festival-imagem {
     width: 68px;
@@ -206,9 +201,7 @@
     transition: transform 0.2s;
 }
 
-.festival:hover .festival-seta {
-    transform: translateX(3px);
-}
+
 
 .sem-resultados {
     padding: 32px 20px;
@@ -308,9 +301,6 @@
     transition: all 0.2s;
 }
 
-.opcao-chip:hover {
-    border-color: #BFE600;
-}
 
 .opcao-chip.ativo {
     background: #D7FF00;
@@ -369,6 +359,3 @@
     color: #171923;
 }
 
-#aplicar-filtros:hover {
-    background: #BFE600;
-}

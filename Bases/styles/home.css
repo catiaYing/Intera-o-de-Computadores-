@@ -134,11 +134,7 @@ body {
     transition: background 0.2s, color 0.2s, transform 0.1s;
 }
 
-.seta-cartaz:hover {
-    background: #D7FF00;
-    border-color: #D7FF00;
-    color: #171923;
-}
+
 
 .seta-cartaz:active {
     transform: translateY(-50%) scale(0.95);
@@ -211,26 +207,17 @@ body {
     color: #171923;
 }
 
-.botao-festivais:hover {
-    background: #BFE600;
-}
+
 
 .botao-encontrar {
     background: #c3e66a;
     border-color: #c3e66a;
 }
 
-.botao-encontrar:hover {
-    background: #BFE600;
-    border-color: #BFE600;
-}
+
 
 .botao-mapa {
     background: #b2bd3e;
     border-color: #b2bd3e;
 }
 
-.botao-mapa:hover {
-    background: #BFE600;
-    border-color: #BFE600;
-}

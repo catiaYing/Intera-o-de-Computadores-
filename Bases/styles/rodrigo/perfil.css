@@ -88,10 +88,7 @@
     transition: border-color 0.2s, background 0.2s;
 }
 
-.menu-item:hover {
-    border-color: #BFE600;
-    background: #F9FFD6;
-}
+
 
 .menu-item span:last-child {
     color: #6B7280;
@@ -191,19 +188,12 @@
     color: #171923;
 }
 
-#cancelar-edicao:hover {
-    background: #F9FAFB;
-    border-color: #BFE600;
-}
 
 #guardar-edicao {
     background: #D7FF00;
     color: #171923;
 }
 
-#guardar-edicao:hover {
-    background: #BFE600;
-}
 
 /* Terminar Sessão */
 .menu-item[href*="login.html"] {
@@ -211,10 +201,7 @@
     font-weight: 700;
 }
 
-.menu-item[href*="login.html"]:hover {
-    border-color: #FCA5A5;
-    background: #FEF2F2;
-}
+
 
 .modal-content p {
     color: #6B7280;
@@ -229,16 +216,10 @@
     color: #171923;
 }
 
-#cancelar-saida:hover {
-    background: #F9FAFB;
-    border-color: #BFE600;
-}
+
 
 #confirmar-saida {
     background: #DC2626;
     color: #FFFFFF;
 }
 
-#confirmar-saida:hover {
-    background: #B91C1C;
-}

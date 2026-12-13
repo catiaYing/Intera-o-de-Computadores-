@@ -262,9 +262,6 @@ body {
     color: #171923;
 }
 
-.botao-principal:hover {
-    background-color: #BFE600;
-}
 
 .botao-principal:disabled {
     background-color: #F3F4F6;

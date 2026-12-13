@@ -153,7 +153,3 @@ body {
     cursor: pointer;
     transition: background-color 0.2s;
 }
-
-.album-page footer button:hover {
-    background: #BFE600;
-}

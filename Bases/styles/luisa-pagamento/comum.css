@@ -226,9 +226,6 @@ button, input {
 
 /* 主要按钮的悬停状态 */
 
-.botao-principal:hover {
-    background-color: #BFE600;
-}
 
 /* 次要操作按钮 */
 /* 使用白色背景，区分主要与次要操作 */
@@ -251,11 +248,6 @@ button, input {
 }
 
 /* 次要按钮的悬停状态 */
-
-.botao-secundario:hover {
-    background-color: #F9FAFB;
-    border-color: #BFE600;
-}
 
 
 /* 模拟支付的说明文字 */

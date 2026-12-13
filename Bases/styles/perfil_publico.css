@@ -38,10 +38,7 @@
     transition: background 0.2s, transform 0.1s;
 }
 
-.botao-mapa:hover {
-    background: #BFE600;
-    transform: scale(1.03);
-}
+
 
 /* botao de adicionar como amigo */
 .botao-adicionar {
@@ -60,10 +57,7 @@
     transition: background 0.2s, transform 0.1s;
 }
 
-.botao-adicionar:hover {
-    background: #BFE600;
-    transform: scale(1.03);
-}
+
 
 /* pedido enviado */
 .botao-adicionar.enviado {
@@ -88,10 +82,6 @@
     transition: background 0.2s, transform 0.1s;
 }
 
-.botao-chat:hover {
-    background: #E5E7EB;
-    transform: scale(1.03);
-}
 
 /*  informaçoes dos users */
 .info-pessoas {
