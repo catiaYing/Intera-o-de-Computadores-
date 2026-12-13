@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -111,11 +110,16 @@
 
     </section>
 
-    <!-- escolher o dia do passe diario-->
-     <section class="secao-dia" id="secao-dia" hidden> 
-        <p class="secao-escolher"> ESCOLHER DIA</p>
+
+    <!-- escolher o dia do passe diario -->
+
+    <section class="secao-dia" id="secao-dia" hidden>
+
+        <p class="secao-escolher">ESCOLHER DIA</p>
+
         <div class="opcoes-dia" id="opcoes-dia"></div>
-     </section>
+
+    </section>
 
 
     <!-- ===== 4. QUANTIDADE ===== -->
@@ -132,7 +136,8 @@
 
                 <button type="button"
                         id="diminuir"
-                        aria-label="Diminuir quantidade">
+                        aria-label="Diminuir quantidade"
+                        style="visibility: hidden;">
                     &minus;
                 </button>
 
@@ -224,6 +229,35 @@
 <!-- ===== 8. JAVASCRIPT ===== -->
 
 <script src="../../scripts/rodrigo/selecionar_bilhete.js"></script>
+
+<script>
+
+    // Esconder o botão de diminuir quando a quantidade é 1
+    function atualizarBotaoDiminuir() {
+
+        const numero = Number(
+            document.getElementById("quantidade").textContent
+        );
+
+        document.getElementById("diminuir").style.visibility =
+            numero <= 1 ? "hidden" : "visible";
+
+    }
+
+    // Atualizar após aumentar a quantidade
+    document.getElementById("aumentar").addEventListener(
+        "click", atualizarBotaoDiminuir
+    );
+
+    // Atualizar após diminuir a quantidade
+    document.getElementById("diminuir").addEventListener(
+        "click", atualizarBotaoDiminuir
+    );
+
+    // Atualizar ao abrir a página
+    atualizarBotaoDiminuir();
+
+</script>
 
 </body>
 </html>
