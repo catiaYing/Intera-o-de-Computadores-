@@ -1,14 +1,15 @@
-/* Selecionar Bilhete com ligação com a página de Pagamento*/
+
+/* Selecionar Bilhete com ligação com a página de Pagamento */
 
 
-/* 1. IDENTIFICAR FESTIVAL  */
+/* 1. IDENTIFICAR FESTIVAL */
 
 const params = new URLSearchParams(window.location.search);
 
 const nome = params.get("festival") || "NOS Alive";
 
 
-/*  2. DADOS DOS FESTIVAIS  */
+/* 2. DADOS DOS FESTIVAIS */
 
 const dados = {
 
@@ -43,7 +44,7 @@ const dados = {
 };
 
 
-/*3. VERIFICAR FESTIVAL  */
+/* 3. VERIFICAR FESTIVAL */
 
 const festival = dados[nome];
 
@@ -58,7 +59,7 @@ if (!festival) {
 }
 
 
-/*  4. INICIAR SELEÇÃO  */
+/* 4. INICIAR SELEÇÃO */
 
 function iniciarSelecao() {
 
@@ -92,7 +93,7 @@ function iniciarSelecao() {
     const mensagem = document.getElementById("mensagem");
 
 
-    /*  6. DADOS DA SELEÇÃO  */
+    /* 6. DADOS DA SELEÇÃO */
 
     let quantidade = 1;
 
@@ -103,7 +104,7 @@ function iniciarSelecao() {
     let diaSelecionado = null;
 
 
-    /*  7. PREÇO  */
+    /* 7. PREÇO */
 
     function formatar(valor) {
 
@@ -112,7 +113,7 @@ function iniciarSelecao() {
     }
 
 
-    /*  8.  TOTAL  */
+    /* 8. TOTAL */
 
     function atualizarTotal() {
 
@@ -120,10 +121,17 @@ function iniciarSelecao() {
 
         totalTexto.textContent = formatar(preco * quantidade);
 
+
+        /* ALTERAÇÃO: esconder o botão de diminuir
+           quando a quantidade é igual a 1 */
+
+        document.getElementById("diminuir").style.visibility =
+            quantidade <= 1 ? "hidden" : "visible";
+
     }
 
 
-    /* DIAS DO FESTIVAL  */
+    /* DIAS DO FESTIVAL */
 
     function mostrarDias() {
 
@@ -142,8 +150,10 @@ function iniciarSelecao() {
             botaoDia.addEventListener("click", function () {
 
                 opcoesDia.querySelectorAll(".opcao-dia").forEach(function (item) {
+
                     item.classList.remove("ativo");
                     item.setAttribute("aria-pressed", "false");
+
                 });
 
                 botaoDia.classList.add("ativo");
@@ -152,19 +162,28 @@ function iniciarSelecao() {
                 diaSelecionado = dia;
                 continuar.disabled = false;
                 mensagem.textContent = "";
+
             });
 
             opcoesDia.appendChild(botaoDia);
+
         });
 
         secaoDia.hidden = false;
 
+
         /* Se o festival só tiver 1 dia (ex: Meo Kalorama), seleciona logo */
+
         if (festival.dias.length === 1) {
+
             opcoesDia.querySelector(".opcao-dia").click();
+
         } else {
+
             continuar.disabled = true;
+
         }
+
     }
 
 
@@ -209,11 +228,15 @@ function iniciarSelecao() {
             /* Mostrar escolha de dia se for Passe 1 dia */
 
             if (tipo === "Passe 1 dia") {
+
                 mostrarDias();
+
             } else {
+
                 secaoDia.hidden = true;
                 diaSelecionado = null;
                 continuar.disabled = false;
+
             }
 
             atualizarTotal();
@@ -223,7 +246,7 @@ function iniciarSelecao() {
     });
 
 
-    /*  10. AUMENTAR QUANTIDADE  */
+    /* 10. AUMENTAR QUANTIDADE */
 
     document.getElementById("aumentar").onclick = function() {
 
@@ -238,7 +261,7 @@ function iniciarSelecao() {
     };
 
 
-    /*  11. DIMINUIR QUANTIDADE  */
+    /* 11. DIMINUIR QUANTIDADE */
 
     document.getElementById("diminuir").onclick = function() {
 
@@ -253,7 +276,7 @@ function iniciarSelecao() {
     };
 
 
-    /*  12. CONTINUAR PARA PAGAMENTO  */
+    /* 12. CONTINUAR PARA PAGAMENTO */
 
     continuar.onclick = function() {
 
@@ -267,6 +290,7 @@ function iniciarSelecao() {
             return;
 
         }
+
 
         /* Verificar se escolheu o dia no Passe 1 dia */
 
@@ -297,7 +321,9 @@ function iniciarSelecao() {
         };
 
         if (diaSelecionado) {
+
             compra.dia = diaSelecionado;
+
         }
 
 
@@ -332,45 +358,65 @@ function iniciarSelecao() {
 
     const botaoRemover = document.getElementById("remover");
 
+
     function normalizarNome(texto) {
+
         let n = String(texto || "")
             .normalize("NFD")
-            .replace(/[̀-ͯ]/g, "")
+            .replace(/[\u0300-\u036f]/g, "")
             .trim()
             .toLowerCase();
 
         return n === "meo alive" ? "nos alive" : n;
+
     }
 
+
     function lerBilhetesComprados() {
+
         try {
+
             const lista = JSON.parse(
                 localStorage.getItem("bilhetesComprados")
             );
+
             return Array.isArray(lista) ? lista : [];
+
         } catch (erro) {
+
             return [];
+
         }
+
     }
 
+
     function bilheteDoFestival(bilhete) {
+
         return normalizarNome(bilhete.festival) === normalizarNome(nome);
+
     }
+
 
     botaoRemover.hidden =
         !lerBilhetesComprados().some(bilheteDoFestival);
 
+
     botaoRemover.onclick = function() {
 
         if (!confirm("Remover " + nome + " dos teus bilhetes?")) {
+
             return;
+
         }
 
         localStorage.setItem(
             "bilhetesComprados",
             JSON.stringify(
                 lerBilhetesComprados().filter(function(bilhete) {
+
                     return !bilheteDoFestival(bilhete);
+
                 })
             )
         );
@@ -379,10 +425,11 @@ function iniciarSelecao() {
 
         mensagem.textContent =
             "Festival removido dos teus bilhetes.";
+
     };
 
 
-    /*  13. MOSTRAR TOTAL INICIAL  */
+    /* 13. MOSTRAR TOTAL INICIAL */
 
     atualizarTotal();
 
