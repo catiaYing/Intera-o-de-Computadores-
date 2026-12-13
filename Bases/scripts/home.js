@@ -34,31 +34,31 @@ function principal() {
 
     // Setas < e >
     if (btnAnterior) {
-        btnAnterior.addEventListener("click", function() {
+        btnAnterior.addEventListener("click", function () {
             mudarCartaz(indiceAtual - 1);
         });
     }
 
     if (btnSeguinte) {
-        btnSeguinte.addEventListener("click", function() {
+        btnSeguinte.addEventListener("click", function () {
             mudarCartaz(indiceAtual + 1);
         });
     }
 
     // Clicar nos pontos para mudar de cartaz
     for (let i = 0; i < pontos.length; i++) {
-        pontos[i].addEventListener("click", function() {
+        pontos[i].addEventListener("click", function () {
             mudarCartaz(i);
         });
     }
 
     // Guardar a posição inicial do toque
-    imagem.addEventListener("touchstart", function(event) {
+    imagem.addEventListener("touchstart", function (event) {
         inicioX = event.touches[0].clientX;
     });
 
     // Mudar de cartaz ao deslizar
-    imagem.addEventListener("touchend", function(event) {
+    imagem.addEventListener("touchend", function (event) {
         fimX = event.changedTouches[0].clientX;
 
         if (inicioX - fimX > 50) {
