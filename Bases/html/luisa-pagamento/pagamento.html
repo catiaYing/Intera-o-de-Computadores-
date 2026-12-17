@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -19,7 +18,7 @@
 
 <main class="pagina">
 
-    <!-- 1. Cabeçalho -->
+    <!-- 1. Cabeçalho 返回按钮和页面标题 -->
     <header class="cabecalho">
 
         <a href="../rodrigo/selecionar_bilhete.html"
@@ -46,7 +45,7 @@
 
     </section>
 
-    <!-- 3. Resumo -->
+    <!-- 3. Resumo 购买信息，由JS更新 -->
     <section class="resumo">
 
         <p class="resumo-titulo">
@@ -83,7 +82,7 @@
 
         <h2>Como queres pagar?</h2>
 
-        <!-- MB WAY -->
+        <!-- MB WAY：data标识方式，aria表示选中状态 -->
         <button type="button"
                 class="metodo"
                 data-metodo="mbway"
@@ -133,7 +132,7 @@
 
     </section>
 
-    <!-- 5. Continuar -->
+    <!-- 5. Continuar 默认不可点击 -->
     <button type="button"
             id="continuar"
             disabled>
@@ -145,9 +144,13 @@
 </main>
 
 <script>
+
+// 获取当前URL中的参数
 const params = new URLSearchParams(window.location.search);
 
 function lerCompra() {
+
+    // 优先读取sessionStorage中保存的购买信息
     const guardada = sessionStorage.getItem("bandyCompra");
 
     if (guardada) {
@@ -158,11 +161,13 @@ function lerCompra() {
         }
     }
 
+    // 没有成功读取记录时，从URL获取信息
     const festival = params.get("festival");
     const tipo = params.get("tipo");
     const preco = Number(params.get("preco"));
     const quantidade = Number(params.get("quantidade"));
 
+    // 检查数据：价格大于0，数量为1到10的整数
     if (
         festival &&
         tipo &&
@@ -184,14 +189,17 @@ function lerCompra() {
     return null;
 }
 
+// 获取购买信息和页面元素
 const compra = lerCompra();
 const mensagem = document.getElementById("mensagem");
 const continuar = document.getElementById("continuar");
 
+// 金额格式，例如45,00 €
 function formatar(valor) {
     return valor.toFixed(2).replace(".", ",") + " €";
 }
 
+// 再次验证购买信息，包括sessionStorage中的数据
 if (!compra ||
     !compra.festival ||
     !compra.tipo ||
@@ -206,21 +214,25 @@ if (!compra ||
 
     continuar.disabled = true;
 
+    // 数据无效时禁用所有支付方式
     document.querySelectorAll(".metodo").forEach(function(botao) {
         botao.disabled = true;
     });
 
 } else {
 
+    // 转换为数字并重新计算总价
     compra.preco = Number(compra.preco);
     compra.quantidade = Number(compra.quantidade);
     compra.total = compra.preco * compra.quantidade;
 
+    // 对象转换成JSON字符串后保存
     sessionStorage.setItem(
         "bandyCompra",
         JSON.stringify(compra)
     );
 
+    // 更新购买摘要
     document.getElementById("festival-compra").textContent =
         compra.festival;
 
@@ -232,6 +244,7 @@ if (!compra ||
     document.getElementById("total-compra").textContent =
         formatar(compra.total);
 
+    // 返回购票页面时保留音乐节信息
     document.getElementById("voltar-bilhete").href =
         "../rodrigo/selecionar_bilhete.html?festival=" +
         encodeURIComponent(compra.festival);
@@ -239,9 +252,11 @@ if (!compra ||
     const metodos = document.querySelectorAll(".metodo");
     let metodoEscolhido = null;
 
+    // 给每个支付按钮添加点击事件
     metodos.forEach(function(botao) {
         botao.addEventListener("click", function() {
 
+            // 再次点击同一个按钮，取消选择
             if (metodoEscolhido === botao.dataset.metodo) {
                 metodoEscolhido = null;
 
@@ -252,11 +267,13 @@ if (!compra ||
                 return;
             }
 
+            // 清除其他按钮的选中状态
             metodos.forEach(function(item) {
                 item.classList.remove("ativo");
                 item.setAttribute("aria-pressed", "false");
             });
 
+            // 获取data-metodo并记录当前选择
             metodoEscolhido = botao.dataset.metodo;
 
             botao.classList.add("ativo");
@@ -267,7 +284,10 @@ if (!compra ||
         });
     });
 
+    // 点击继续
     continuar.addEventListener("click", function() {
+
+        // 防止未选择支付方式就进入下一页
         if (!metodoEscolhido) {
             mensagem.textContent =
                 "Seleciona um método de pagamento.";
@@ -281,17 +301,20 @@ if (!compra ||
             JSON.stringify(compra)
         );
 
+        // 支付方式和对应页面
         const paginas = {
             mbway: "mbway.html",
             cartao: "cartao.html",
             paypal: "paypal.html"
         };
 
+        // 根据当前选择生成目标URL
         const destino = new URL(
             paginas[metodoEscolhido],
             window.location.href
         );
 
+        // 将购买信息传递到下一页
         destino.searchParams.set("festival", compra.festival);
         destino.searchParams.set("tipo", compra.tipo);
         destino.searchParams.set("preco", compra.preco);
