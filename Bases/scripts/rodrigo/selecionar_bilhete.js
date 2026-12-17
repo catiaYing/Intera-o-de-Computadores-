@@ -123,11 +123,10 @@ function iniciarSelecao() {
 
         /* Ocultar o botão de diminuir quando a quantidade é 1 */
 
-        diminuir.style.display =
-            quantidade === 1 ? "none" : "";
+        diminuir.style.visibility = quantidade === 1 ? "hidden" : "visible";
 
         diminuir.disabled = quantidade === 1;
-
+        
     }
 
 
