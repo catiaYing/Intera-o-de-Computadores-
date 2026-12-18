@@ -1,4 +1,5 @@
 
+
 document.addEventListener("DOMContentLoaded", () => {
     const searchForm = document.querySelector(".search-form");
     const searchInput = document.querySelector('.search-form input[type="search"]');
@@ -7,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!searchInput || !conversationList) return;
 
+    // localStorage 中保存联系人、已删除好友和已发送申请的键名
     const STORAGE_CONTACTS = "bandy_novos_contactos";
     const STORAGE_REMOVED = "bandy_amigos_removidos";
     const STORAGE_SENT = "pedidosEnviados";
@@ -15,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
         conversationList.querySelectorAll(".conversation-row[data-user-id]")
     );
 
+    // 安全读取 localStorage 里的数组
     function readArray(key) {
         try {
             const value = JSON.parse(localStorage.getItem(key) || "[]");
@@ -24,22 +27,27 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // 把数组保存到 localStorage
     function writeArray(key, value) {
         localStorage.setItem(key, JSON.stringify(value));
     }
 
+    // 获取新添加的联系人
     function getNewContacts() {
         return readArray(STORAGE_CONTACTS);
     }
 
+    // 保存新添加的联系人
     function saveNewContacts(list) {
         writeArray(STORAGE_CONTACTS, list);
     }
 
+    // 获取已删除好友的 ID
     function getRemovedFriends() {
         return readArray(STORAGE_REMOVED).map(String);
     }
 
+    // 统一文字格式，方便比较和搜索
     function normalizeText(value) {
         return String(value || "")
             .toLowerCase()
@@ -48,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .trim();
     }
 
+    // 根据联系人资料创建联系人行和聊天入口
     function addContactRow(contact) {
         const userId = String(contact.id || "");
 
@@ -56,28 +65,29 @@ document.addEventListener("DOMContentLoaded", () => {
         const existing = rows.find(
             row => String(row.dataset.userId) === userId
         );
-
+        //如果联系人存在，更新数据并显示
         if (existing) {
             existing.dataset.removed = "false";
             existing.style.display = "";
             return;
         }
-
+        // 创建新的联系人名字
         const name = String(
             contact.nome || contact.name || "Novo contacto"
         );
-
+        //创造联系人
         const row = document.createElement("div");
         row.className = "conversation-row";
         row.dataset.userId = userId;
         row.dataset.removed = "false";
         row.dataset.createdAt = String(contact.createdAt || Date.now());
-
+        // 允许点击到perfil
         const profileLink = document.createElement("a");
         profileLink.className = "conversation";
         profileLink.href =
             "perfil_users.html?user=" + encodeURIComponent(userId);
 
+        // 创建头像和联系人信息
         const avatar = document.createElement("div");
         avatar.className = "avatar";
         avatar.textContent = name.charAt(0).toUpperCase() || "?";
@@ -93,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         top.appendChild(heading);
 
+        // 聊天记录消息预览和时间
         const messageLine = document.createElement("div");
         messageLine.className = "message-line";
 
@@ -103,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const time = document.createElement("span");
         time.className = "time";
         time.dataset.messageTime = "";
-
+        // 把消息预览和时间添加到联系人信息中
         messageLine.append(preview, time);
         info.append(top, messageLine);
         profileLink.append(avatar, info);
@@ -119,22 +130,23 @@ document.addEventListener("DOMContentLoaded", () => {
         rows.push(row);
     }
 
+    // 删除好友相关的联系人、申请和聊天记录
     function limparDadosAmigoRemovido(userId) {
         userId = String(userId);
-
+        //过滤掉联系人id然后更新lista
         saveNewContacts(
             getNewContacts().filter(
                 contact => String(contact.id) !== userId
             )
         );
-
+        // 在给我的申请中删除该好友的申请
         writeArray(
             STORAGE_SENT,
             readArray(STORAGE_SENT).filter(
                 item => String(item.id) !== userId
             )
         );
-
+        // 删除聊天记录并标记重置
         [
             "bandy_messages_" + userId,
             "bandy_chat_" + userId,
@@ -148,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    // 隐藏已删除的好友
     function updateRemovedFriends() {
         const removed = getRemovedFriends();
 
@@ -162,6 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
         searchContacts();
     }
 
+    // 读取指定联系人的聊天记录
     function getChatMessages(userId) {
         const keys = [
             "bandy_messages_" + userId,
@@ -190,6 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return [];
     }
 
+    // 提取消息文字，用作联系人列表的预览
     function getMessageText(message) {
         if (typeof message === "string") return message;
         if (!message || typeof message !== "object") return "";
@@ -203,6 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    // 读取消息时间并转换成日期格式
     function getMessageDate(message) {
         if (!message || typeof message !== "object") return null;
 
@@ -222,6 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return Number.isNaN(date.getTime()) ? null : date;
     }
 
+    // 找出最新的一条消息
     function getLatestMessage(messages) {
         let latestMessage = messages[messages.length - 1];
         let latestDate = getMessageDate(latestMessage);
@@ -241,6 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
+    // 把消息日期转换成列表中显示的时间
     function formatMessageTime(date) {
         if (!date) return "";
 
@@ -266,6 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // 按最近消息时间排列联系人
     function sortContacts() {
         rows.sort((a, b) => {
             const timeA = Number(a.dataset.sortTime || 0);
@@ -276,6 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
         rows.forEach(row => conversationList.appendChild(row));
     }
 
+    // 更新联系人列表里的最新消息、时间和顺序
     function updateLastMessages() {
         rows.forEach(row => {
             const userId = String(row.dataset.userId || "");
@@ -286,6 +306,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const messages = getChatMessages(userId);
             const createdAt = Number(row.dataset.createdAt || 0);
 
+            //如果没有信息就用添加时间
             if (!messages.length) {
                 if (preview) preview.textContent = "";
                 if (timeElement) timeElement.textContent = "";
@@ -293,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 row.dataset.sortTime = String(createdAt);
                 return;
             }
-
+            //顺序
             const latest = getLatestMessage(messages);
 
             if (preview) {
@@ -312,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
         sortContacts();
         searchContacts();
     }
-
+    // 显示没有联系人时的提示
     const noResults = document.createElement("p");
     noResults.textContent = "Nenhum contacto encontrado.";
 
@@ -325,6 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     conversationList.insertAdjacentElement("afterend", noResults);
 
+    // 根据搜索内容筛选联系人
     function searchContacts() {
         const searchValue = normalizeText(searchInput.value);
         let found = 0;
@@ -345,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         noResults.style.display = found === 0 ? "block" : "none";
     }
-
+    //enter和按钮
     if (searchButton) {
         searchButton.addEventListener("click", searchContacts);
     }
@@ -359,6 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     searchInput.addEventListener("input", searchContacts);
 
+    // 其他页面添加的联系人处理
     function processPendingContact() {
         let pending = null;
 
@@ -386,7 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const index = contacts.findIndex(
             contact => String(contact.id) === userId
         );
-
+        // 如果联系人已存在，更新资料，否则添加新联系人
         if (index >= 0) {
             contacts[index] = {
                 ...contacts[index],
@@ -401,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 createdAt: Date.now()
             });
         }
-
+        //新添加好友后把数据库的记录删了
         saveNewContacts(contacts);
 
         const savedContact = contacts.find(
@@ -418,6 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.dispatchEvent(new Event("amizadesAtualizadas"));
     }
 
+    // 处理好友删除事件并清理相关数据
     function handleFriendRemoved(event) {
         const userId = event.detail && event.detail.userId;
         if (!userId) return;
@@ -437,7 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         window.dispatchEvent(new Event("amizadesAtualizadas"));
     }
-
+    // 监听 localStorage 的变化，更新联系人列表和聊天信息
     window.addEventListener("storage", event => {
         if (event.key === STORAGE_REMOVED) {
             updateRemovedFriends();
@@ -462,6 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // 监听联系人、好友删除和聊天消息的更新
     window.addEventListener("amigoRemovido", handleFriendRemoved);
 
     window.addEventListener("amizadesAtualizadas", () => {
@@ -478,7 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updateLastMessages();
     });
 
-    // 初始化联系人列表和聊天信息 
+    // 初始化联系人列表和聊天信息
     let savedContacts = getNewContacts();
     let changed = false;
 

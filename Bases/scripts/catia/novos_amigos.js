@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const STORAGE_CONTACTS = "bandy_novos_contactos";
     const STORAGE_REMOVED = "bandy_amigos_removidos";
     const STORAGE_SENT = "pedidosEnviados";
-
+    // 读取数组数据
     function readArray(key) {
         try {
             const data = JSON.parse(localStorage.getItem(key) || "[]");
@@ -75,14 +75,14 @@ document.addEventListener("DOMContentLoaded", function () {
             .trim();
     }
 
-    // 获取现有卡片的 ID
+    // 检查现有卡片的 ID
     function getCardUserId(card) {
         if (!card) return "";
 
         if (card.dataset.userId) {
             return String(card.dataset.userId);
         }
-
+        // 尝试从描述或标题中提取 ID
         const description = card.querySelector(".user-info p");
         const name = card.querySelector(".user-info h3");
 
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const idMatch = descriptionText.match(
             /ID\s*:\s*([A-Za-z0-9_-]+)/i
         );
-
+        // 如果描述中有 ID，则使用它
         if (idMatch) {
             card.dataset.userId = idMatch[1];
             return idMatch[1];
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const knownUser = utilizadores.find(
             user => normalize(user.nome) === normalize(nameText)
         );
-
+        // 如果名字匹配，则使用已知用户的 ID
         if (knownUser) {
             card.dataset.userId = String(knownUser.id);
             return String(knownUser.id);
@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 同步收到的好友请求 
+    // 同步待处理的好友请求列表（包括已接受和已删除的请求）
     function syncPendingRequests() {
         const pendingList = document.getElementById("pendingList");
         const emptyPending = document.getElementById("emptyPending");
@@ -224,13 +224,13 @@ document.addEventListener("DOMContentLoaded", function () {
                     : "block";
         }
     }
-
+    
     function syncFriendLists() {
         renderAcceptedContacts();
         syncPendingRequests();
     }
 
-    // 清除已删除好友的聊天记录 
+    // 清除聊天记录 
     function clearConversation(id) {
         const userId = String(id);
 
@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "true"
         );
     }
-
+    //删除已删除好友的所有数据，包括联系人、已发送请求和聊天记录
     function purgeRemovedUserData(id) {
         const userId = String(id);
 
@@ -266,7 +266,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         clearConversation(userId);
     }
-
+    // 检查用户是否已经是好友
     function isAlreadyFriend(user) {
         const userId = String(user.id);
 
@@ -288,7 +288,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return saved || baseContacts.includes(userId);
     }
-
+    // 检查用户是否已经发送过好友请求
     function hasSentRequest(user) {
         const userId = String(user.id);
 
@@ -301,8 +301,9 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    // 只通过名字和 ID 搜索用户 
+    // 搜索结果展示状态
     function renderResults(query) {
+            // 如果没有搜索结果列表或结果区域，则直接返回
         if (!resultsList || !resultsSection) return;
 
         resultsList.innerHTML = "";
@@ -316,7 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             return;
         }
-
+        // 过滤匹配的用户
         const matches = utilizadores.filter(user => {
             const nameMatches = normalize(user.nome).includes(query);
 
@@ -328,12 +329,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         resultsSection.style.display = "block";
-
+        // 显示或隐藏“没有结果”提示
         if (noResults) {
             noResults.style.display =
                 matches.length ? "none" : "block";
         }
-
+        // 渲染匹配的用户卡片
         matches.forEach(user => {
             const card = document.createElement("div");
             card.className = "user-card";
@@ -352,7 +353,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const button = document.createElement("button");
             button.className = "action-button";
-
+            // 根据用户状态设置按钮文本和行为
             if (isAlreadyFriend(user)) {
                 button.textContent = "Adicionado";
                 button.classList.add("sent-button");
@@ -389,7 +390,7 @@ document.addEventListener("DOMContentLoaded", function () {
             resultsList.appendChild(card);
         });
     }
-
+    // 监听搜索输入框的变化，实时更新搜索结果
     if (searchInput) {
         searchInput.addEventListener("input", function () {
             renderResults(normalize(this.value));

@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const errorButton = document.getElementById("errorButton");
 
     let selectedPhoto = null;
-
+    // 显示选中的照片
     function mostrarFotografia(foto) {
         selectedPhoto = foto;
 
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
         addPhotoButton.style.display = "none";
         selectedPhotoContainer.style.display = "flex";
     }
-
+    // 暂时存选中的照片，以便在页面刷新后仍然显示
     const fotoGuardada =
         sessionStorage.getItem("fotoPedidoAmizade");
 
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
         mostrarFotografia(fotoGuardada);
         sessionStorage.removeItem("fotoPedidoAmizade");
     }
-
+    // 监听照片输入框的变化，显示选中的照片
     photoInput.addEventListener("change", function () {
         const file = this.files[0];
 
@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         sessionStorage.removeItem("fotoPedidoAmizade");
     });
-
+    //点击后检查是否写了消息，如果没有写则显示错误提示
     requestForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
            
 
-            // 删除之前的联系人记录
+            // 删除联系人列表中的记录
             let contactos = [];
 
             try {
@@ -158,7 +158,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 )
             );
         }
-
+        //保存 pedido de amizade no localStorage
         const dataPedido = new Date().toISOString();
 
         const pedido = {
@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         successModal.style.display = "flex";
     });
-
+    // 关闭模态框时重置表单和状态
     successButton.addEventListener("click", function () {
         successModal.style.display = "none";
 

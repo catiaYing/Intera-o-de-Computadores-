@@ -49,21 +49,7 @@ body {
     display: none;
 }
 
-/* 固定在页面底部的导航栏 */
-.tickets-page .bottom-nav {
-    position: absolute !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
 
-    width: 100% !important;
-    height: 75px !important;
-
-    border-bottom-left-radius: 30px !important;
-    border-bottom-right-radius: 30px !important;
-
-    z-index: 10;
-}
 
 /* 页面顶部标题区域 */
 .page-header {

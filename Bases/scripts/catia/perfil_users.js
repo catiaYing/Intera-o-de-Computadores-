@@ -287,7 +287,7 @@ function atualizarPerfil() {
 }
 
 
-//删除好友
+//检查 se o amigo foi removido
 
 function obterAmigosRemovidos() {
     try {
@@ -301,7 +301,7 @@ function obterAmigosRemovidos() {
     }
 }
 
-
+//保存 amigos removidos
 function guardarAmigosRemovidos(lista) {
     localStorage.setItem(
         CHAVE_AMIGOS_REMOVIDOS,
@@ -314,13 +314,13 @@ function guardarAmigosRemovidos(lista) {
         new CustomEvent("amizadesAtualizadas")
     );
 }
-
+//检查是否是已经删除的朋友
 
 function amigoFoiRemovido(id) {
     return obterAmigosRemovidos().includes(String(id));
 }
 
-
+//删除朋友
 function removerAmigo(id) {
     id = String(id);
 
@@ -333,7 +333,7 @@ function removerAmigo(id) {
     guardarAmigosRemovidos(removidos);
 }
 
-
+//从删除名单删掉
 function adicionarAmigo(id) {
     id = String(id);
 
@@ -345,7 +345,7 @@ function adicionarAmigo(id) {
 
     guardarAmigosRemovidos(atualizados);
 }
-
+//切换朋友状态
 
 function alternarAmigo(id) {
     if (amigoFoiRemovido(id)) {
@@ -452,7 +452,7 @@ function fecharSucesso() {
 }
 
 
-//删好友
+//关闭菜单
 
 function fecharMenuPerfil() {
     const menu = document.querySelector(".menu");
@@ -462,7 +462,7 @@ function fecharMenuPerfil() {
     }
 }
 
-
+//显示删除好友的模态框
 function mostrarModalRemoverAmigo() {
     fecharMenuPerfil();
 
@@ -493,7 +493,7 @@ function fecharModalRemoverAmigo() {
     }
 }
 
-
+//完成删除好友后回到联系人列表
 function concluirRemocaoAmigo(id, nome) {
     removerAmigo(id);
 

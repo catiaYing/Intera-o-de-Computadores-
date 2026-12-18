@@ -513,7 +513,7 @@ function carregarFestivaisDisponiveis() {
 }
 
 
-// 打开音乐节选择窗口
+// 打开音乐节选择窗口后menu关掉
 
 document.getElementById("markPointOption")
     .addEventListener("click", function() {
@@ -668,3 +668,5 @@ document.getElementById("confirmPoint")
 
         }, 3000);
     });
+
+
